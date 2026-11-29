@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recovery Wheel V2</title>
+<style>
+  :root { --ink:#2b2b33; --cream:#fffdf8; --line:#d8d4c8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:Lato, Helvetica, Arial, sans-serif;
+         background:var(--cream); color:var(--ink); }
+  header { padding:14px 22px 6px; }
+  h1 { font-size:20px; margin:0; }
+  .subtitle { font-size:13px; color:#777; margin:2px 0 8px; }
+  .controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+  .crumb { font-size:12.5px; color:#555; cursor:pointer; }
+  .crumb span:hover { text-decoration:underline; }
+  .crumb .here { color:var(--ink); font-weight:bold; }
+  .years button { margin-right:4px; }
+  button { font:inherit; padding:3px 10px; border:1px solid var(--line);
+           background:#fff; border-radius:4px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .grid { display:grid; grid-template-columns: 640px 1fr; gap:10px;
+          padding:0 22px; align-items:start; }
+  svg#wheel { width:640px; max-width:100%; height:auto; }
+  aside h3 { font-size:13px; margin:14px 0 6px; text-transform:uppercase;
+             letter-spacing:.06em; color:#888; }
+  table { border-collapse:collapse; font-size:12.5px; width:100%; }
+  th, td { text-align:left; padding:5px 8px; border-bottom:1px solid #eee; }
+  th { color:#888; font-weight:600; font-size:11px; text-transform:uppercase; }
+  tbody tr { cursor:pointer; }
+  tbody tr:hover { background:#f4f1e8; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .err { display:none; margin:20px; padding:14px 18px; background:#fdecea;
+         border:1px solid #f5b7b1; border-radius:6px; font-size:14px; }
+  footer { padding:10px 22px 24px; font-size:11.5px; color:#999; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="subtitle" id="subtitle"></div>
+  <div class="controls">
+    <div class="crumb" id="crumb"></div>
+    <div class="years" id="years"></div>
+  </div>
+</header>
+<div class="err" id="err"></div>
+<div class="grid">
+  <svg id="wheel" viewBox="0 0 620 660" role="img" aria-label="recovery wheel"></svg>
+  <aside>
+    <h3 id="chartTitle">Hub trend</h3>
+    <svg id="chart" viewBox="0 0 380 240" width="380"></svg>
+    <h3>Spokes</h3>
+    <table id="spokes">
+      <thead><tr><th>Name</th><th class="num">Score</th><th class="num">Baseline</th>
+                 <th class="num">Max</th><th>Method</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </aside>
+</div>
+<footer id="footer"></footer>
+
+<script>
+"use strict";
+/* ---- constants (v1 geometry DNA) ---- */
+const CX = 310, CY = 315, RH = 62, RR = 245, GAP = 0.6;
+const PALETTE = ["#e0574b","#e08b3c","#d4b13a","#7fb548","#48a58f",
+                 "#4f9fd4","#6d7bd4","#9a6dd4","#d46db4","#8a8f98",
+                 "#b0764a","#5a9e6e"];
+const svg  = document.getElementById("wheel");
+const chsv = document.getElementById("chart");
+
+/* ---- state ---- */
+let DATA = null;
+const NODE = {}, PARENT = {};
+const state = { hub: null, yi: 0 };
+
+/* ---- tiny DOM/SVG helpers ---- */
+function el(tag, attrs, parent) {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  (parent || svg).appendChild(n);
+  return n;
+}
+function txt(x, y, s, attrs, parent) {
+  const t = el("text", Object.assign({x:x, y:y, "font-family":
+    "Helvetica, Arial, sans-serif"}, attrs || {}), parent);
+  t.textContent = s;
+  return t;
+}
+const rad = d => d * Math.PI / 180;
+
+/* ---- model access ---- */
+function walk(node, parent) {
+  NODE[node.id] = node; PARENT[node.id] = parent;
+  (node.children || []).forEach(c => walk(c, node));
+}
+function hub()       { return NODE[state.hub]; }
+function curYear()   { return DATA.years[state.yi]; }
+function baseYear()  { return DATA.years[0]; }
+function levelOf(n)  { return DATA.levels.find(l => l.level_id === n.level_id); }
+function scoreOf(n, yr) { return n.scores && n.scores[yr] ? n.scores[yr].value : null; }
+function methodOf(n, yr) { return n.scores && n.scores[yr] ? n.scores[yr].method : ""; }
+function graphable(n)   { return levelOf(n) && levelOf(n).graph === "yes"; }
+function colorOf(n)     { return PALETTE[n.id % PALETTE.length]; }
+function ancestors(n) {
+  const out = [];
+  for (let p = PARENT[n.id]; p; p = PARENT[p.id]) out.unshift(p);
+  return out;
+}
+
+/* ---- wedge/arc geometry ---- */
+function pt(r, aDeg) { return [CX + r * Math.cos(rad(aDeg)), CY + r * Math.sin(rad(aDeg))]; }
+function wedgePath(r0, r1, a0, a1) {
+  const [x0,y0] = pt(r0,a0), [x1,y1] = pt(r1,a0),
+        [x2,y2] = pt(r1,a1), [x3,y3] = pt(r0,a1);
+  const big = (a1 - a0) > 180 ? 1 : 0;
+  return `M${x0},${y0} L${x1},${y1} A${r1},${r1} 0 ${big} 1 ${x2},${y2}` +
+         ` L${x3},${y3} A${r0},${r0} 0 ${big} 0 ${x0},${y0} Z`;
+}
+function arcPath(r, a0, a1) {
+  const [x0,y0] = pt(r,a0), [x1,y1] = pt(r,a1);
+  const big = (a1 - a0) > 180 ? 1 : 0;
+  return `M${x0},${y0} A${r},${r} 0 ${big} 1 ${x1},${y1}`;
+}
+
+/* ---- wheel ---- */
+function drawWheel() {
+  svg.innerHTML = "";
+  const h = hub(), kids = h.children || [];
+
+  // reference rings (0..1 of the local scale)
+  for (let f = 1; f <= 5; f++) {
+    el("circle", {cx:CX, cy:CY, r:RH + f*(RR-RH)/5, fill:"none",
+                  stroke:"#ccc", "stroke-dasharray":"3 4"});
+  }
+
+  const slot = kids.length ? 360 / kids.length : 360;
+  kids.forEach((k, i) => {
+    const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP, mid = (a0+a1)/2;
+    const col = colorOf(k);
+    const s = scoreOf(k, curYear());
+    const b = scoreOf(k, baseYear());
+
+    // remainder wedge ("room to recover")
+    el("path", {d:wedgePath(RH, RR, a0, a1), fill:"#eceae4",
+                stroke:"#fff", "stroke-width":1});
+
+    // score wedge (only when graphable and scored)
+    if (graphable(k) && s !== null && k.max) {
+      el("path", {d:wedgePath(RH, RH + (s/k.max)*(RR-RH), a0, a1),
+                  fill:col, stroke:"#fff", "stroke-width":1});
+      // baseline ghost (v1 DNA: solid #edea79, first year only)
+      if (b !== null && b !== s && state.yi !== 0) {
+        el("path", {d:arcPath(RH + (b/k.max)*(RR-RH), a0+1, a1-1),
+                    fill:"none", stroke:"#edea79", "stroke-width":2.5});
+      }
+    }
+
+    // click target = whole slot
+    const hit = el("path", {d:wedgePath(RH, RR, a0, a1), fill:"transparent",
+                            cursor:"pointer"});
+    hit.addEventListener("click", () => { state.hub = k.id; render(); });
+
+    // outside label
+    const [lx, ly] = pt(RR + 14, mid);
+    const anchor = Math.abs(Math.cos(rad(mid))) < 0.3 ? "middle"
+                 : (Math.cos(rad(mid)) > 0 ? "start" : "end");
+    const label = k.name.length > 26 ? k.name.slice(0,24) + "…" : k.name;
+    txt(lx, ly - 2, label, {"text-anchor":anchor, "font-size":11.5, fill:"#2b2b33"});
+    txt(lx, ly + 12, s === null ? (graphable(k) ? "no data" : "label only")
+       : `${s}${k.max ? " / " + k.max : ""}`,
+       {"text-anchor":anchor, "font-size":10.5, "font-weight":"bold",
+        fill: s === null ? "#aaa" : col});
+  });
+
+  if (!kids.length) {
+    txt(CX, CY + RR + 40, "No sub-categories below this level — click the hub to go back up.",
+        {"text-anchor":"middle", "font-size":11.5, fill:"#999"});
+  }
+
+  // hub
+  const hc = el("circle", {cx:CX, cy:CY, r:RH, fill:"#fffdf8", stroke:"#999",
+                           cursor: PARENT[h.id] ? "pointer" : "default"});
+  if (PARENT[h.id]) hc.addEventListener("click", upOne);
+
+  // hub name (wrap to 2 lines)
+  const words = h.name.split(" ");
+  let l1 = "", l2 = "";
+  words.forEach(w => {
+    if ((l1 + " " + w).trim().length <= 16 && !l2) l1 = (l1 + " " + w).trim();
+    else l2 = (l2 + " " + w).trim();
+  });
+  txt(CX, CY - 6, l1, {"text-anchor":"middle", "font-size":12, "font-weight":"bold",
+                       fill:"#2b2b33"});
+  if (l2) txt(CX, CY + 8, l2, {"text-anchor":"middle", "font-size":11, fill:"#2b2b33"});
+
+  const hs = scoreOf(h, curYear());
+  txt(CX, CY + (l2 ? 24 : 12), hs === null ? ""
+      : `${hs}${h.max ? " / " + h.max : ""}`,
+      {"text-anchor":"middle", "font-size":13, "font-weight":"bold",
+       fill:"#6d4aff"});
+
+  if (PARENT[h.id])
+    txt(CX, CY + RH - 6, "▲ up", {"text-anchor":"middle", "font-size":9, fill:"#bbb"});
+}
+
+function upOne() {
+  const p = PARENT[state.hub];
+  if (p) { state.hub = p.id; render(); }
+}
+
+/* ---- hub trend chart ---- */
+function drawChart() {
+  chsv.innerHTML = "";
+  const h = hub(), lv = levelOf(h);
+  document.getElementById("chartTitle").textContent =
+    "Hub trend — " + (lv ? lv.level_name + " · " : "") +
+    (lv && lv.units ? lv.units : "score") + " by year";
+
+  const pts = DATA.years.map(y => ({y:y, v:scoreOf(h, y)})).filter(p => p.v !== null);
+  if (!pts.length) {
+    txt(190, 120, "No rollup score at this level",
+        {"text-anchor":"middle", "font-size":12.5, fill:"#aaa"}, chsv);
+    txt(190, 138, "(organizational or unscored node)",
+        {"text-anchor":"middle", "font-size":11, fill:"#bbb"}, chsv);
+    return;
+  }
+  const ML = 44, MR = 14, MT = 18, MB = 30, W = 380, H = 240;
+  const iw = W - ML - MR, ih = H - MT - MB;
+  const ymax = Math.max(h.max || 0, ...pts.map(p => p.v)) * 1.12 || 1;
+  // axes
+  el("line", {x1:ML, y1:MT, x2:ML, y2:MT+ih, stroke:"#bbb"}, chsv);
+  el("line", {x1:ML, y1:MT+ih, x2:ML+iw, y2:MT+ih, stroke:"#bbb"}, chsv);
+  txt(8, MT + ih/2, "value", {"font-size":10, fill:"#999",
+      transform:`rotate(-90 12 ${MT + ih/2})`}, chsv);
+  const bw = Math.min(64, iw / pts.length * 0.6);
+  pts.forEach((p, i) => {
+    const x = ML + iw * (i + 0.5) / pts.length;
+    const bh = p.v / ymax * ih;
+    el("rect", {x:x - bw/2, y:MT + ih - bh, width:bw, height:bh,
+                fill:colorOf(h), opacity: i === state.yi ? 1 : 0.45}, chsv);
+    txt(x, MT + ih - bh - 5, p.v, {"text-anchor":"middle", "font-size":11,
+        "font-weight":"bold", fill:"#2b2b33"}, chsv);
+    txt(x, MT + ih + 16, p.y, {"text-anchor":"middle", "font-size":11,
+        fill:"#555"}, chsv);
+  });
+  if (h.max)
+    txt(ML + iw, MT - 5, "max " + h.max, {"text-size":10, "text-anchor":"end",
+        "font-size":10, fill:"#aaa"}, chsv);
+}
+
+/* ---- spokes table ---- */
+function drawTable() {
+  const tb = document.querySelector("#spokes tbody");
+  tb.innerHTML = "";
+  (hub().children || []).forEach(k => {
+    const s = scoreOf(k, curYear()), b = scoreOf(k, baseYear());
+    const tr = document.createElement("tr");
+    tr.title = "Click to zoom into " + k.name;
+    tr.addEventListener("click", () => { state.hub = k.id; render(); });
+    const cols = [
+      {c:"", t:k.name, colorSwatch:true},
+      {c:"num", t:s === null ? "—" : s},
+      {c:"num", t:b === null ? "—" : b},
+      {c:"num", t:k.max == null ? "—" : k.max},
+      {c:"", t:methodOf(k, curYear()) || "—"}
+    ];
+    cols.forEach(cd => {
+      const td = document.createElement("td");
+      if (cd.c) td.className = cd.c;
+      if (cd.colorSwatch) {
+        const dot = document.createElement("span");
+        dot.style.cssText = "display:inline-block;width:9px;height:9px;" +
+          "border-radius:2px;margin-right:6px;background:" + colorOf(k);
+        td.appendChild(dot);
+        td.appendChild(document.createTextNode(cd.t));
+      } else td.textContent = cd.t;
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  if (!(hub().children || []).length) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 5; td.textContent = "Nothing below this level.";
+    tr.appendChild(td); tb.appendChild(tr);
+  }
+}
+
+/* ---- chrome: breadcrumb, years, header, footer ---- */
+function drawChrome() {
+  const cr = document.getElementById("crumb");
+  cr.innerHTML = "";
+  const chain = [...ancestors(hub()), hub()];
+  chain.forEach((n, i) => {
+    const sp = document.createElement("span");
+    sp.textContent = n.name + (i < chain.length - 1 ? " ▸ " : "");
+    if (i === chain.length - 1) sp.className = "here";
+    else {
+      sp.style.cursor = "pointer";
+      sp.addEventListener("click", () => { state.hub = n.id; render(); });
+    }
+    cr.appendChild(sp);
+  });
+
+  const yr = document.getElementById("years");
+  yr.innerHTML = "";
+  DATA.years.forEach((y, i) => {
+    const b = document.createElement("button");
+    b.textContent = y + (i === 0 ? " (baseline)" : "");
+    if (i === state.yi) b.className = "on";
+    b.addEventListener("click", () => { state.yi = i; render(); });
+    yr.appendChild(b);
+  });
+}
+
+function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); }
+
+/* ---- boot ---- */
+(async function boot() {
+  const errBox = document.getElementById("err");
+  try {
+    DATA = await (await fetch("data.json")).json();
+  } catch (e) {
+    errBox.style.display = "block";
+    errBox.textContent = "Could not load data.json. If you opened this file " +
+      "directly (file://), browsers block fetch() — serve the folder instead: " +
+      "run  python -m http.server  in this directory, then open " +
+      "http://localhost:8000/wheel.html";
+    return;
+  }
+  walk(DATA.tree, null);
+  state.hub = DATA.tree.id;
+  document.getElementById("title").textContent = DATA.config.title || "Wheel";
+  document.getElementById("subtitle").textContent = DATA.config.subtitle || "";
+  document.getElementById("footer").textContent =
+    (DATA.config.footer || "") +
+    (DATA.config.footer ? " · " : "") +
+    "Baseline year " + DATA.config.baseline_year +
+    " (derived from data, never hardcoded).";
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,834 @@
+{
+  "config": {
+    "title": "Wheel Demo Project",
+    "subtitle": "HGMi multi-credit demo",
+    "footer": "Built by build_wheel_demo_workbook.py",
+    "baseline_year": "2026"
+  },
+  "levels": [
+    {
+      "level_id": 1,
+      "level_name": "Project",
+      "units": "",
+      "maximum": null,
+      "graph": "no",
+      "roll_type": "organizational"
+    },
+    {
+      "level_id": 2,
+      "level_name": "Site",
+      "units": "",
+      "maximum": null,
+      "graph": "no",
+      "roll_type": "organizational"
+    },
+    {
+      "level_id": 3,
+      "level_name": "Class",
+      "units": "",
+      "maximum": null,
+      "graph": "no",
+      "roll_type": "organizational"
+    },
+    {
+      "level_id": 4,
+      "level_name": "WAA",
+      "units": "FCU",
+      "maximum": "payload: Acres",
+      "graph": "no",
+      "roll_type": "none"
+    },
+    {
+      "level_id": 5,
+      "level_name": "Function",
+      "units": "FCU",
+      "maximum": "parent payload (WAA acres)",
+      "graph": "yes",
+      "roll_type": "none"
+    },
+    {
+      "level_id": 6,
+      "level_name": "Variable",
+      "units": "subindex",
+      "maximum": 1,
+      "graph": "yes",
+      "roll_type": "none"
+    }
+  ],
+  "years": [
+    "2026",
+    "2027"
+  ],
+  "tree": {
+    "id": 1,
+    "name": "Wheel Demo Project",
+    "level_id": 1,
+    "payload": null,
+    "max": null,
+    "scores": {},
+    "children": [
+      {
+        "id": 2,
+        "name": "Leopold Marsh",
+        "level_id": 2,
+        "payload": null,
+        "max": null,
+        "scores": {},
+        "children": [
+          {
+            "id": 4,
+            "name": "Non-forested",
+            "level_id": 3,
+            "payload": null,
+            "max": null,
+            "scores": {},
+            "children": [
+              {
+                "id": 5,
+                "name": "LM-WAA1",
+                "level_id": 4,
+                "payload": {
+                  "value": 30.0,
+                  "type": "Acres"
+                },
+                "max": null,
+                "scores": {},
+                "children": [
+                  {
+                    "id": 11,
+                    "name": "Physical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 30.0,
+                    "scores": {
+                      "2026": {
+                        "value": 12.0,
+                        "method": "Non-forested Physical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 18.21,
+                        "method": "Non-forested Physical FCU = FCI x acres"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": 23,
+                        "name": "Vdur-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.5,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.56,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "children": []
+                      },
+                      {
+                        "id": 24,
+                        "name": "Vfreq-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.5,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "children": []
+                      },
+                      {
+                        "id": 25,
+                        "name": "Vtopo-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.2,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.26,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": 12,
+                    "name": "Biological",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 30.0,
+                    "scores": {
+                      "2026": {
+                        "value": 12.0,
+                        "method": "Non-forested Biological FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 13.8,
+                        "method": "Non-forested Biological FCU = FCI x acres"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": 26,
+                        "name": "Vherb-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.6,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.66,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": 13,
+                    "name": "Chemical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 30.0,
+                    "scores": {
+                      "2026": {
+                        "value": 30.0,
+                        "method": "Non-forested Chemical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 30.0,
+                        "method": "Non-forested Chemical FCU = FCI x acres"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": 27,
+                        "name": "Vredox-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "children": []
+                      },
+                      {
+                        "id": 28,
+                        "name": "Vsorpt-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 1.0,
+                            "method": "direct rating"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "direct rating"
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": 6,
+                "name": "LM-WAA2",
+                "level_id": 4,
+                "payload": {
+                  "value": 15.0,
+                  "type": "Acres"
+                },
+                "max": null,
+                "scores": {},
+                "children": [
+                  {
+                    "id": 14,
+                    "name": "Physical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 15.0,
+                    "scores": {
+                      "2026": {
+                        "value": 2.7,
+                        "method": "Non-forested Physical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 4.545,
+                        "method": "Non-forested Physical FCU = FCI x acres"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": 29,
+                        "name": "Vdur-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.42,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.48,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "children": []
+                      },
+                      {
+                        "id": 30,
+                        "name": "Vfreq-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.0,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 0.25,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "children": []
+                      },
+                      {
+                        "id": 31,
+                        "name": "Vtopo-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.12,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.18,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": 15,
+                    "name": "Biological",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 15.0,
+                    "scores": {
+                      "2026": {
+                        "value": 4.8,
+                        "method": "Non-forested Biological FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 5.7,
+                        "method": "Non-forested Biological FCU = FCI x acres"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": 32,
+                        "name": "Vherb-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.52,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.58,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": 16,
+                    "name": "Chemical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 15.0,
+                    "scores": {
+                      "2026": {
+                        "value": 1.5,
+                        "method": "Non-forested Chemical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 8.25,
+                        "method": "Non-forested Chemical FCU = FCI x acres"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": 33,
+                        "name": "Vredox-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.1,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "children": []
+                      },
+                      {
+                        "id": 34,
+                        "name": "Vsorpt-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.1,
+                            "method": "direct rating"
+                          },
+                          "2027": {
+                            "value": 0.1,
+                            "method": "direct rating"
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Aldo Landscape",
+        "level_id": 2,
+        "payload": null,
+        "max": null,
+        "scores": {},
+        "children": [
+          {
+            "id": 7,
+            "name": "Forested",
+            "level_id": 3,
+            "payload": null,
+            "max": null,
+            "scores": {},
+            "children": [
+              {
+                "id": 8,
+                "name": "AL-WAA1",
+                "level_id": 4,
+                "payload": {
+                  "value": 40.0,
+                  "type": "Acres"
+                },
+                "max": null,
+                "scores": {},
+                "children": [
+                  {
+                    "id": 17,
+                    "name": "Physical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 40.0,
+                    "scores": {
+                      "2026": {
+                        "value": 20.0,
+                        "method": "Forested Physical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 31.2,
+                        "method": "Forested Physical FCU = FCI x acres"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": 35,
+                        "name": "Vdur-F",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.5,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.56,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "children": []
+                      },
+                      {
+                        "id": 36,
+                        "name": "Vfreq-F",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.5,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": 18,
+                    "name": "Biological",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 40.0,
+                    "scores": {
+                      "2026": {
+                        "value": 19.0,
+                        "method": "Forested Biological FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 30.2,
+                        "method": "Forested Biological FCU = FCI x acres"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": 37,
+                        "name": "Vtree-F",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.45,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.51,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "children": []
+                      },
+                      {
+                        "id": 38,
+                        "name": "Vrich-F",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.5,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": 19,
+                    "name": "Chemical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 40.0,
+                    "scores": {
+                      "2026": {
+                        "value": 40.0,
+                        "method": "Forested Chemical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 40.0,
+                        "method": "Forested Chemical FCU = FCI x acres"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": 39,
+                        "name": "Vredox-F",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "children": []
+                      },
+                      {
+                        "id": 40,
+                        "name": "Vsorpt-F",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 1.0,
+                            "method": "direct rating"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "direct rating"
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 9,
+            "name": "Non-forested",
+            "level_id": 3,
+            "payload": null,
+            "max": null,
+            "scores": {},
+            "children": [
+              {
+                "id": 10,
+                "name": "AL-WAA2",
+                "level_id": 4,
+                "payload": {
+                  "value": 20.0,
+                  "type": "Acres"
+                },
+                "max": null,
+                "scores": {},
+                "children": [
+                  {
+                    "id": 20,
+                    "name": "Physical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 20.0,
+                    "scores": {
+                      "2026": {
+                        "value": 3.6,
+                        "method": "Non-forested Physical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 6.06,
+                        "method": "Non-forested Physical FCU = FCI x acres"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": 41,
+                        "name": "Vdur-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.42,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.48,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "children": []
+                      },
+                      {
+                        "id": 42,
+                        "name": "Vfreq-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.0,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 0.25,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "children": []
+                      },
+                      {
+                        "id": 43,
+                        "name": "Vtopo-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.12,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.18,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": 21,
+                    "name": "Biological",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 20.0,
+                    "scores": {
+                      "2026": {
+                        "value": 6.4,
+                        "method": "Non-forested Biological FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 7.6,
+                        "method": "Non-forested Biological FCU = FCI x acres"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": 44,
+                        "name": "Vherb-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.52,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.58,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": 22,
+                    "name": "Chemical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 20.0,
+                    "scores": {
+                      "2026": {
+                        "value": 2.0,
+                        "method": "Non-forested Chemical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 11.0,
+                        "method": "Non-forested Chemical FCU = FCI x acres"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": 45,
+                        "name": "Vredox-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.1,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "children": []
+                      },
+                      {
+                        "id": 46,
+                        "name": "Vsorpt-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.1,
+                            "method": "direct rating"
+                          },
+                          "2027": {
+                            "value": 0.1,
+                            "method": "direct rating"
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
