@@ -127,7 +127,37 @@
                             "method": "percent of reference"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 52.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 48.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 58.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 54.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          }
+                        ]
                       },
                       {
                         "id": 24,
@@ -145,7 +175,37 @@
                             "method": "criteria lookup"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 5.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 1.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 11.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 7.0,
+                            "unit": "Floods",
+                            "url": ""
+                          }
+                        ]
                       },
                       {
                         "id": 25,
@@ -163,9 +223,40 @@
                             "method": "percent of reference"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 22.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 18.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 28.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 24.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "measurements": []
                   },
                   {
                     "id": 12,
@@ -200,9 +291,40 @@
                             "method": "percent of reference"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 62.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 58.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 68.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 64.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "measurements": []
                   },
                   {
                     "id": 13,
@@ -237,7 +359,37 @@
                             "method": "criteria lookup"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 27.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 23.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 33.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 29.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          }
+                        ]
                       },
                       {
                         "id": 28,
@@ -255,11 +407,43 @@
                             "method": "direct rating"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "measurements": []
                   }
-                ]
+                ],
+                "measurements": []
               },
               {
                 "id": 6,
@@ -305,7 +489,37 @@
                             "method": "percent of reference"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 44.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 40.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 50.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 46.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          }
+                        ]
                       },
                       {
                         "id": 30,
@@ -323,7 +537,37 @@
                             "method": "criteria lookup"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 0.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 0.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 3.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 0.0,
+                            "unit": "Floods",
+                            "url": ""
+                          }
+                        ]
                       },
                       {
                         "id": 31,
@@ -341,9 +585,40 @@
                             "method": "percent of reference"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 14.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 10.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 20.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 16.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "measurements": []
                   },
                   {
                     "id": 15,
@@ -378,9 +653,40 @@
                             "method": "percent of reference"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 54.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 50.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 60.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 56.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "measurements": []
                   },
                   {
                     "id": 16,
@@ -415,7 +721,37 @@
                             "method": "criteria lookup"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 19.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 15.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 25.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 21.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          }
+                        ]
                       },
                       {
                         "id": 34,
@@ -433,15 +769,49 @@
                             "method": "direct rating"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "measurements": []
                   }
-                ]
+                ],
+                "measurements": []
               }
-            ]
+            ],
+            "measurements": []
           }
-        ]
+        ],
+        "measurements": []
       },
       {
         "id": 3,
@@ -503,7 +873,37 @@
                             "method": "percent of reference"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 52.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 48.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 58.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 54.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          }
+                        ]
                       },
                       {
                         "id": 36,
@@ -521,9 +921,40 @@
                             "method": "criteria lookup"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 5.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 1.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 11.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 7.0,
+                            "unit": "Floods",
+                            "url": ""
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "measurements": []
                   },
                   {
                     "id": 18,
@@ -558,7 +989,37 @@
                             "method": "percent of reference"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 47.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 43.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 53.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 49.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          }
+                        ]
                       },
                       {
                         "id": 38,
@@ -576,9 +1037,40 @@
                             "method": "criteria lookup"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 6.0,
+                            "unit": "Species count",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 2.0,
+                            "unit": "Species count",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 12.0,
+                            "unit": "Species count",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 8.0,
+                            "unit": "Species count",
+                            "url": ""
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "measurements": []
                   },
                   {
                     "id": 19,
@@ -613,7 +1105,37 @@
                             "method": "criteria lookup"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 27.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 23.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 33.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 29.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          }
+                        ]
                       },
                       {
                         "id": 40,
@@ -631,13 +1153,46 @@
                             "method": "direct rating"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "measurements": []
                   }
-                ]
+                ],
+                "measurements": []
               }
-            ]
+            ],
+            "measurements": []
           },
           {
             "id": 9,
@@ -691,7 +1246,37 @@
                             "method": "percent of reference"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 44.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 40.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 50.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 46.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          }
+                        ]
                       },
                       {
                         "id": 42,
@@ -709,7 +1294,37 @@
                             "method": "criteria lookup"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 0.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 0.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 3.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 0.0,
+                            "unit": "Floods",
+                            "url": ""
+                          }
+                        ]
                       },
                       {
                         "id": 43,
@@ -727,9 +1342,40 @@
                             "method": "percent of reference"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 14.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 10.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 20.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 16.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "measurements": []
                   },
                   {
                     "id": 21,
@@ -764,9 +1410,40 @@
                             "method": "percent of reference"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 54.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 50.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 60.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 56.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "measurements": []
                   },
                   {
                     "id": 22,
@@ -801,7 +1478,37 @@
                             "method": "criteria lookup"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 19.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 15.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 25.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 21.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          }
+                        ]
                       },
                       {
                         "id": 46,
@@ -819,16 +1526,51 @@
                             "method": "direct rating"
                           }
                         },
-                        "children": []
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "measurements": []
                   }
-                ]
+                ],
+                "measurements": []
               }
-            ]
+            ],
+            "measurements": []
           }
-        ]
+        ],
+        "measurements": []
       }
-    ]
+    ],
+    "measurements": []
   }
 }
