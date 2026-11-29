@@ -30,6 +30,14 @@
   tbody tr { cursor:pointer; }
   tbody tr:hover { background:#f4f1e8; }
   td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  /* ---- NEW: measurement drill-down panel ---- */
+  .detail { margin-top:4px; padding:10px 12px; background:#f7f5ee;
+            border:1px solid var(--line); border-radius:6px; font-size:12.5px; }
+  .detail .dhead { font-weight:bold; margin-bottom:4px; }
+  .detail .dmethod { color:#777; font-size:11.5px; margin-bottom:8px; }
+  .detail table { font-size:12px; }
+  .detail td:last-child a { color:#6d4aff; }
+  .hint { font-size:11.5px; color:#999; font-style:italic; margin-top:4px; }
   .err { display:none; margin:20px; padding:14px 18px; background:#fdecea;
          border:1px solid #f5b7b1; border-radius:6px; font-size:14px; }
   footer { padding:10px 22px 24px; font-size:11.5px; color:#999; }
@@ -56,6 +64,8 @@
                  <th class="num">Max</th><th>Method</th></tr></thead>
       <tbody></tbody>
     </table>
+    <!-- NEW: raw-measurement drill-down -->
+    <div id="detailWrap"></div>
   </aside>
 </div>
 <footer id="footer"></footer>
@@ -89,6 +99,13 @@ function txt(x, y, s, attrs, parent) {
   return t;
 }
 const rad = d => d * Math.PI / 180;
+function h(elm, tag, cls, textVal) {          // HTML helper for detail panel
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (textVal !== undefined) n.textContent = textVal;
+  elm.appendChild(n);
+  return n;
+}
 
 /* ---- model access ---- */
 function walk(node, parent) {
@@ -108,6 +125,7 @@ function ancestors(n) {
   for (let p = PARENT[n.id]; p; p = PARENT[p.id]) out.unshift(p);
   return out;
 }
+function isLeaf(n) { return !(n.children && n.children.length); }
 
 /* ---- wedge/arc geometry ---- */
 function pt(r, aDeg) { return [CX + r * Math.cos(rad(aDeg)), CY + r * Math.sin(rad(aDeg))]; }
@@ -246,7 +264,7 @@ function drawChart() {
         fill:"#555"}, chsv);
   });
   if (h.max)
-    txt(ML + iw, MT - 5, "max " + h.max, {"text-size":10, "text-anchor":"end",
+    txt(ML + iw, MT - 5, "max " + h.max, {"text-anchor":"end",
         "font-size":10, fill:"#aaa"}, chsv);
 }
 
@@ -288,6 +306,56 @@ function drawTable() {
   }
 }
 
+/* ---- NEW: measurement drill-down panel ---- */
+function drawDetail() {
+  const wrap = document.getElementById("detailWrap");
+  wrap.innerHTML = "";
+  const n = hub();
+
+  // Case 1: the hub itself is a scored leaf -> show ITS raw measurements
+  // Case 2: the hub has exactly one child that is a scored leaf -> nothing
+  //         special (normal descent); show measurements for that child's hub
+  //         state once the user clicks into it.
+  const ms = (n.measurements || []);
+  const scoredLeaf = isLeaf(n) && scoreOf(n, curYear()) !== null;
+
+  if (scoredLeaf || (!isLeaf(n) && ms.length)) {
+    const d = h(wrap, "div", "detail");
+    h(d, "div", "dhead", "Raw measurements — " + n.name);
+    if (methodOf(n, curYear()))
+      h(d, "div", "dmethod", "Score method: " + methodOf(n, curYear()));
+    const yrs = DATA.years.filter(y =>
+      ms.some(m => m.year === y));
+    yrs.forEach(y => {
+      const rows = ms.filter(m => m.year === y);
+      h(d, "div", null, y + (y === DATA.years[0] ? " (baseline)" : ""));
+      const t = h(d, "table");
+      const tb = h(t, "tbody");
+      rows.forEach(m => {
+        const tr = h(tb, "tr", null);
+        h(tr, "td", null, m.plot || "—");
+        h(tr, "td", null, String(m.value) + (m.unit ? " " + m.unit : ""));
+        const td = h(tr, "td", null);
+        if (m.url) {
+          const a = document.createElement("a");
+          a.href = m.url; a.target = "_blank"; a.rel = "noopener";
+          a.textContent = "datasheet";
+          td.appendChild(a);
+        } else td.textContent = "—";
+      });
+    });
+    if (!ms.length) {
+      h(d, "div", "hint",
+        "This leaf has a score but no raw measurements attached in data.json.");
+    }
+  } else if (isLeaf(n) && !ms.length) {
+    const d = h(wrap, "div", "detail");
+    h(d, "div", "hint",
+      "Leaf node — no score and no measurements recorded here.");
+  }
+  // Leave the panel empty at organizational/mid levels: nothing to disclose.
+}
+
 /* ---- chrome: breadcrumb, years, header, footer ---- */
 function drawChrome() {
   const cr = document.getElementById("crumb");
@@ -315,7 +383,7 @@ function drawChrome() {
   });
 }
 
-function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); }
+function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); drawDetail(); }
 
 /* ---- boot ---- */
 (async function boot() {
