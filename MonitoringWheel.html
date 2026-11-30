@@ -4,46 +4,63 @@
 <meta charset="utf-8">
 <title>Recovery Wheel V2</title>
 <style>
-  :root { --ink:#2b2b33; --cream:#fffdf8; --line:#d8d4c8; }
+  :root { --ink:#2b2b33; --cream:#fffdf8; --line:#d8d4c8; --accent:#6d4aff; }
   * { box-sizing: border-box; }
   body { margin:0; font-family:Lato, Helvetica, Arial, sans-serif;
          background:var(--cream); color:var(--ink); }
-  header { padding:14px 22px 6px; }
+
+  /* ---- header + navigation ---- */
+  header { padding:14px 22px 0; background:#fff;
+           border-bottom:1px solid var(--line); }
+  header::after { content:""; display:block; height:3px; margin-top:10px;
+                  background:linear-gradient(90deg, var(--accent) 0 220px,
+                             var(--line) 220px); }
   h1 { font-size:20px; margin:0; }
-  .subtitle { font-size:13px; color:#777; margin:2px 0 8px; }
-  .controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
-  .crumb { font-size:12.5px; color:#555; cursor:pointer; }
+  .subtitle { font-size:13px; color:#777; margin:2px 0 10px; }
+  .controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center;
+              padding-bottom:10px; }
+  .crumb { font-size:12.5px; color:#555; cursor:pointer;
+           background:#f7f5ee; border:1px solid var(--line);
+           border-radius:4px; padding:3px 10px; }
   .crumb span:hover { text-decoration:underline; }
   .crumb .here { color:var(--ink); font-weight:bold; }
   .years button { margin-right:4px; }
   button { font:inherit; padding:3px 10px; border:1px solid var(--line);
            background:#fff; border-radius:4px; cursor:pointer; }
   button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
-  .grid { display:grid; grid-template-columns: 640px 1fr; gap:10px;
-          padding:0 22px; align-items:start; }
+
+  /* ---- panels: one box recipe for everything boxed ---- */
+  .panel { background:#fff; border:1px solid var(--line);
+           border-radius:8px; padding:12px 14px; }
+  #chartSection { max-width:408px; }
+
+  .grid { display:grid; grid-template-columns: 640px 1fr; gap:12px;
+          padding:12px 22px 0; align-items:start; }
   svg#wheel { width:640px; max-width:100%; height:auto; }
-  aside h3 { font-size:13px; margin:14px 0 6px; text-transform:uppercase;
+
+  aside h3 { font-size:13px; margin:0 0 6px; text-transform:uppercase;
              letter-spacing:.06em; color:#888; }
+  aside h3:not(:first-child) { margin-top:14px; }
   table { border-collapse:collapse; font-size:12.5px; width:100%; }
   th, td { text-align:left; padding:5px 8px; border-bottom:1px solid #eee; }
   th { color:#888; font-weight:600; font-size:11px; text-transform:uppercase; }
-  
   #spokes tbody tr { cursor:pointer; }
-  #spokes tbody tr:hover {background:#f4f1e8; }
+  #spokes tbody tr:hover { background:#f4f1e8; }
   #spokes tbody tr.sumrow { cursor:default; }
   #spokes tbody tr.sumrow:hover { background:#efece1; }
-  
-  td.num { text-align:right; font-variant-numeric:tabular-nums; }
-  tr.sumrow {font-weight:bold; background:efece1; border-top:2px solid #d8d4c8;}
+  tr.sumrow { font-weight:bold; background:#efece1;
+              border-top:2px solid var(--line); }
   tr.sumrow td { border-bottom:none; }
-  /* ---- NEW: measurement drill-down panel ---- */
-  .detail { margin-top:4px; padding:10px 12px; background:#f7f5ee;
-            border:1px solid var(--line); border-radius:6px; font-size:12.5px; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+
+  /* detail panel now shares the box recipe */
+  .detail { margin-top:4px; font-size:12.5px; }
   .detail .dhead { font-weight:bold; margin-bottom:4px; }
   .detail .dmethod { color:#777; font-size:11.5px; margin-bottom:8px; }
   .detail table { font-size:12px; }
-  .detail td:last-child a { color:#6d4aff; }
+  .detail td:last-child a { color:var(--accent); }
   .hint { font-size:11.5px; color:#999; font-style:italic; margin-top:4px; }
+
   .err { display:none; margin:20px; padding:14px 18px; background:#fdecea;
          border:1px solid #f5b7b1; border-radius:6px; font-size:14px; }
   footer { padding:10px 22px 24px; font-size:11.5px; color:#999; }
@@ -63,11 +80,11 @@
 <div class="grid">
   <svg id="wheel" viewBox="0 0 620 660" role="img" aria-label="recovery wheel"></svg>
   <aside>
-    <div id="chartSection">
+    <div id="chartSection" class = "panel">
       <h3 id="chartTitle">Hub trend</h3>
       <svg id="chart" viewBox="0 0 380 240" width="380"></svg>
     </div>
-    <div id="tableSection">
+    <div id="tableSection" class = "panel">
       <h3>Spokes</h3>
       <table id="spokes">
         <thead><tr><th>Name</th><th class="num">Score</th><th class="num">Baseline</th>
@@ -75,7 +92,7 @@
         <tbody></tbody>
       </table>
     </div>
-    <div id="detailWrap"></div>
+    <div id="detailWrap" class="panel"></div>
   </aside> 
 </div>
 
