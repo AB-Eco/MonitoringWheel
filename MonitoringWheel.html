@@ -180,28 +180,40 @@ function drawWheel() {
   const rLab = (RH + RR) / 2 + 12;
   const fs = Math.max(8.5, Math.min(11, slot * 0.55));
 
+  // ---- pass 1: wedges
   spokes.forEach((sp, i) => {
     const k = sp.node;
-    const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP, mid = (a0+a1)/2;
+    const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
     const col = sp.group ? colorOf(sp.group) : colorOf(k);
     const s = scoreOf(k, curYear());
     const b = scoreOf(k, baseYear());
 
-    // remainder wedge ("room to recover")
     el("path", {d:wedgePath(RH, RR, a0, a1), fill:"#eceae4",
                 stroke:"#fff", "stroke-width":1});
-
-    // score wedge (only when graphable and scored)
     if (graphable(k) && s !== null && k.max) {
       el("path", {d:wedgePath(RH, RH + (s/k.max)*(RR-RH), a0, a1),
                   fill:col, stroke:"#fff", "stroke-width":1});
       if (b !== null && b !== s && state.yi !== 0) {
         el("path", {d:arcPath(RH + (b/k.max)*(RR-RH), a0+1, a1-1),
-                    fill:"none", stroke:"#ca563f", "stroke-width":2.5});
+                    fill:"none", stroke:"#edea79", "stroke-width":2.5});
       }
     }
+  });
 
-    // ON the wedge: "Name (score / max)", rotated to lie along the spoke.
+  // ---- reference rings: on top of wedges, under labels.
+  // pointer-events:none so the thin strokes never intercept clicks.
+  for (let f = 1; f <= 5; f++) {
+    el("circle", {cx:CX, cy:CY, r:RH + f*(RR-RH)/5, fill:"none",
+                  stroke:"#b9b5aa", "stroke-width":1,
+                  "stroke-dasharray":"3 4", "pointer-events":"none"});
+  }
+
+  // ---- pass 2: labels on the wedges
+  spokes.forEach((sp, i) => {
+    const k = sp.node;
+    const mid = -90 + (i + 0.5) * slot;
+    const col = sp.group ? colorOf(sp.group) : colorOf(k);
+    const s = scoreOf(k, curYear());
     const sfx = s !== null
       ? ` (${s}${k.max != null ? " / " + k.max : ""})`
       : (graphable(k) ? " (no data)" : "");
@@ -209,17 +221,20 @@ function drawWheel() {
     const availChars = Math.max(4, chordChars - sfx.length);
     const nm = k.name.length > availChars
              ? k.name.slice(0, availChars - 1) + "…" : k.name;
-
     const [tx, ty] = pt(rLab, mid);
-    let rot = mid;                                   // read outward
-    if (Math.cos(rad(mid)) < -0.001) rot += 180;     // flip on left half
+    let rot = mid;
+    if (Math.cos(rad(mid)) < -0.001) rot += 180;
     txt(tx, ty, nm + sfx,
         {"transform":`rotate(${rot} ${tx} ${ty})`,
          "text-anchor":"middle", "dominant-baseline":"central",
          "font-size":fs, "font-weight":"bold", fill:"#2b2b33",
          stroke:"#fffdf8", "stroke-width":2.5, "paint-order":"stroke"});
+  });
 
-    // click target painted LAST: whole slot (name included) is one surface
+  // ---- pass 3: hit paths (one clickable surface per slot, painted last)
+  spokes.forEach((sp, i) => {
+    const k = sp.node;
+    const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
     const hit = el("path", {d:wedgePath(RH, RR, a0, a1), fill:"transparent",
                             cursor:"pointer"});
     hit.addEventListener("click", () => goto(k.id));
@@ -276,17 +291,17 @@ function drawWheel() {
         {"text-anchor":"middle", "font-size":11.5, fill:"#999"});
   }
 
-  // hub
+ // hub
   const hc = el("circle", {cx:CX, cy:CY, r:RH, fill:"#fffdf8", stroke:"#999",
                            cursor: PARENT[h.id] ? "pointer" : "default"});
-  
+  if (PARENT[h.id]) hc.addEventListener("click", upOne);
+
   const words = h.name.split(" ");
   let l1 = "", l2 = "";
   words.forEach(w => {
     if ((l1 + " " + w).trim().length <= 16 && !l2) l1 = (l1 + " " + w).trim();
     else l2 = (l2 + " " + w).trim();
   });
-  
   const t1 = txt(CX, CY - 6, l1, {"text-anchor":"middle", "font-size":12,
                                  "font-weight":"bold", fill:"#2b2b33"});
   const t2 = l2 ? txt(CX, CY + 8, l2, {"text-anchor":"middle", "font-size":11,
@@ -296,14 +311,17 @@ function drawWheel() {
       : `${hs}${h.max ? " / " + h.max : ""}`,
       {"text-anchor":"middle", "font-size":13, "font-weight":"bold",
        fill:"#6d4aff"});
+  const t4 = PARENT[h.id]
+    ? txt(CX, CY + RH - 6, "▲ up", {"text-anchor":"middle", "font-size":9,
+                                    fill:"#bbb"})
+    : null;
 
-  [t1, t2, t3].forEach(t => {
+  [hc, t1, t2, t3, t4].forEach(t => {
     if (!t) return;
     t.style.cursor = PARENT[h.id] ? "pointer" : "default";
     if (PARENT[h.id]) t.addEventListener("click", upOne);
   });
-    if (PARENT[h.id])
-    txt(CX, CY + RH - 6, "▲ up", {"text-anchor":"middle", "font-size":9, fill:"#bbb"});
+  
 }    //end drawWheel
 
 function goto(id) {
