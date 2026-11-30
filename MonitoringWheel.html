@@ -50,6 +50,7 @@
   <div class="controls">
     <div class="crumb" id="crumb"></div>
     <div class="years" id="years"></div>
+    <span id="mergeWrap"></span>
   </div>
 </header>
 <div class="err" id="err"></div>
@@ -158,7 +159,8 @@ function spokeList() {
 /* ---- wheel ---- */
 function drawWheel() {
   svg.innerHTML = "";
-  const h = hub(), kids = h.children || [];
+  const h = hub();
+  const spokes = spokeList();
 
   // reference rings (0..1 of the local scale)
   for (let f = 1; f <= 5; f++) {
@@ -166,10 +168,11 @@ function drawWheel() {
                   stroke:"#ccc", "stroke-dasharray":"3 4"});
   }
 
-  const slot = kids.length ? 360 / kids.length : 360;
-  kids.forEach((k, i) => {
+  const slot = spokes.length ? 360 / spokes.length : 360;
+  spokes.forEach((sp, i) => {
+    const k = sp.node;
     const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP, mid = (a0+a1)/2;
-    const col = colorOf(k);
+    const col = sp.group ? colorOf(sp.group) : colorOf(k);
     const s = scoreOf(k, curYear());
     const b = scoreOf(k, baseYear());
 
@@ -181,7 +184,7 @@ function drawWheel() {
     if (graphable(k) && s !== null && k.max) {
       el("path", {d:wedgePath(RH, RH + (s/k.max)*(RR-RH), a0, a1),
                   fill:col, stroke:"#fff", "stroke-width":1});
-      // baseline ghost (v1 DNA: solid #edea79, first year only)
+      // baseline ghost 
       if (b !== null && b !== s && state.yi !== 0) {
         el("path", {d:arcPath(RH + (b/k.max)*(RR-RH), a0+1, a1-1),
                     fill:"none", stroke:"#7e315b", "stroke-width":2.5});
@@ -191,7 +194,7 @@ function drawWheel() {
     // click target = whole slot
     const hit = el("path", {d:wedgePath(RH, RR, a0, a1), fill:"transparent",
                             cursor:"pointer"});
-    hit.addEventListener("click", () => { state.hub = k.id; render(); });
+    hit.addEventListener("click", () => goto(k.id));
 
     // outside label
     const [lx, ly] = pt(RR + 14, mid);
@@ -205,17 +208,35 @@ function drawWheel() {
         fill: s === null ? "#aaa" : col});
   });
 
-  if (!kids.length) {
+  // group-band arcs just outside the rim (merged view only).
+  // Spokes are ordered by group (spokeList walks groups in order), so
+  // contiguous runs = groups.
+  if (spokes.some(sp => sp.group)) {
+    const runs = [];
+    spokes.forEach((sp, i) => {
+      const gid = sp.group ? sp.group.id : null;
+      const last = runs[runs.length - 1];
+      if (last && last.gid === gid) last.n++;
+      else runs.push({gid: gid, group: sp.group, start: i, n: 1});
+    });
+    runs.forEach(r => {
+      if (!r.group) return;
+      const a0 = -90 + r.start*slot + 0.3, a1 = -90 + (r.start + r.n)*slot - 0.3;
+      el("path", {d:arcPath(RR + 6, a0, a1), fill:"none",
+                  stroke:colorOf(r.group), "stroke-width":7, opacity:0.85});
+    });
+  }
+
+  if (!spokes.length) {
     txt(CX, CY + RR + 40, "No sub-categories below this level — click the hub to go back up.",
         {"text-anchor":"middle", "font-size":11.5, fill:"#999"});
   }
 
-  // hub
+  // hub (unchanged)
   const hc = el("circle", {cx:CX, cy:CY, r:RH, fill:"#fffdf8", stroke:"#999",
                            cursor: PARENT[h.id] ? "pointer" : "default"});
   if (PARENT[h.id]) hc.addEventListener("click", upOne);
 
-  // hub name (wrap to 2 lines)
   const words = h.name.split(" ");
   let l1 = "", l2 = "";
   words.forEach(w => {
@@ -236,9 +257,16 @@ function drawWheel() {
     txt(CX, CY + RH - 6, "▲ up", {"text-anchor":"middle", "font-size":9, fill:"#bbb"});
 }
 
+
+function goto(id) {
+  state.hub = id;
+  state.merged = false;           //unmerge on level change
+  render();
+}
+  
 function upOne() {
   const p = PARENT[state.hub];
-  if (p) { state.hub = p.id; render(); }
+  if (p) goto(p.id);
 }
 
 /* ---- hub trend chart ---- */
@@ -285,13 +313,15 @@ function drawChart() {
 function drawTable() {
   const tb = document.querySelector("#spokes tbody");
   tb.innerHTML = "";
-  (hub().children || []).forEach(k => {
+  const spokes = spokeList();
+  spokes.forEach(sp => {
+    const k = sp.node;
     const s = scoreOf(k, curYear()), b = scoreOf(k, baseYear());
     const tr = document.createElement("tr");
     tr.title = "Click to zoom into " + k.name;
-    tr.addEventListener("click", () => { state.hub = k.id; render(); });
+    tr.addEventListener("click", () => goto(k.id));
     const cols = [
-      {c:"", t:k.name, colorSwatch:true},
+      {c:"", t: k.name + (sp.group ? " · " + sp.group.name : ""), swatch: sp.group ? colorOf(sp.group) : colorOf(k)},
       {c:"num", t:s === null ? "—" : s},
       {c:"num", t:b === null ? "—" : b},
       {c:"num", t:k.max == null ? "—" : k.max},
@@ -300,10 +330,10 @@ function drawTable() {
     cols.forEach(cd => {
       const td = document.createElement("td");
       if (cd.c) td.className = cd.c;
-      if (cd.colorSwatch) {
+      if (cd.swatch !== undefined) {
         const dot = document.createElement("span");
         dot.style.cssText = "display:inline-block;width:9px;height:9px;" +
-          "border-radius:2px;margin-right:6px;background:" + colorOf(k);
+          "border-radius:2px;margin-right:6px;background:" + cd.swatch;
         td.appendChild(dot);
         td.appendChild(document.createTextNode(cd.t));
       } else td.textContent = cd.t;
@@ -311,7 +341,7 @@ function drawTable() {
     });
     tb.appendChild(tr);
   });
-  if (!(hub().children || []).length) {
+  if (!spokes.length) {
     const tr = document.createElement("tr");
     const td = document.createElement("td");
     td.colSpan = 5; td.textContent = "Nothing below this level.";
@@ -380,7 +410,7 @@ function drawChrome() {
     if (i === chain.length - 1) sp.className = "here";
     else {
       sp.style.cursor = "pointer";
-      sp.addEventListener("click", () => { state.hub = n.id; render(); });
+      sp.addEventListener("click", () => goto(k.id));
     }
     cr.appendChild(sp);
   });
@@ -391,9 +421,25 @@ function drawChrome() {
     const b = document.createElement("button");
     b.textContent = y + (i === 0 ? " (baseline)" : "");
     if (i === state.yi) b.className = "on";
-    b.addEventListener("click", () => { state.yi = i; render(); });
+    b.addEventListener("click", () => goto(k.id));
     yr.appendChild(b);
   });
+  // merge toggle (only offered when the current hub can merge)
+  const mw = document.getElementById("mergeWrap");
+  mw.innerHTML = "";
+  const kids = hub().children || [];
+  const kidLv = kids[0] ? levelOf(kids[0]) : null;
+  const hasGrandkids = kids.some(k => (k.children || []).length > 0);
+  const mergeable = kidLv && kidLv.allow_merge === "yes" &&
+                    hasGrandkids && kids.length >= 2;
+  if (mergeable) {
+    const b = document.createElement("button");
+    b.textContent = state.merged ? "Ungrouped view" : "Grouped view";
+    b.title = "Show one level deeper, grouped by parent (colors = groups)";
+    if (state.merged) b.className = "on";
+    b.addEventListener("click", () => { state.merged = !state.merged; render(); });
+    mw.appendChild(b);
+  }
 }
 
 function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); drawDetail(); }
