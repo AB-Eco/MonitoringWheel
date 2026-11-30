@@ -1,8 +1,8 @@
 {
   "config": {
     "title": "Wheel Demo Project",
-    "subtitle": "HGMi multi-credit demo",
-    "footer": "Built by build_wheel_demo_workbook.py",
+    "subtitle": "Functional assessment example",
+    "footer": "Simplified functional assessment similar to HGMi.",
     "baseline_year": "2026"
   },
   "levels": [
@@ -13,7 +13,9 @@
       "maximum": null,
       "graph": "no",
       "roll_type": "organizational",
-      "allow_merge": "yes"
+      "allow_merge": "yes",
+      "allow_summary": "",
+      "summary_type": ""
     },
     {
       "level_id": 2,
@@ -22,7 +24,9 @@
       "maximum": null,
       "graph": "no",
       "roll_type": "organizational",
-      "allow_merge": "yes"
+      "allow_merge": "yes",
+      "allow_summary": "",
+      "summary_type": ""
     },
     {
       "level_id": 3,
@@ -31,7 +35,9 @@
       "maximum": null,
       "graph": "no",
       "roll_type": "organizational",
-      "allow_merge": "yes"
+      "allow_merge": "yes",
+      "allow_summary": "",
+      "summary_type": ""
     },
     {
       "level_id": 4,
@@ -40,7 +46,9 @@
       "maximum": "payload: Acres",
       "graph": "no",
       "roll_type": "none",
-      "allow_merge": "yes"
+      "allow_merge": "yes",
+      "allow_summary": "",
+      "summary_type": ""
     },
     {
       "level_id": 5,
@@ -49,7 +57,9 @@
       "maximum": "parent payload (WAA acres)",
       "graph": "yes",
       "roll_type": "none",
-      "allow_merge": "yes"
+      "allow_merge": "yes",
+      "allow_summary": "yes",
+      "summary_type": "sum"
     },
     {
       "level_id": 6,
@@ -58,7 +68,9 @@
       "maximum": 1,
       "graph": "yes",
       "roll_type": "none",
-      "allow_merge": "no"
+      "allow_merge": "no",
+      "allow_summary": "",
+      "summary_type": ""
     }
   ],
   "years": [
@@ -72,6 +84,7 @@
     "payload": null,
     "max": null,
     "scores": {},
+    "summaries": [],
     "children": [
       {
         "id": 2,
@@ -80,6 +93,7 @@
         "payload": null,
         "max": null,
         "scores": {},
+        "summaries": [],
         "children": [
           {
             "id": 4,
@@ -88,6 +102,44 @@
             "payload": null,
             "max": null,
             "scores": {},
+            "summaries": [
+              {
+                "name": "Physical",
+                "by_year": {
+                  "2026": 14.7,
+                  "2027": 22.755
+                },
+                "max": 45.0,
+                "contributors": [
+                  "LM-WAA1",
+                  "LM-WAA2"
+                ]
+              },
+              {
+                "name": "Biological",
+                "by_year": {
+                  "2026": 16.8,
+                  "2027": 19.5
+                },
+                "max": 45.0,
+                "contributors": [
+                  "LM-WAA1",
+                  "LM-WAA2"
+                ]
+              },
+              {
+                "name": "Chemical",
+                "by_year": {
+                  "2026": 31.5,
+                  "2027": 38.25
+                },
+                "max": 45.0,
+                "contributors": [
+                  "LM-WAA1",
+                  "LM-WAA2"
+                ]
+              }
+            ],
             "children": [
               {
                 "id": 5,
@@ -99,6 +151,7 @@
                 },
                 "max": null,
                 "scores": {},
+                "summaries": [],
                 "children": [
                   {
                     "id": 11,
@@ -116,6 +169,7 @@
                         "method": "Non-forested Physical FCU = FCI x acres"
                       }
                     },
+                    "summaries": [],
                     "children": [
                       {
                         "id": 23,
@@ -133,6 +187,7 @@
                             "method": "percent of reference"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -181,6 +236,7 @@
                             "method": "criteria lookup"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -229,6 +285,7 @@
                             "method": "percent of reference"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -280,6 +337,7 @@
                         "method": "Non-forested Biological FCU = FCI x acres"
                       }
                     },
+                    "summaries": [],
                     "children": [
                       {
                         "id": 26,
@@ -297,6 +355,7 @@
                             "method": "percent of reference"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -348,6 +407,7 @@
                         "method": "Non-forested Chemical FCU = FCI x acres"
                       }
                     },
+                    "summaries": [],
                     "children": [
                       {
                         "id": 27,
@@ -365,6 +425,7 @@
                             "method": "criteria lookup"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -413,6 +474,7 @@
                             "method": "direct rating"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -461,6 +523,7 @@
                 },
                 "max": null,
                 "scores": {},
+                "summaries": [],
                 "children": [
                   {
                     "id": 14,
@@ -478,6 +541,7 @@
                         "method": "Non-forested Physical FCU = FCI x acres"
                       }
                     },
+                    "summaries": [],
                     "children": [
                       {
                         "id": 29,
@@ -495,6 +559,7 @@
                             "method": "percent of reference"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -543,6 +608,7 @@
                             "method": "criteria lookup"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -591,6 +657,7 @@
                             "method": "percent of reference"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -642,6 +709,7 @@
                         "method": "Non-forested Biological FCU = FCI x acres"
                       }
                     },
+                    "summaries": [],
                     "children": [
                       {
                         "id": 32,
@@ -659,6 +727,7 @@
                             "method": "percent of reference"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -710,6 +779,7 @@
                         "method": "Non-forested Chemical FCU = FCI x acres"
                       }
                     },
+                    "summaries": [],
                     "children": [
                       {
                         "id": 33,
@@ -727,6 +797,7 @@
                             "method": "criteria lookup"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -775,6 +846,7 @@
                             "method": "direct rating"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -826,6 +898,7 @@
         "payload": null,
         "max": null,
         "scores": {},
+        "summaries": [],
         "children": [
           {
             "id": 7,
@@ -834,6 +907,7 @@
             "payload": null,
             "max": null,
             "scores": {},
+            "summaries": [],
             "children": [
               {
                 "id": 8,
@@ -845,6 +919,7 @@
                 },
                 "max": null,
                 "scores": {},
+                "summaries": [],
                 "children": [
                   {
                     "id": 17,
@@ -862,6 +937,7 @@
                         "method": "Forested Physical FCU = FCI x acres"
                       }
                     },
+                    "summaries": [],
                     "children": [
                       {
                         "id": 35,
@@ -879,6 +955,7 @@
                             "method": "percent of reference"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -927,6 +1004,7 @@
                             "method": "criteria lookup"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -978,6 +1056,7 @@
                         "method": "Forested Biological FCU = FCI x acres"
                       }
                     },
+                    "summaries": [],
                     "children": [
                       {
                         "id": 37,
@@ -995,6 +1074,7 @@
                             "method": "percent of reference"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -1043,6 +1123,7 @@
                             "method": "criteria lookup"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -1094,6 +1175,7 @@
                         "method": "Forested Chemical FCU = FCI x acres"
                       }
                     },
+                    "summaries": [],
                     "children": [
                       {
                         "id": 39,
@@ -1111,6 +1193,7 @@
                             "method": "criteria lookup"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -1159,6 +1242,7 @@
                             "method": "direct rating"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -1207,6 +1291,7 @@
             "payload": null,
             "max": null,
             "scores": {},
+            "summaries": [],
             "children": [
               {
                 "id": 10,
@@ -1218,6 +1303,7 @@
                 },
                 "max": null,
                 "scores": {},
+                "summaries": [],
                 "children": [
                   {
                     "id": 20,
@@ -1235,6 +1321,7 @@
                         "method": "Non-forested Physical FCU = FCI x acres"
                       }
                     },
+                    "summaries": [],
                     "children": [
                       {
                         "id": 41,
@@ -1252,6 +1339,7 @@
                             "method": "percent of reference"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -1300,6 +1388,7 @@
                             "method": "criteria lookup"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -1348,6 +1437,7 @@
                             "method": "percent of reference"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -1399,6 +1489,7 @@
                         "method": "Non-forested Biological FCU = FCI x acres"
                       }
                     },
+                    "summaries": [],
                     "children": [
                       {
                         "id": 44,
@@ -1416,6 +1507,7 @@
                             "method": "percent of reference"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -1467,6 +1559,7 @@
                         "method": "Non-forested Chemical FCU = FCI x acres"
                       }
                     },
+                    "summaries": [],
                     "children": [
                       {
                         "id": 45,
@@ -1484,6 +1577,7 @@
                             "method": "criteria lookup"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
@@ -1532,6 +1626,7 @@
                             "method": "direct rating"
                           }
                         },
+                        "summaries": [],
                         "children": [],
                         "measurements": [
                           {
