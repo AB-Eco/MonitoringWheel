@@ -212,6 +212,12 @@ function drawWheel() {
         el("path", {d:arcPath(RH + (b/k.max)*(RR-RH), a0+1, a1-1),
                     fill:"none", stroke:"#edea79", "stroke-width":2.5});
       }
+    }else {
+      // unscored or label-only spoke: hollow wedge outlined in its
+      // (group-)color — present, colored, and visibly empty
+      el("path", {d:wedgePath(RH, RR, a0, a1), fill:"none",
+                  stroke:col, "stroke-width":2.5, opacity:0.55,
+                  "stroke-dasharray":"5 4"});
     }
   });
 
