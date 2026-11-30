@@ -74,16 +74,16 @@
 "use strict";
 /* ---- constants (v1 geometry DNA) ---- */
 const CX = 310, CY = 315, RH = 62, RR = 245, GAP = 0.6;
-const PALETTE = ["#e0574b","#e08b3c","#d4b13a","#7fb548","#48a58f",
-                 "#4f9fd4","#6d7bd4","#9a6dd4","#d46db4","#8a8f98",
-                 "#b0764a","#5a9e6e"];
+const PALETTE = ["#7bc5ff","#0E90C2","#00646e","#93a4b6","#414755",
+                 "#4C4483","#142f56","#edea79","#97a641","#135728",
+                 "#e39801","#ba822d"];
 const svg  = document.getElementById("wheel");
 const chsv = document.getElementById("chart");
 
 /* ---- state ---- */
 let DATA = null;
 const NODE = {}, PARENT = {};
-const state = { hub: null, yi: 0 };
+const state = { hub: null, yi: 0, merged: false };
 
 /* ---- tiny DOM/SVG helpers ---- */
 function el(tag, attrs, parent) {
@@ -142,6 +142,19 @@ function arcPath(r, a0, a1) {
   return `M${x0},${y0} A${r},${r} 0 ${big} 1 ${x1},${y1}`;
 }
 
+/* ---- for allowing merge layers ---- */
+function spokeList() {
+  const h = hub();
+  if (!state.merged) return (h.children || []).map(k => ({node: k, group: null}));
+  const kidLv = (h.children || [])[0] && levelOf(h.children[0]);
+  if (!kidLv || kidLv.allow_merge !== "yes")
+    return (h.children || []).map(k => ({node: k, group: null}));
+  const out = [];
+  (h.children || []).forEach(g =>
+    (g.children || []).forEach(gc => out.push({node: gc, group: g})));
+  return out;
+}
+
 /* ---- wheel ---- */
 function drawWheel() {
   svg.innerHTML = "";
@@ -171,7 +184,7 @@ function drawWheel() {
       // baseline ghost (v1 DNA: solid #edea79, first year only)
       if (b !== null && b !== s && state.yi !== 0) {
         el("path", {d:arcPath(RH + (b/k.max)*(RR-RH), a0+1, a1-1),
-                    fill:"none", stroke:"#edea79", "stroke-width":2.5});
+                    fill:"none", stroke:"#7e315b", "stroke-width":2.5});
       }
     }
 
