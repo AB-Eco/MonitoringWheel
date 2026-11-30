@@ -204,7 +204,7 @@ function drawWheel() {
   // pointer-events:none so the thin strokes never intercept clicks.
   for (let f = 1; f <= 5; f++) {
     el("circle", {cx:CX, cy:CY, r:RH + f*(RR-RH)/5, fill:"none",
-                  stroke:"#b9b5aa", "stroke-width":1,
+                  stroke:"#ccc", "stroke-width":1,
                   "stroke-dasharray":"3 4", "pointer-events":"none"});
   }
 
