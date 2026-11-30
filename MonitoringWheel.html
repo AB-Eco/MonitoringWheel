@@ -430,9 +430,8 @@ function drawChrome() {
   mw.innerHTML = "";
   const kids = hub().children || [];
   const kidLv = kids[0] ? levelOf(kids[0]) : null;
-  const hasGrandkids = kids.some(k => (k.children || []).length > 0);
-  const mergeable = kidLv && kidLv.allow_merge === "yes" &&
-                    hasGrandkids && kids.length >= 2;
+  const nGrands = kids.reduce((t,k) => t + (k.children || []).length,0);
+  const mergeable = kidLv && kidLv.allow_merge === "yes" && nGrands >= 2;
   if (mergeable) {
     const b = document.createElement("button");
     b.textContent = state.merged ? "Ungrouped view" : "Grouped view";
@@ -465,8 +464,7 @@ function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); drawDet
   document.getElementById("footer").textContent =
     (DATA.config.footer || "") +
     (DATA.config.footer ? " · " : "") +
-    "Baseline year " + DATA.config.baseline_year +
-    " (derived from data, never hardcoded).";
+    "Simplified functional assessment similar to HGMi.";
   render();
 })();
 </script>
