@@ -169,6 +169,13 @@ function drawWheel() {
   }
 
   const slot = spokes.length ? 360 / spokes.length : 360;
+
+  // label sizing for wedge-interior names (adapts to spoke density)
+  const rLab = (RH + RR) / 2 + 12;
+  const fs = Math.max(8.5, Math.min(11, slot * 0.55));
+  const maxChars = Math.max(5,
+      Math.floor((rLab * rad(slot) * 0.9) / (fs * 0.55)));
+
   spokes.forEach((sp, i) => {
     const k = sp.node;
     const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP, mid = (a0+a1)/2;
@@ -184,33 +191,42 @@ function drawWheel() {
     if (graphable(k) && s !== null && k.max) {
       el("path", {d:wedgePath(RH, RH + (s/k.max)*(RR-RH), a0, a1),
                   fill:col, stroke:"#fff", "stroke-width":1});
-      // baseline ghost 
       if (b !== null && b !== s && state.yi !== 0) {
         el("path", {d:arcPath(RH + (b/k.max)*(RR-RH), a0+1, a1-1),
-                    fill:"none", stroke:"#7e315b", "stroke-width":2.5});
+                    fill:"none", stroke:"#edea79", "stroke-width":2.5});
       }
     }
 
-    // click target = whole slot
-    const hit = el("path", {d:wedgePath(RH, RR, a0, a1), fill:"transparent",
-                            cursor:"pointer"});
-    hit.addEventListener("click", () => goto(k.id));
-
-    // outside label
-    const [lx, ly] = pt(RR + 14, mid);
+    // outside the rim: score / status line (name no longer lives here)
+    const [ox, oy] = pt(RR + 14, mid);
     const anchor = Math.abs(Math.cos(rad(mid))) < 0.3 ? "middle"
                  : (Math.cos(rad(mid)) > 0 ? "start" : "end");
-    const label = k.name.length > 26 ? k.name.slice(0,24) + "…" : k.name;
-    txt(lx, ly - 2, label, {"text-anchor":anchor, "font-size":11.5, fill:"#2b2b33"});
-    txt(lx, ly + 12, s === null ? (graphable(k) ? "no data" : "zoom to")
+    txt(ox, oy - 2, s === null ? (graphable(k) ? "no data" : "label only")
        : `${s}${k.max ? " / " + k.max : ""}`,
        {"text-anchor":anchor, "font-size":10.5, "font-weight":"bold",
         fill: s === null ? "#aaa" : col});
+
+    // ON the wedge: spoke name, rotated to lie along the spoke.
+    // Cream halo (paint-order) keeps it legible on colored wedges AND
+    // on the gray remainder of low-scoring/label-only spokes.
+    const [tx, ty] = pt(rLab, mid);
+    let rot = mid;                                   // read outward
+    if (Math.cos(rad(mid)) < -0.001) rot += 180;     // flip on left half
+    const nm = k.name.length > maxChars ? k.name.slice(0, maxChars - 1) + "…" : k.name;
+    txt(tx, ty, nm,
+        {"transform":`rotate(${rot} ${tx} ${ty})`,
+         "text-anchor":"middle", "dominant-baseline":"central",
+         "font-size":fs, "font-weight":"bold", fill:"#2b2b33",
+         stroke:"#fffdf8", "stroke-width":2.5, "paint-order":"stroke"});
+
+    // click target painted LAST so it overlays name + wedges together —
+    // the whole slot (label included) is one clickable surface
+    const hit = el("path", {d:wedgePath(RH, RR, a0, a1), fill:"transparent",
+                            cursor:"pointer"});
+    hit.addEventListener("click", () => goto(k.id));
   });
 
-  // group-band arcs just outside the rim (merged view only).
-  // Spokes are ordered by group (spokeList walks groups in order), so
-  // contiguous runs = groups.
+  // group-band arcs + outer group labels (merged view only)
   if (spokes.some(sp => sp.group)) {
     const runs = [];
     spokes.forEach((sp, i) => {
@@ -224,6 +240,18 @@ function drawWheel() {
       const a0 = -90 + r.start*slot + 0.3, a1 = -90 + (r.start + r.n)*slot - 0.3;
       el("path", {d:arcPath(RR + 6, a0, a1), fill:"none",
                   stroke:colorOf(r.group), "stroke-width":7, opacity:0.85});
+
+      // group name outside the band: RR+6 ± ~4 band thickness, so RR+30
+      // clears bands AND the RR+14 score line with room to spare
+      const gm = -90 + (r.start + r.n/2) * slot;
+      const [gx, gy] = pt(RR + 30, gm);
+      const gnm = r.group.name.length > 22
+                ? r.group.name.slice(0, 21) + "…" : r.group.name;
+      const gl = txt(gx, gy, gnm,
+          {"text-anchor":"middle", "font-size":11, "font-weight":"bold",
+           fill:colorOf(r.group)});
+      gl.style.cursor = "pointer";
+      gl.addEventListener("click", () => goto(r.group.id));
     });
   }
 
@@ -463,8 +491,7 @@ function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); drawDet
   document.getElementById("subtitle").textContent = DATA.config.subtitle || "";
   document.getElementById("footer").textContent =
     (DATA.config.footer || "") +
-    (DATA.config.footer ? " · " : "") +
-    "Simplified functional assessment similar to HGMi.";
+    (DATA.config.footer ? " · " : "") + "";
   render();
 })();
 </script>
