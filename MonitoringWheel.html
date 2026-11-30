@@ -202,7 +202,7 @@ function drawWheel() {
                  : (Math.cos(rad(mid)) > 0 ? "start" : "end");
     const label = k.name.length > 26 ? k.name.slice(0,24) + "…" : k.name;
     txt(lx, ly - 2, label, {"text-anchor":anchor, "font-size":11.5, fill:"#2b2b33"});
-    txt(lx, ly + 12, s === null ? (graphable(k) ? "no data" : "label only")
+    txt(lx, ly + 12, s === null ? (graphable(k) ? "no data" : "zoom to")
        : `${s}${k.max ? " / " + k.max : ""}`,
        {"text-anchor":anchor, "font-size":10.5, "font-weight":"bold",
         fill: s === null ? "#aaa" : col});
