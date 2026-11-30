@@ -410,7 +410,7 @@ function drawChrome() {
     if (i === chain.length - 1) sp.className = "here";
     else {
       sp.style.cursor = "pointer";
-      sp.addEventListener("click", () => goto(k.id));
+      sp.addEventListener("click", () => goto(n.id));
     }
     cr.appendChild(sp);
   });
@@ -420,26 +420,26 @@ function drawChrome() {
   DATA.years.forEach((y, i) => {
     const b = document.createElement("button");
     b.textContent = y + (i === 0 ? " (baseline)" : "");
-    if (i === state.yi) b.className = "on";
-    b.addEventListener("click", () => goto(k.id));
+    if (i === state.yi) b.className = "button on" === "" ? "on" : "on";
+    b.addEventListener("click", () => { state.yi = i; render(); });
     yr.appendChild(b);
-  
-    // merge toggle (only offered when the current hub can merge)
-    const mw = document.getElementById("mergeWrap");
-    mw.innerHTML = "";
-    const kids = hub().children || [];
-    const kidLv = kids[0] ? levelOf(kids[0]) : null;
-    const hasGrandkids = kids.some(k => (k.children || []).length > 0);
-    const mergeable = kidLv && kidLv.allow_merge === "yes" &&
+  });
+
+  // merge toggle (only offered when the current hub can merge)
+  const mw = document.getElementById("mergeWrap");
+  mw.innerHTML = "";
+  const kids = hub().children || [];
+  const kidLv = kids[0] ? levelOf(kids[0]) : null;
+  const hasGrandkids = kids.some(k => (k.children || []).length > 0);
+  const mergeable = kidLv && kidLv.allow_merge === "yes" &&
                     hasGrandkids && kids.length >= 2;
-    if (mergeable) {
-      const b = document.createElement("button");
-      b.textContent = state.merged ? "Ungrouped view" : "Grouped view";
-      b.title = "Show one level deeper, grouped by parent (colors = groups)";
-      if (state.merged) b.className = "on";
-      b.addEventListener("click", () => { state.merged = !state.merged; render(); });
-      mw.appendChild(b);
-    }
+  if (mergeable) {
+    const b = document.createElement("button");
+    b.textContent = state.merged ? "Ungrouped view" : "Grouped view";
+    b.title = "Show one level deeper, grouped by parent (colors = groups)";
+    if (state.merged) b.className = "on";
+    b.addEventListener("click", () => { state.merged = !state.merged; render(); });
+    mw.appendChild(b);
   }
 }
 
