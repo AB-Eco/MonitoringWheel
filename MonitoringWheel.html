@@ -63,18 +63,22 @@
 <div class="grid">
   <svg id="wheel" viewBox="0 0 620 660" role="img" aria-label="recovery wheel"></svg>
   <aside>
-    <h3 id="chartTitle">Hub trend</h3>
-    <svg id="chart" viewBox="0 0 380 240" width="380"></svg>
-    <h3>Spokes</h3>
-    <table id="spokes">
-      <thead><tr><th>Name</th><th class="num">Score</th><th class="num">Baseline</th>
-                 <th class="num">Max</th><th>Method</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <!-- NEW: raw-measurement drill-down -->
-    <div id="detailWrap"></div>
-  </aside>
+    <div id="chartSection">
+      <h3 id="chartTitle">Hub trend</h3>
+      <svg id="chart" viewBox="0 0 380 240" width="380"></svg>
+    </div>
+    <div id="tableSection">
+      <h3>Spokes</h3>
+      <table id="spokes">
+        <thead><tr><th>Name</th><th class="num">Score</th><th class="num">Baseline</th>
+                   <th class="num">Max</th><th>Method</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="detailWrap"></div>
+    </div>
+  </aside> 
 </div>
+
 <footer id="footer"></footer>
 
 <script>
@@ -528,7 +532,15 @@ function drawChrome() {
   }
 }
 
-function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); drawDetail(); }
+function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); drawDetail(); 
+  // hide empty panels: chart needs ≥1 hub score; table needs ≥1 spoke row
+  // organizational hubs keep their table of label-only spokes
+  const hubHasScores = DATA.years.some(y => scoreOf(hub(), y) !== null);
+  const spokeCount = spokeList().length;
+  document.getElementById("chartSection").style.display =
+    hubHasScores ? "" : "none";
+  document.getElementById("tableSection").style.display =
+    spokeCount ? "" : "none";}
 
 /* ---- boot ---- */
 (async function boot() {
