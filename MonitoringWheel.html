@@ -170,11 +170,9 @@ function drawWheel() {
 
   const slot = spokes.length ? 360 / spokes.length : 360;
 
-  // label sizing for wedge-interior names (adapts to spoke density)
+  // label sizing for wedge-interior labels (adapts to spoke density)
   const rLab = (RH + RR) / 2 + 12;
   const fs = Math.max(8.5, Math.min(11, slot * 0.55));
-  const maxChars = Math.max(5,
-      Math.floor((rLab * rad(slot) * 0.9) / (fs * 0.55)));
 
   spokes.forEach((sp, i) => {
     const k = sp.node;
@@ -197,30 +195,25 @@ function drawWheel() {
       }
     }
 
-    // outside the rim: score / status line (name no longer lives here)
-    const [ox, oy] = pt(RR + 14, mid);
-    const anchor = Math.abs(Math.cos(rad(mid))) < 0.3 ? "middle"
-                 : (Math.cos(rad(mid)) > 0 ? "start" : "end");
-    txt(ox, oy - 2, s === null ? (graphable(k) ? "no data" : "label only")
-       : `${s}${k.max ? " / " + k.max : ""}`,
-       {"text-anchor":anchor, "font-size":10.5, "font-weight":"bold",
-        fill: s === null ? "#aaa" : col});
+    // ON the wedge: "Name (score / max)", rotated to lie along the spoke.
+    const sfx = s !== null
+      ? ` (${s}${k.max != null ? " / " + k.max : ""})`
+      : (graphable(k) ? " (no data)" : "");
+    const chordChars = Math.floor((rLab * rad(slot) * 0.95) / (fs * 0.55));
+    const availChars = Math.max(4, chordChars - sfx.length);
+    const nm = k.name.length > availChars
+             ? k.name.slice(0, availChars - 1) + "…" : k.name;
 
-    // ON the wedge: spoke name, rotated to lie along the spoke.
-    // Cream halo (paint-order) keeps it legible on colored wedges AND
-    // on the gray remainder of low-scoring/label-only spokes.
     const [tx, ty] = pt(rLab, mid);
     let rot = mid;                                   // read outward
     if (Math.cos(rad(mid)) < -0.001) rot += 180;     // flip on left half
-    const nm = k.name.length > maxChars ? k.name.slice(0, maxChars - 1) + "…" : k.name;
-    txt(tx, ty, nm,
+    txt(tx, ty, nm + sfx,
         {"transform":`rotate(${rot} ${tx} ${ty})`,
          "text-anchor":"middle", "dominant-baseline":"central",
          "font-size":fs, "font-weight":"bold", fill:"#2b2b33",
          stroke:"#fffdf8", "stroke-width":2.5, "paint-order":"stroke"});
 
-    // click target painted LAST so it overlays name + wedges together —
-    // the whole slot (label included) is one clickable surface
+    // click target painted LAST: whole slot (name included) is one surface
     const hit = el("path", {d:wedgePath(RH, RR, a0, a1), fill:"transparent",
                             cursor:"pointer"});
     hit.addEventListener("click", () => goto(k.id));
@@ -238,18 +231,33 @@ function drawWheel() {
     runs.forEach(r => {
       if (!r.group) return;
       const a0 = -90 + r.start*slot + 0.3, a1 = -90 + (r.start + r.n)*slot - 0.3;
-      el("path", {d:arcPath(RR + 6, a0, a1), fill:"none",
-                  stroke:colorOf(r.group), "stroke-width":7, opacity:0.85});
 
-      // group name outside the band: RR+6 ± ~4 band thickness, so RR+30
-      // clears bands AND the RR+14 score line with room to spare
+      // band itself is clickable — zoom into the whole group
+      const band = el("path", {d:arcPath(RR + 6, a0, a1), fill:"none",
+                                stroke:colorOf(r.group), "stroke-width":7,
+                                opacity:0.85, cursor:"pointer"});
+      band.addEventListener("click", () => goto(r.group.id));
+
+      // group label WITH its own score, rotated to the circle's tangent
+      const gs = scoreOf(r.group, curYear());
+      const gsfx = gs !== null
+        ? ` (${gs}${r.group.max != null ? " / " + r.group.max : ""})`
+        : "";
+      const gnm = r.group.name.length > (24 - gsfx.length)
+                ? r.group.name.slice(0, 23 - gsfx.length) + "…" : r.group.name;
+
       const gm = -90 + (r.start + r.n/2) * slot;
-      const [gx, gy] = pt(RR + 30, gm);
-      const gnm = r.group.name.length > 22
-                ? r.group.name.slice(0, 21) + "…" : r.group.name;
-      const gl = txt(gx, gy, gnm,
-          {"text-anchor":"middle", "font-size":11, "font-weight":"bold",
-           fill:colorOf(r.group)});
+      const [gx, gy] = pt(RR + 32, gm);
+
+      // tangential orientation, flipped whenever the raw rotation would
+      // render the text upside-down (rotation normalized to [-90, 90])
+      let grot = ((gm + 90) % 360 + 360) % 360;
+      if (grot > 90) grot -= 180;
+
+      const gl = txt(gx, gy, gnm + gsfx,
+          {"transform":`rotate(${grot} ${gx} ${gy})`,
+           "text-anchor":"middle", "dominant-baseline":"central",
+           "font-size":11, "font-weight":"bold", fill:colorOf(r.group)});
       gl.style.cursor = "pointer";
       gl.addEventListener("click", () => goto(r.group.id));
     });
@@ -284,7 +292,6 @@ function drawWheel() {
   if (PARENT[h.id])
     txt(CX, CY + RH - 6, "▲ up", {"text-anchor":"middle", "font-size":9, fill:"#bbb"});
 }
-
 
 function goto(id) {
   state.hub = id;
