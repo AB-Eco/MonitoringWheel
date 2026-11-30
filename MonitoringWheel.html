@@ -13,8 +13,9 @@
   header { padding:14px 22px 0; background:#fff;
            border-bottom:1px solid var(--line); }
   header::after { content:""; display:block; height:3px; margin-top:10px;
-                  background:linear-gradient(90deg, var(--accent) 0 220px,
-                             var(--line) 220px); }
+                  background:linear-gradient(90deg, var(--accent) 140px,
+                              color-mix(in srgb, var(--accent) 25%, var(--line)) 340px,
+                             var(--line) 100%); }
   h1 { font-size:20px; margin:0; }
   .subtitle { font-size:13px; color:#777; margin:2px 0 10px; }
   .controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center;
@@ -215,11 +216,13 @@ function drawWheel() {
     }else {
       // unscored or label-only spoke: hollow wedge outlined in its
       // (group-)color — present, colored, and visibly empty
-      el("path", {d:wedgePath(RH, RR, a0, a1), fill:"none",
-                  stroke:col, "stroke-width":2.5, opacity:0.55,
-                  "stroke-dasharray":"5 4"});
+      el("path", {d:wedgePath(RH, RR, a0, a1),
+                  fill:col, opacity:0.08, "pointer-events":"none"});
+      el("path", {d:wedgePath(RH + 3, RR - 3, a0, a1),
+                  fill:"none", stroke:col, "stroke-width":3.5,
+                  opacity:0.7});
     }
-  });
+  }
 
   // ---- reference rings: on top of wedges, under labels.
   // pointer-events:none so the thin strokes never intercept clicks.
@@ -466,6 +469,7 @@ function drawTable() {
 function drawDetail() {
   const wrap = document.getElementById("detailWrap");
   wrap.innerHTML = "";
+  wrap.style.display = "none";
   const n = hub();
 
   // Case 1: the hub itself is a scored leaf -> show ITS raw measurements
@@ -476,6 +480,7 @@ function drawDetail() {
   const scoredLeaf = isLeaf(n) && scoreOf(n, curYear()) !== null;
 
   if (scoredLeaf || (!isLeaf(n) && ms.length)) {
+    wrap.style.display = "";
     const d = h(wrap, "div", "detail");
     h(d, "div", "dhead", "Raw measurements — " + n.name);
     if (methodOf(n, curYear()))
