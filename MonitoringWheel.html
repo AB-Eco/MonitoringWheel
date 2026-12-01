@@ -32,6 +32,8 @@
   button { font:inherit; font-size:12.5px; padding:3px 10px; border:1px solid var(--line);
            background:#fff; border-radius:4px; cursor:pointer; }
   button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  select { font:inherit; padding:3px 8px; border:1px solid var(--line);
+          background:#fff; border-radius:4px; cursor:pointer; }
 
   /* ---- panels: one box recipe for everything boxed ---- */
   .panel { background: var(--graphite); border:1px solid var(--line);
@@ -583,13 +585,17 @@ function drawChrome() {
 
   const yr = document.getElementById("years");
   yr.innerHTML = "";
+  const sel = document.createElement("select");
   DATA.years.forEach((y, i) => {
-    const b = document.createElement("button");
-    b.textContent = y + (i === 0 ? " (baseline)" : "");
-    if (i === state.yi) b.className = "button on" === "" ? "on" : "on";
-    b.addEventListener("click", () => { state.yi = i; render(); });
-    yr.appendChild(b);
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = y + (i === 0 ? " (baseline)" : "");
+    if (i === state.yi) opt.selected = true;
+    sel.appendChild(opt);
   });
+  sel.id = "yearSel";
+  sel.addEventListener("change", () => { state.yi = +sel.value; render(); });
+  yr.appendChild(sel);
 
   // merge toggle (only offered when the current hub can merge)
   const mw = document.getElementById("mergeWrap");
