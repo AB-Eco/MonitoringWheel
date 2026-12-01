@@ -166,6 +166,10 @@ function h(elm, tag, cls, textVal) {          // HTML helper for detail panel
   elm.appendChild(n);
   return n;
 }
+function focusSpoke(i) {
+  const hits = svg.querySelectorAll('path[role="button"]');
+  if (hits[i]) hits[i].focus();
+}
 
 /* ---- model access ---- */
 function walk(node, parent) {
