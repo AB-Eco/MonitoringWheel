@@ -303,9 +303,9 @@ function drawWheel() {
            stroke:"var(--cream)", "stroke-width":2.5, "paint-order":"stroke"});
     }
     const spokeLv = spokes[0] ? levelOf(spokes[0].node) : null;
-    txt(CX, CY + RR + 56,
+    txt(CX, CY - RR - 56,
         (spokeLv && spokeLv.units
-          ? "Wheel in units of " + spokeLv.units : "Spoke values"),
+          ? "" + spokeLv.units : "Spoke values"),
         {"text-anchor":"middle", "font-size":10.5, fill:"var(--ink)"});
   }
 
