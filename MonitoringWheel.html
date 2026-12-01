@@ -7,7 +7,7 @@
   :root { --ink:#343735; --cream-base:#FCFCFC; --cream:color-mix(in srgb, var(--cream-base) 10%, white); --line:#d8d4c8; --accent:#00517B; 
          --graphite-base:#343735; --graphite:color-mix(in srgb, var(--graphite-base) 5%, white);
          --ring-base:#343735; --ring:color-mix(in srgb, var(--ring-base) 30%, white);
-         --remainder-base:#343735; --remainder:color-mix(in srgb, var(--remainder-base) 15%, white);}
+         --remainder-base:#343735; --remainder:color-mix(in srgb, var(--remainder-base) 15%, white); --ghost:#ca563f;}
   * { box-sizing: border-box; }
   body { margin:0; font-family:Lato, Helvetica, Arial, sans-serif;
          background:var(--cream); color:var(--ink); }
@@ -246,7 +246,7 @@ function drawWheel() {
     }
   });
 
-  // ---- pass 2 reference rings: on top of wedges, under labels.
+  // ---- pass 2 reference rings: on top of wedges, under labels. Caption at the bottom
   if (showRings) {
     for (let f = 1; f <= 5; f++) {
       el("circle", {cx:CX, cy:CY, r:RH + f*(RR-RH)/5, fill:"none",
@@ -268,7 +268,16 @@ function drawWheel() {
         {"text-anchor":"middle", "font-size":10.5, fill:"#999"});
   }
 
-  
+    // legend: baseline ghost marker (hidden at the baseline year itself)
+  if (state.yi !== 0) {
+    const ly = CY + RR + 76;
+    el("line", {x1:CX-150, y1:ly, x2:CX-124, y2:ly,
+                stroke:"var(--ghost)", "stroke-width":3.5, "stroke-linecap":"round"});
+    txt(CX-117, ly + 3.5, "red arc = baseline score",
+        {"font-size":10.5, fill:"#8a8f98",
+         stroke:"var(--cream)", "stroke-width":2.5, "paint-order":"stroke"});
+  }
+
   // ---- pass 3: baseline ghosts (independent of current-year scores)
   spokes.forEach((sp, i) => {
     const k = sp.node;
@@ -279,7 +288,7 @@ function drawWheel() {
     const r = Math.max(RH + 2.5,
               Math.min(RH + (b/wheelMax)*(RR-RH), RR - 2));  // inset: 0% or 100% ghosts clear the rim and hub
     el("path", {d:arcPath(r, a0+1, a1-1), fill:"none",
-                stroke:"#ca563f", "stroke-width":2.5});
+                stroke:"var(--ghost)", "stroke-width":2.5});
   });
 
   // ---- pass 4: labels on the wedges
