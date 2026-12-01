@@ -296,9 +296,14 @@ function drawWheel() {
                     stroke:"#b9b5aa", "stroke-width":1,
                     "stroke-dasharray":"3 4", "pointer-events":"none"});
     }
+    const spokeLv = spokes[0] ? levelOf(spokes[0].node) : null;
     for (let f = 1; f <= 5; f++) {
       const r = RH + f*(RR-RH)/5;
-      txt(CX, CY - r - 4, String(+(wheelMax * f/5).toFixed(2)),
+      const val = +(wheelMax * f/5).toFixed(2);
+      const lbl = f === 5
+        ? val + (spokeLv && spokeLv.units ? " " + spokeLv.units : "")
+        : String(val);
+      txt(CX, CY - r - 4, lbl,
           {"text-anchor":"middle", "font-size":9, fill:"var(--ink)",
            stroke:"var(--cream)", "stroke-width":2.5, "paint-order":"stroke"});
     }
