@@ -589,7 +589,7 @@ function drawChrome() {
   DATA.years.forEach((y, i) => {
     const opt = document.createElement("option");
     opt.value = i;
-    opt.textContent = y + (i === 0 ? " (baseline)" : "");
+    opt.textContent = y + (i === 0 ? "" : "");
     if (i === state.yi) opt.selected = true;
     sel.appendChild(opt);
   });
