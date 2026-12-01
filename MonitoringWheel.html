@@ -296,7 +296,7 @@ function drawWheel() {
                 ? r.group.name.slice(0, 23 - gsfx.length) + "…" : r.group.name;
 
       const gm = -90 + (r.start + r.n/2) * slot;
-      const [gx, gy] = pt(RR + 32, gm);
+      const [gx, gy] = pt(RR + 26, gm);
 
       // tangential orientation, flipped whenever the raw rotation would
       // render the text upside-down (rotation normalized to [-90, 90])
