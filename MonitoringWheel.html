@@ -256,7 +256,7 @@ function drawWheel() {
     for (let f = 1; f <= 5; f++) {
       const r = RH + f*(RR-RH)/5;
       txt(CX, CY - r - 4, String(+(wheelMax * f/5).toFixed(2)),
-          {"text-anchor":"middle", "font-size":9, fill:"#8a8f98",
+          {"text-anchor":"middle", "font-size":9, fill:"var(--ink)",
            stroke:"var(--cream)", "stroke-width":2.5, "paint-order":"stroke"});
     }
     const spokeLv = spokes[0] ? levelOf(spokes[0].node) : null;
