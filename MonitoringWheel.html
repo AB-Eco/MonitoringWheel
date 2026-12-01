@@ -202,6 +202,15 @@ function drawWheel() {
   const rLab = (RH + RR) / 2 + 12;
   const fs = Math.max(8.5, Math.min(11, slot * 0.55));
 
+  // discover whether this wheel has ONE common max across scored spokes
+  const scoredMaxes = spokes
+    .filter(sp => scoreOf(sp.node, curYear()) !== null &&
+                  sp.node.max != null)
+    .map(sp => sp.node.max);
+  const commonMax = scoredMaxes.length >= 2 &&
+                    scoredMaxes.every(m => Math.abs(m - scoredMaxes[0]) < 1e-9)
+                  ? scoredMaxes[0] : null;
+
   // ---- pass 1: wedges
   spokes.forEach((sp, i) => {
     const k = sp.node;
@@ -240,6 +249,17 @@ function drawWheel() {
       el("circle", {cx:CX, cy:CY, r:RH + RR-RH, fill:"none",
                   stroke:"var(--accent)", "stroke-width":2,
                   "stroke-dasharray":"3 4", "pointer-events":"none"});
+
+  // ring labels: absolute values when a common max exists, else %
+  for (let f = 1; f <= 5; f++) {
+    const r = RH + f*(RR-RH)/5;
+    const lbl = commonMax !== null
+      ? +(commonMax * f/5).toFixed(2)
+      : (f*20) + "%";
+    txt(CX, CY - r - 4, String(lbl),
+        {"text-anchor":"middle", "font-size":9, fill:"#8a8f98",
+         stroke:"var(--cream)", "stroke-width":2.5, "paint-order":"stroke"});
+  }
 
   // ---- pass 2: labels on the wedges
   spokes.forEach((sp, i) => {
@@ -354,6 +374,18 @@ function drawWheel() {
     t.style.cursor = PARENT[h.id] ? "pointer" : "default";
     if (PARENT[h.id]) t.addEventListener("click", upOne);
   });
+
+  // units caption, reflecting which labeling regime is active
+  const spokeLv = spokes[0] ? levelOf(spokes[0].node) : null;
+  const capTail = commonMax !== null
+    ? "rings = 20% steps of " + commonMax + " " +
+      (spokeLv && spokeLv.units ? spokeLv.units : "")
+    : "rings = % of each spoke's own maximum";
+  txt(CX, CY + RR + 56,
+      spokeLv && spokeLv.units && commonMax === null
+        ? "Spoke values in " + spokeLv.units + " · " + capTail
+        : capTail.charAt(0).toUpperCase() + capTail.slice(1),
+      {"text-anchor":"middle", "font-size":10.5, fill:"#999"});
   
 }    //end drawWheel
 
