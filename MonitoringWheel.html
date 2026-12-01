@@ -383,19 +383,6 @@ function drawWheel() {
     t.style.cursor = PARENT[h.id] ? "pointer" : "default";
     if (PARENT[h.id]) t.addEventListener("click", upOne);
   });
-
-  // units caption, reflecting which labeling regime is active
-  const spokeLv = spokes[0] ? levelOf(spokes[0].node) : null;
-  const capTail = commonMax !== null
-    ? "rings = 20% steps of " + commonMax + " " +
-      (spokeLv && spokeLv.units ? spokeLv.units : "")
-    : "rings = % of each spoke's own maximum";
-  txt(CX, CY + RR + 56,
-      spokeLv && spokeLv.units && commonMax === null
-        ? "Spoke values in " + spokeLv.units + " · " + capTail
-        : capTail.charAt(0).toUpperCase() + capTail.slice(1),
-      {"text-anchor":"middle", "font-size":10.5, fill:"#999"});
-  
 }    //end drawWheel
 
 function goto(id) {
