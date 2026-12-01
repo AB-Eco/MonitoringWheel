@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monitoring Wheel</title>
 <style>
   :root { --ink:#343735; --cream-base:#FCFCFC; --cream:color-mix(in srgb, var(--cream-base) 10%, white); --line:#d8d4c8; --accent:#00517B; 
@@ -73,6 +74,24 @@
   .err { display:none; margin:20px; padding:14px 18px; background:#fdecea;
          border:1px solid #f5b7b1; border-radius:6px; font-size:14px; }
   footer { padding:10px 22px 24px; font-size:11.5px; color:#999; }
+  @media (max-width: 1020px) {
+    .grid { grid-template-columns: 1fr; }
+    aside { max-width: 640px; }
+    svg#wheel { width: 100%; }            /* full fluid width */
+    #chartSection { max-width: 100%; }
+  }
+  @media (max-width: 480px) {
+    header { padding: 10px 12px 0; }
+    header::after { margin-left: -12px; margin-right: -12px; }
+    .grid { padding: 10px 12px 0; gap: 8px; }
+    .controls { gap: 8px; }
+    h1 { font-size: 17px; }
+    .crumb { font-size: 11.5px; }
+  }
+  @media (max-width: 1020px) {
+    td:nth-child(5) { max-width: 180px; overflow:hidden;
+                     text-overflow:ellipsis; white-space:nowrap;}
+  }
 </style>
 </head>
 <body>
@@ -212,7 +231,6 @@ function readHash() {
     const eq = kv.indexOf("=");
     if (eq > 0) params[kv.slice(0, eq)] = decodeURIComponent(kv.slice(eq + 1));
   });
-
   // walk the path from the root, one name at a time
   if (params.p) {
     let node = DATA.tree;
@@ -245,7 +263,8 @@ function drawWheel() {
 
   // label sizing for wedge-interior labels (adapts to spoke density)
   const rLab = (RH + RR) / 2 + 12;
-  const fs = Math.max(8.5, Math.min(11, slot * 0.55));
+  const narrow = window.innerWidth <= 480;
+  const fs = Math.max(narrow ? 10.5 : 8.5, Math.min(11, slot * 0.55));
 
   // discover whether this wheel has ONE common max across scored spokes
   const scoredMaxes = spokes
@@ -629,7 +648,10 @@ function drawChrome() {
   const cr = document.getElementById("crumb");
   cr.innerHTML = "";
   const chain = [...ancestors(hub()), hub()];
-  chain.forEach((n, i) => {
+  const shown = chain.length > 3
+    ? ["...", ...chain.slice(chain.length - 2)]
+    : chain;
+  shown.forEach((n, i) => {
     const sp = document.createElement("span");
     sp.textContent = n.name + (i < chain.length - 1 ? " ▸ " : "");
     if (i === chain.length - 1) sp.className = "here";
