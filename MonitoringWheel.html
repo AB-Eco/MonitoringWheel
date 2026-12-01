@@ -48,6 +48,10 @@
   .grid { display:grid; grid-template-columns: 640px 1fr; gap:12px;
           padding:12px 22px 0; align-items:start; }
   svg#wheel { width:640px; max-width:100%; height:auto; }
+  svg [role="button"]:focus { outline: none; }
+  svg [role="button"]:focus-visible {
+    stroke: var(--accent); stroke-width: 3; fill: rgba(109,74,255,0.12);
+  }
 
   aside h3 { font-size:13px; margin:0 0 6px; text-transform:uppercase;
              letter-spacing:.06em; color:#00517B; }
