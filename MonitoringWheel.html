@@ -619,7 +619,7 @@ function drawChrome() {
   const mergeable = kidLv && kidLv.allow_merge === "yes" && nGrands >= 2;
   if (mergeable) {
     const b = document.createElement("button");
-    b.textContent = state.merged ? "Merge next level" : "Unmerge view";
+    b.textContent = state.merged ? "Unmerge view" : "Merge next level";
     b.title = "Show one level deeper, grouped by parent (colors = groups)";
     if (state.merged) b.className = "on";
     b.addEventListener("click", () => { state.merged = !state.merged; render(); });
