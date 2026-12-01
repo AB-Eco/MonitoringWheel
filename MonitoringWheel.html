@@ -246,6 +246,49 @@ function drawWheel() {
     }
   });
 
+  // group-band arcs + outer group labels (merged view only)
+  if (spokes.some(sp => sp.group)) {
+    const runs = [];
+    spokes.forEach((sp, i) => {
+      const gid = sp.group ? sp.group.id : null;
+      const last = runs[runs.length - 1];
+      if (last && last.gid === gid) last.n++;
+      else runs.push({gid: gid, group: sp.group, start: i, n: 1});
+    });
+    runs.forEach(r => {
+      if (!r.group) return;
+      const a0 = -90 + r.start*slot + 0.3, a1 = -90 + (r.start + r.n)*slot - 0.3;
+      // band itself is clickable — zoom into the whole group
+      const band = el("path", {d:arcPath(RR + 6, a0, a1), fill:"none",
+                                stroke:colorOf(r.group), "stroke-width":7,
+                                opacity:0.85, cursor:"pointer"});
+      band.addEventListener("click", () => goto(r.group.id));
+      // group label with its own score, rotated to the circle's tangent
+      const gs = scoreOf(r.group, curYear());
+      const gsfx = gs !== null
+        ? ` (${gs}${r.group.max != null ? " / " + r.group.max : ""})`
+        : "";
+      const gnm = r.group.name.length > (24 - gsfx.length)
+                ? r.group.name.slice(0, 23 - gsfx.length) + "…" : r.group.name;
+
+      const gm = -90 + (r.start + r.n/2) * slot;
+      const [gx, gy] = pt(RR + 26, gm);
+      // tangential orientation, flipped whenever the raw rotation would
+      // render the text upside-down (rotation normalized to [-90, 90])
+      let grot = ((gm + 90) % 360 + 360) % 360; //0..360
+      if (grot > 180) grot -= 360;              //-180,180
+      if (grot > 90) grot -= 180;               //-90,90
+      else if (grot < -90) grot += 180;         //symmetric guard
+
+      const gl = txt(gx, gy, gnm + gsfx,
+          {"transform":`rotate(${grot} ${gx} ${gy})`,
+           "text-anchor":"middle", "dominant-baseline":"central",
+           "font-size":11, "font-weight":"bold", fill:colorOf(r.group)});
+      gl.style.cursor = "pointer";
+      gl.addEventListener("click", () => goto(r.group.id));
+    });
+  }
+
   // ---- pass 2 reference rings: on top of wedges, under labels. Caption at the bottom
   if (showRings) {
     for (let f = 1; f <= 5; f++) {
@@ -329,52 +372,6 @@ function drawWheel() {
                             cursor:"pointer"});
     hit.addEventListener("click", () => goto(k.id));
   });
-
-  // group-band arcs + outer group labels (merged view only)
-  if (spokes.some(sp => sp.group)) {
-    const runs = [];
-    spokes.forEach((sp, i) => {
-      const gid = sp.group ? sp.group.id : null;
-      const last = runs[runs.length - 1];
-      if (last && last.gid === gid) last.n++;
-      else runs.push({gid: gid, group: sp.group, start: i, n: 1});
-    });
-    runs.forEach(r => {
-      if (!r.group) return;
-      const a0 = -90 + r.start*slot + 0.3, a1 = -90 + (r.start + r.n)*slot - 0.3;
-
-      // band itself is clickable — zoom into the whole group
-      const band = el("path", {d:arcPath(RR + 6, a0, a1), fill:"none",
-                                stroke:colorOf(r.group), "stroke-width":7,
-                                opacity:0.85, cursor:"pointer"});
-      band.addEventListener("click", () => goto(r.group.id));
-
-      // group label WITH its own score, rotated to the circle's tangent
-      const gs = scoreOf(r.group, curYear());
-      const gsfx = gs !== null
-        ? ` (${gs}${r.group.max != null ? " / " + r.group.max : ""})`
-        : "";
-      const gnm = r.group.name.length > (24 - gsfx.length)
-                ? r.group.name.slice(0, 23 - gsfx.length) + "…" : r.group.name;
-
-      const gm = -90 + (r.start + r.n/2) * slot;
-      const [gx, gy] = pt(RR + 26, gm);
-
-      // tangential orientation, flipped whenever the raw rotation would
-      // render the text upside-down (rotation normalized to [-90, 90])
-      let grot = ((gm + 90) % 360 + 360) % 360; //0..360
-      if (grot > 180) grot -= 360;              //-180,180
-      if (grot > 90) grot -= 180;               //-90,90
-      else if (grot < -90) grot += 180;         //symmetric guard
-
-      const gl = txt(gx, gy, gnm + gsfx,
-          {"transform":`rotate(${grot} ${gx} ${gy})`,
-           "text-anchor":"middle", "dominant-baseline":"central",
-           "font-size":11, "font-weight":"bold", fill:colorOf(r.group)});
-      gl.style.cursor = "pointer";
-      gl.addEventListener("click", () => goto(r.group.id));
-    });
-  }
 
   if (!spokes.length) {
     txt(CX, CY + RR + 40, "No sub-categories below this level — click the hub to go back up.",
