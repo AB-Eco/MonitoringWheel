@@ -30,10 +30,10 @@
   .crumb .here { color:var(--ink); font-weight:bold; }
   .years button { margin-right:4px; }
   button { font:inherit; font-size:12.5px; padding:3px 10px; border:1px solid var(--line);
-           background:#fff; border-radius:4px; cursor:pointer; }
+           background:var(--graphite); border-radius:4px; cursor:pointer; }
   button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
-  select { font:inherit; padding:3px 8px; border:1px solid var(--line);
-          background:#fff; border-radius:4px; cursor:pointer; }
+  select { font:inherit; font-size:12.5px; padding:3px 8px; border:1px solid var(--line);
+          background:var(--graphite); border-radius:4px; cursor:pointer; }
 
   /* ---- panels: one box recipe for everything boxed ---- */
   .panel { background: var(--graphite); border:1px solid var(--line);
@@ -619,7 +619,7 @@ function drawChrome() {
   const mergeable = kidLv && kidLv.allow_merge === "yes" && nGrands >= 2;
   if (mergeable) {
     const b = document.createElement("button");
-    b.textContent = state.merged ? "Ungrouped view" : "Grouped view";
+    b.textContent = state.merged ? "Merge next level" : "Unmerge view";
     b.title = "Show one level deeper, grouped by parent (colors = groups)";
     if (state.merged) b.className = "on";
     b.addEventListener("click", () => { state.merged = !state.merged; render(); });
