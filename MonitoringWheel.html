@@ -210,7 +210,16 @@ function drawWheel() {
   const commonMax = scoredMaxes.length >= 2 &&
                     scoredMaxes.every(m => Math.abs(m - scoredMaxes[0]) < 1e-9)
                   ? scoredMaxes[0] : null;
-
+  // ---- scaling + ring visibility -------------------------------
+  // wheelMax = common denominator (max of the scored spokes' maxima);
+  // rings/labels hidden entirely on wheels with nothing scored
+  // (organizational or no-data views) — they represent no numbers there.
+  const scoredSpokes = spokes.filter(sp =>
+      scoreOf(sp.node, curYear()) !== null && sp.node.max != null);
+  const wheelMax = scoredSpokes.length
+      ? Math.max(...scoredSpokes.map(sp => sp.node.max)) : null;
+  const showRings = wheelMax !== null;
+  
   // ---- pass 1: wedges
   spokes.forEach((sp, i) => {
     const k = sp.node;
@@ -221,12 +230,12 @@ function drawWheel() {
 
     el("path", {d:wedgePath(RH, RR, a0, a1), fill:"var(--remainder)",
                 stroke:"#fff", "stroke-width":1});
-    if (graphable(k) && s !== null && k.max) {
-      el("path", {d:wedgePath(RH, RH + (s/k.max)*(RR-RH), a0, a1),
+    if (graphable(k) && s !== null && wheelMax) {
+      el("path", {d:wedgePath(RH, RH + (s/wheelMax)*(RR-RH), a0, a1),
                   fill:col, stroke:"#fff", "stroke-width":1});
       if (b !== null && b !== s && state.yi !== 0) {
-        el("path", {d:arcPath(RH + (b/k.max)*(RR-RH), a0+1, a1-1),
-                    fill:"none", stroke:"#edea79", "stroke-width":2.5});
+        el("path", {d:arcPath(RH + (b/wheelMax)*(RR-RH), a0+1, a1-1),
+                    fill:"none", stroke:"#ca563f", "stroke-width":2.5});
       }
     }else {
       // unscored or label-only spoke: hollow wedge outlined in its
@@ -240,25 +249,25 @@ function drawWheel() {
   });
 
   // ---- reference rings: on top of wedges, under labels.
-  // pointer-events:none so the thin strokes never intercept clicks.
-  for (let f = 1; f <= 5; f++) {
-    el("circle", {cx:CX, cy:CY, r:RH + f*(RR-RH)/5, fill:"none",
-                  stroke:"var(--ring)", "stroke-width":1,
-                  "stroke-dasharray":"3 4", "pointer-events":"none"});
-  }
-      el("circle", {cx:CX, cy:CY, r:RH + RR-RH, fill:"none",
-                  stroke:"var(--accent)", "stroke-width":2,
-                  "stroke-dasharray":"3 4", "pointer-events":"none"});
-
-  // ring labels: absolute values when a common max exists, else %
-  for (let f = 1; f <= 5; f++) {
-    const r = RH + f*(RR-RH)/5;
-    const lbl = commonMax !== null
-      ? +(commonMax * f/5).toFixed(2)
-      : (f*20) + "%";
-    txt(CX, CY - r - 4, String(lbl),
-        {"text-anchor":"middle", "font-size":9, fill:"#8a8f98",
-         stroke:"var(--cream)", "stroke-width":2.5, "paint-order":"stroke"});
+  if (showRings) {
+    for (let f = 1; f <= 5; f++) {
+      el("circle", {cx:CX, cy:CY, r:RH + f*(RR-RH)/5, fill:"none",
+                    stroke:"#b9b5aa", "stroke-width":1,
+                    "stroke-dasharray":"3 4", "pointer-events":"none"});
+    }
+    for (let f = 1; f <= 5; f++) {
+      const r = RH + f*(RR-RH)/5;
+      txt(CX, CY - r - 4, String(+(wheelMax * f/5).toFixed(2)),
+          {"text-anchor":"middle", "font-size":9, fill:"#8a8f98",
+           stroke:"var(--cream)", "stroke-width":2.5, "paint-order":"stroke"});
+    }
+    const spokeLv = spokes[0] ? levelOf(spokes[0].node) : null;
+    txt(CX, CY + RR + 56,
+        (spokeLv && spokeLv.units
+          ? "Spoke values in " + spokeLv.units
+          : "Spoke values") +
+        " · rings = 20% steps of " + wheelMax,
+        {"text-anchor":"middle", "font-size":10.5, fill:"#999"});
   }
 
   // ---- pass 2: labels on the wedges
