@@ -467,9 +467,20 @@ function drawWheel() {
   }
 
  // hub
-  const hc = el("circle", {cx:CX, cy:CY, r:RH, fill:"var(--graphite)", stroke:"var(--accent)", "stroke-width":2,
+ const hc = el("circle", {cx:CX, cy:CY, r:RH, fill:"var(--cream)", stroke:"#999",
                            cursor: PARENT[h.id] ? "pointer" : "default"});
-  if (PARENT[h.id]) hc.addEventListener("click", upOne);
+  hc.setAttribute("role", "button");
+  hc.setAttribute("tabindex", "0");
+  hc.setAttribute("aria-label", PARENT[h.id]
+    ? "Current: " + h.name + ". Press Enter or Escape to go up to " +
+      PARENT[h.id].name : "Current: " + h.name);
+  hc.addEventListener("click", upOne);
+  hc.addEventListener("keydown", ev => {
+    if (ev.key === "Enter" || ev.key === " " || ev.key === "Escape") {
+      ev.preventDefault();
+      upOne();
+    }
+  });
 
   const words = h.name.split(" ");
   let l1 = "", l2 = "";
