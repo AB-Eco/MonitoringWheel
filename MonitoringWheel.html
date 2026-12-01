@@ -654,7 +654,7 @@ function drawChrome() {
   cr.innerHTML = "";
   const chain = [...ancestors(hub()), hub()];
   const shown = chain.length > 3
-    ? ["…", ...chain.slice(chain.length - 1)]
+    ? ["…", ...chain.slice(chain.length - 3)]
     : chain;
 
   shown.forEach((n, i) => {
