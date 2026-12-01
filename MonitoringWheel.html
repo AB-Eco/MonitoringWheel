@@ -49,7 +49,7 @@
   aside h3:not(:first-child) { margin-top:14px; }
   table { border-collapse:collapse; font-size:12.5px; width:100%; }
   th, td { text-align:left; padding:5px 8px; border-bottom:1px solid #eee; }
-  th { color:#888; font-weight:600; font-size:11px; text-transform:uppercase; }
+  th { color:var(--ink); font-weight:600; font-size:11px; text-transform:uppercase; }
   #spokes tbody tr { cursor:pointer; }
   #spokes tbody tr:hover { background:#f4f1e8; }
   #spokes tbody tr.sumrow { cursor:default; }
@@ -443,8 +443,11 @@ function drawChart() {
   // axes
   el("line", {x1:ML, y1:MT, x2:ML, y2:MT+ih, stroke:"#bbb"}, chsv);
   el("line", {x1:ML, y1:MT+ih, x2:ML+iw, y2:MT+ih, stroke:"#bbb"}, chsv);
-  txt(8, MT + ih/2, "value", {"font-size":10, fill:"#999",
-      transform:`rotate(-90 12 ${MT + ih/2})`}, chsv);
+
+  txt(8, MT + ih/2,
+      lv && lv.units ? lv.units : "value",
+      {"font-size":10, fill:"var(--ink)",
+       transform:`rotate(-90 12 ${MT + ih/2})`}, chsv); 
   const bw = Math.min(64, iw / pts.length * 0.6);
   pts.forEach((p, i) => {
     const x = ML + iw * (i + 0.5) / pts.length;
@@ -458,7 +461,7 @@ function drawChart() {
   });
   if (h.max)
     txt(ML + iw, MT - 5, "max " + h.max, {"text-anchor":"end",
-        "font-size":10, fill:"#aaa"}, chsv);
+        "font-size":10, fill:"var(--ink)"}, chsv);
 }
 
 /* ---- spokes table ---- */
