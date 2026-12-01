@@ -6,7 +6,7 @@
 <style>
   :root { --ink:#343735; --cream-base:#FCFCFC; --cream:color-mix(in srgb, var(--cream-base) 10%, white); --line:#d8d4c8; --accent:#00517B; 
         --remainder-base:#ede3d4; --remainder:color-mix(in srgb, var(--remainder-base) 50%, white); 
-         --graphite-base:#343735; --graphite:color-mix(in srgb, var(--graphite-base) 30%, white);}
+         --graphite-base:#343735; --graphite:color-mix(in srgb, var(--graphite-base) 10%, white);}
   * { box-sizing: border-box; }
   body { margin:0; font-family:Lato, Helvetica, Arial, sans-serif;
          background:var(--cream); color:var(--ink); }
@@ -22,8 +22,8 @@
   .subtitle { font-size:13px; color:#777; margin:2px 0 10px; }
   .controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center;
               padding-bottom:10px; }
-  .crumb { font-size:12.5px; color:var(--graphite); cursor:pointer;
-           background:#f7f5ee; border:1px solid var(--line);
+  .crumb { font-size:12.5px; color:#343735; cursor:pointer;
+           background:var(--graphite); border:1px solid var(--line);
            border-radius:4px; padding:3px 10px; }
   .crumb span:hover { text-decoration:underline; }
   .crumb .here { color:var(--ink); font-weight:bold; }
