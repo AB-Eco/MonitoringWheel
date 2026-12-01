@@ -46,7 +46,6 @@
              letter-spacing:.06em; color:#00517B; }
   aside h3:not(:first-child) { margin-top:14px; }
   table { border-collapse:collapse; font-size:12.5px; width:100%; }
-  #tableSection { margin-top:12px; }
   th, td { text-align:left; padding:5px 8px; border-bottom:1px solid #eee; }
   th { color:#888; font-weight:600; font-size:11px; text-transform:uppercase; }
   #spokes tbody tr { cursor:pointer; }
@@ -580,7 +579,9 @@ function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); drawDet
   document.getElementById("chartSection").style.display =
     hubHasScores ? "" : "none";
   document.getElementById("tableSection").style.display =
-    spokeCount ? "" : "none";}
+    spokeCount ? "" : "none";
+  document.getElementById("tableSection").style.marginTop =
+    hubHasScores ? "12px" : "0";}
 
 /* ---- boot ---- */
 (async function boot() {
