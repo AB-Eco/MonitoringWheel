@@ -252,7 +252,7 @@ function drawWheel() {
                     "stroke-dasharray":"3 4", "pointer-events":"none"});
     }
     for (let f = 1; f <= 5; f++) {
-       = RH + f*(RR-RH)/5;
+      const r = RH + f*(RR-RH)/5;
       txt(CX, CY - r - 4, String(+(wheelMax * f/5).toFixed(2)),
           {"text-anchor":"middle", "font-size":9, fill:"#8a8f98",
            stroke:"var(--cream)", "stroke-width":2.5, "paint-order":"stroke"});
@@ -275,7 +275,7 @@ function drawWheel() {
     if (b === null) return;  // no baseline no ghost
     const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
     const r = Math.max(RH + 2.5,
-              Math.min(RH + (b/wheelMax)*(RR-RH), RR - 2);  // inset: 0% or 100% ghosts clear the rim and hub
+              Math.min(RH + (b/wheelMax)*(RR-RH), RR - 2));  // inset: 0% or 100% ghosts clear the rim and hub
     el("path", {d:arcPath(r, a0+1, a1-1), fill:"none",
                 stroke:"#ca563f", "stroke-width":2.5});
   });
