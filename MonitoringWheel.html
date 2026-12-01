@@ -15,8 +15,8 @@
   /* ---- header + navigation ---- */
   header { padding:14px 22px 0; background:#fff;
            border-bottom:1px solid var(--line); }
-  header::after { content:""; display:block; height:3px; margin-top:10px;
-                  background:linear-gradient(90deg, var(--accent) 140px,
+  header::after { content:""; display:block; height:3px; margin:10px -22px 0;
+                  background:linear-gradient(90deg, var(--accent) 0, var(--accent) 140px,
                               color-mix(in srgb, var(--accent) 25%, var(--line)) 340px,
                              var(--line) 100%); }
   h1 { font-size:20px; margin:0; color:var(--accent)}
@@ -199,7 +199,7 @@ function drawWheel() {
   const slot = spokes.length ? 360 / spokes.length : 360;
 
   // label sizing for wedge-interior labels (adapts to spoke density)
-  const rLab = (RH + RR) / 2 + 12;
+  Lab = (RH + RR) / 2 + 12;
   const fs = Math.max(8.5, Math.min(11, slot * 0.55));
 
   // discover whether this wheel has ONE common max across scored spokes
@@ -231,8 +231,7 @@ function drawWheel() {
     el("path", {d:wedgePath(RH, RR, a0, a1), fill:"var(--remainder)",
                 stroke:"#fff", "stroke-width":1});
     if (graphable(k) && s !== null && wheelMax) {
-      el("path", {d:wedgePath(RH, RH + (s/wheelMax)*(RR-RH), a0, a1),
-                  fill:col, stroke:"#fff", "stroke-width":1});
+      el("path", {d:wedgePath(RH, RH + (s/wheelMax)*(RR-RH), a0, a1), fill:col});
       }
     else {
       // unscored or label-only spoke: hollow wedge outlined in its
@@ -253,7 +252,7 @@ function drawWheel() {
                     "stroke-dasharray":"3 4", "pointer-events":"none"});
     }
     for (let f = 1; f <= 5; f++) {
-      const r = RH + f*(RR-RH)/5;
+       = RH + f*(RR-RH)/5;
       txt(CX, CY - r - 4, String(+(wheelMax * f/5).toFixed(2)),
           {"text-anchor":"middle", "font-size":9, fill:"#8a8f98",
            stroke:"var(--cream)", "stroke-width":2.5, "paint-order":"stroke"});
@@ -275,7 +274,8 @@ function drawWheel() {
     const b = scoreOf(k, baseYear());
     if (b === null) return;  // no baseline no ghost
     const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
-    const r = Math.min(RH + (b/wheelMax)*(RR-RH), RR - 2);  // inset: 100% ghosts clear the rim
+    const r = Math.max(RH + 2.5,
+              Math.min(RH + (b/wheelMax)*(RR-RH), RR - 2);  // inset: 0% or 100% ghosts clear the rim and hub
     el("path", {d:arcPath(r, a0+1, a1-1), fill:"none",
                 stroke:"#ca563f", "stroke-width":2.5});
   });
