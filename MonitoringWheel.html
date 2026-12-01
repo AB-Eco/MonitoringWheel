@@ -232,6 +232,9 @@ function drawWheel() {
                   stroke:"#ccc", "stroke-width":1,
                   "stroke-dasharray":"3 4", "pointer-events":"none"});
   }
+      el("circle", {cx:CX, cy:CY, r:RH + f*(RR-RH)/5, fill:"none",
+                  stroke:"#030301", "stroke-width":2,
+                  "stroke-dasharray":"3 4", "pointer-events":"none"});
 
   // ---- pass 2: labels on the wedges
   spokes.forEach((sp, i) => {
