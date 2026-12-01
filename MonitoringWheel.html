@@ -326,11 +326,11 @@ function drawWheel() {
 
   // legend: baseline ghost marker (hidden when no ghosts drawn)
   if (drewGhost) {
-    const ly = CY + RR + 76;
+    const ly = CY + RR + 56;
     const marker = el("line", {x1:0, y1:ly, x2:26, y2:ly,
                                stroke:"var(--ghost)", "stroke-width":3.5,
                                "stroke-linecap":"round"});
-    const lt = txt(0, ly + 3.5, " baseline score",
+    const lt = txt(0, ly + 3.5, " Baseline score",
                    {"font-size":10.5, fill:"var(--ink)"});
     // measure the pair, then slide it as one unit to true center
     const gap = 7;
