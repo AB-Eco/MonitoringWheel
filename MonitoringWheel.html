@@ -289,7 +289,7 @@ function drawWheel() {
     });
   }
 
-  // ---- pass 2 reference rings: on top of wedges, under labels. Caption at the bottom
+  // ---- pass 2 reference rings: on top of wedges, under labels.
   if (showRings) {
     for (let f = 1; f <= 5; f++) {
       el("circle", {cx:CX, cy:CY, r:RH + f*(RR-RH)/5, fill:"none",
@@ -302,11 +302,6 @@ function drawWheel() {
           {"text-anchor":"middle", "font-size":9, fill:"var(--ink)",
            stroke:"var(--cream)", "stroke-width":2.5, "paint-order":"stroke"});
     }
-    const spokeLv = spokes[0] ? levelOf(spokes[0].node) : null;
-    txt(CX, CY - RR - 56,
-        (spokeLv && spokeLv.units
-          ? "" + spokeLv.units : "Spoke values"),
-        {"text-anchor":"middle", "font-size":10.5, fill:"var(--ink)"});
   }
 
   // ---- pass 3: baseline ghosts (independent of current-year scores)
