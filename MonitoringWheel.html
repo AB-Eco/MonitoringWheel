@@ -426,9 +426,7 @@ function drawChart() {
   chsv.innerHTML = "";
   const h = hub(), lv = levelOf(h);
   document.getElementById("chartTitle").textContent =
-    "Hub trend — " + (lv ? lv.level_name + " · " : "") +
-    (lv && lv.units ? lv.units : "score") + " by year";
-
+    h.name + (lv ? " " + lv.level_name: "");
   const pts = DATA.years.map(y => ({y:y, v:scoreOf(h, y)})).filter(p => p.v !== null);
   if (!pts.length) {
     txt(190, 120, "No score at this level",
