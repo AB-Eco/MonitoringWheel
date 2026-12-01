@@ -245,20 +245,7 @@ function drawWheel() {
     }
   });
 
-  // ---- pass 1.5: baseline ghosts (independent of current-year scores)
-  spokes.forEach((sp, i) => {
-    const k = sp.node;
-    if (!wheelMax || !graphable(k)) return;
-    const s = scoreOf(k, curYear());
-    const b = scoreOf(k, baseYear());
-    if (b === null) return;  // no baseline no ghost
-    const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
-    const r = Math.min(RH + (b/wheelMax)*(RR-RH), RR - 2);  // inset: 100% ghosts clear the rim
-    el("path", {d:arcPath(r, a0+1, a1-1), fill:"none",
-                stroke:"#ca563f", "stroke-width":2.5});
-  });
-
-  // ---- reference rings: on top of wedges, under labels.
+  // ---- pass 2 reference rings: on top of wedges, under labels.
   if (showRings) {
     for (let f = 1; f <= 5; f++) {
       el("circle", {cx:CX, cy:CY, r:RH + f*(RR-RH)/5, fill:"none",
@@ -280,7 +267,21 @@ function drawWheel() {
         {"text-anchor":"middle", "font-size":10.5, fill:"#999"});
   }
 
-  // ---- pass 2: labels on the wedges
+  
+  // ---- pass 3: baseline ghosts (independent of current-year scores)
+  spokes.forEach((sp, i) => {
+    const k = sp.node;
+    if (!wheelMax || !graphable(k)) return;
+    const s = scoreOf(k, curYear());
+    const b = scoreOf(k, baseYear());
+    if (b === null) return;  // no baseline no ghost
+    const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
+    const r = Math.min(RH + (b/wheelMax)*(RR-RH), RR - 2);  // inset: 100% ghosts clear the rim
+    el("path", {d:arcPath(r, a0+1, a1-1), fill:"none",
+                stroke:"#ca563f", "stroke-width":2.5});
+  });
+
+  // ---- pass 4: labels on the wedges
   spokes.forEach((sp, i) => {
     const k = sp.node;
     const mid = -90 + (i + 0.5) * slot;
@@ -303,7 +304,7 @@ function drawWheel() {
          stroke:"#fffdf8", "stroke-width":2.5, "paint-order":"stroke"});
   });
 
-  // ---- pass 3: hit paths (one clickable surface per slot, painted last)
+  // ---- pass 5: hit paths (one clickable surface per slot, painted last)
   spokes.forEach((sp, i) => {
     const k = sp.node;
     const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
