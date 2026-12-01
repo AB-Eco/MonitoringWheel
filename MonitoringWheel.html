@@ -233,11 +233,8 @@ function drawWheel() {
     if (graphable(k) && s !== null && wheelMax) {
       el("path", {d:wedgePath(RH, RH + (s/wheelMax)*(RR-RH), a0, a1),
                   fill:col, stroke:"#fff", "stroke-width":1});
-      if (b !== null && b !== s && state.yi !== 0) {
-        el("path", {d:arcPath(RH + (b/wheelMax)*(RR-RH), a0+1, a1-1),
-                    fill:"none", stroke:"#ca563f", "stroke-width":2.5});
       }
-    }else {
+    else {
       // unscored or label-only spoke: hollow wedge outlined in its
       // (group-)color — present, colored, and visibly empty
       el("path", {d:wedgePath(RH, RR, a0, a1),
@@ -246,6 +243,19 @@ function drawWheel() {
                   fill:"none", stroke:col, "stroke-width":3.5,
                   opacity:0.7});
     }
+  });
+
+  // ---- pass 1.5: baseline ghosts (independent of current-year scores)
+  spokes.forEach((sp, i) => {
+    const k = sp.node;
+    if (!wheelMax || !graphable(k)) return;
+    const s = scoreOf(k, curYear());
+    const b = scoreOf(k, baseYear());
+    if (b === null || (s !== null && b === s)) return;  // no ghost if same
+    const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
+    const r = Math.min(RH + (b/wheelMax)*(RR-RH), RR - 2);  // inset: 100% ghosts clear the rim
+    el("path", {d:arcPath(r, a0+1, a1-1), fill:"none",
+                stroke:"#ca563f", "stroke-width":2.5});
   });
 
   // ---- reference rings: on top of wedges, under labels.
@@ -437,7 +447,6 @@ function drawChart() {
 }
 
 /* ---- spokes table ---- */
-
 function drawTable() {
   const tb = document.querySelector("#spokes tbody");
   tb.innerHTML = "";
