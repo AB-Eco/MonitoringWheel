@@ -267,15 +267,23 @@ function drawWheel() {
         " · rings = 20% steps of " + wheelMax,
         {"text-anchor":"middle", "font-size":10.5, fill:"#999"});
   }
-
-    // legend: baseline ghost marker (hidden at the baseline year itself)
+  // legend: baseline ghost marker (hidden at the baseline year itself)
   if (state.yi !== 0) {
     const ly = CY + RR + 76;
-    el("line", {x1:CX-150, y1:ly, x2:CX-124, y2:ly,
-                stroke:"var(--ghost)", "stroke-width":3.5, "stroke-linecap":"round"});
-    txt(CX-117, ly + 3.5, "baseline score",
-        {"font-size":10.5, fill:"#8a8f98",
-         stroke:"var(--cream)", "stroke-width":2.5, "paint-order":"stroke"});
+    const marker = el("line", {x1:0, y1:ly, x2:26, y2:ly,
+                               stroke:"var(--ghost)", "stroke-width":3.5,
+                               "stroke-linecap":"round"});
+    const lt = txt(0, ly + 3.5, " baseline score",
+                   {"font-size":10.5, fill:"var(--ink)",
+                    stroke:"var(--cream)", "stroke-width":2.5,
+                    "paint-order":"stroke"});
+    // measure the pair, then slide it as one unit to true center
+    const gap = 7;
+    const w = marker.getTotalLength() + gap + lt.getComputedTextLength();
+    const x0 = CX - w/2;
+    marker.setAttribute("x1", x0);
+    marker.setAttribute("x2", x0 + 26);
+    lt.setAttribute("x", x0 + 26 + gap);
   }
 
   // ---- pass 3: baseline ghosts (independent of current-year scores)
