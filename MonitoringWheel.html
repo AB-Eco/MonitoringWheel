@@ -94,7 +94,7 @@
       <svg id="chart" viewBox="0 0 380 240" width="380"></svg>
     </div>
     <div id="tableSection" class = "panel">
-      <h3>Spokes</h3>
+      <h3>Details</h3>
       <table id="spokes">
         <thead><tr><th>Name</th><th class="num">Score</th><th class="num">Baseline</th>
                    <th class="num">Max</th><th>Method</th></tr></thead>
@@ -265,8 +265,24 @@ function drawWheel() {
           ? "Wheel in units of " + spokeLv.units : "Spoke values"),
         {"text-anchor":"middle", "font-size":10.5, fill:"var(--ink)"});
   }
-  // legend: baseline ghost marker (hidden at the baseline year itself)
-  if (state.yi !== 0) {
+
+  // ---- pass 3: baseline ghosts (independent of current-year scores)
+  let drewGhost = false;
+  spokes.forEach((sp, i) => {
+    const k = sp.node;
+    if (!wheelMax || !graphable(k) || state.yi===0) return;
+    const b = scoreOf(k, baseYear());
+    if (b === null) return;  // no baseline no ghost
+    drewGhost = true;
+    const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
+    const r = Math.max(RH + 2.5,
+              Math.min(RH + (b/wheelMax)*(RR-RH), RR - 2));  // inset: 0% or 100% ghosts clear the rim and hub
+    el("path", {d:arcPath(r, a0+1, a1-1), fill:"none",
+                stroke:"var(--ghost)", "stroke-width":2.5});
+  });
+
+  // legend: baseline ghost marker (hidden when no ghosts drawn)
+  if (drewGhost) {
     const ly = CY + RR + 76;
     const marker = el("line", {x1:0, y1:ly, x2:26, y2:ly,
                                stroke:"var(--ghost)", "stroke-width":3.5,
@@ -281,19 +297,6 @@ function drawWheel() {
     marker.setAttribute("x2", x0 + 26);
     lt.setAttribute("x", x0 + 26 + gap);
   }
-
-  // ---- pass 3: baseline ghosts (independent of current-year scores)
-  spokes.forEach((sp, i) => {
-    const k = sp.node;
-    if (!wheelMax || !graphable(k) || state.yi===0) return;
-    const b = scoreOf(k, baseYear());
-    if (b === null) return;  // no baseline no ghost
-    const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
-    const r = Math.max(RH + 2.5,
-              Math.min(RH + (b/wheelMax)*(RR-RH), RR - 2));  // inset: 0% or 100% ghosts clear the rim and hub
-    el("path", {d:arcPath(r, a0+1, a1-1), fill:"none",
-                stroke:"var(--ghost)", "stroke-width":2.5});
-  });
 
   // ---- pass 4: labels on the wedges
   spokes.forEach((sp, i) => {
