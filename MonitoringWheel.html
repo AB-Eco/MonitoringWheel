@@ -430,14 +430,32 @@ function drawWheel() {
          stroke:"#fffdf8", "stroke-width":2.5, "paint-order":"stroke"});
   });
 
-  // ---- pass 5: hit paths (one clickable surface per slot, painted last)
+  // ---- pass 5: hit paths (keyboard + pointer, one surface per slot)
   spokes.forEach((sp, i) => {
     const k = sp.node;
     const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
     const hit = el("path", {d:wedgePath(RH, RR, a0, a1), fill:"transparent",
-                            cursor:"pointer"});
+                            cursor:"pointer", tabindex:0, role:"button"});
+    const s = scoreOf(k, curYear());
+    hit.setAttribute("aria-label",
+      k.name + (s !== null ? ", score " + s +
+                (k.max != null ? " of " + k.max : "") : ", no data") +
+      ", press Enter to open");
     hit.addEventListener("click", () => goto(k.id));
+    hit.addEventListener("keydown", ev => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();                 // Space would otherwise scroll page
+        goto(k.id);
+      } else if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+        ev.preventDefault();
+        focusSpoke((i + 1) % spokes.length);
+      } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+        ev.preventDefault();
+        focusSpoke((i - 1 + spokes.length) % spokes.length);
+      }
+    });
   });
+
 
   if (!spokes.length) {
     txt(CX, CY + RR + 40, "No sub-categories below this level — click the hub to go back up.",
