@@ -59,6 +59,17 @@
   table { border-collapse:collapse; font-size:12.5px; width:100%; }
   th, td { text-align:left; padding:5px 8px; border-bottom:1px solid #eee; }
   th { color:var(--ink); font-weight:600; font-size:11px; text-transform:uppercase; }
+  
+  #tip { position:fixed; display:none; pointer-events:none; z-index:10;
+         background:#fff; border:1px solid var(--line); border-radius:6px;
+         padding:8px 11px; font-size:12px; max-width:280px;
+         box-shadow:0 2px 10px rgba(43,43,51,.14); }
+  #tip .tname { font-weight:bold; margin-bottom:3px; }
+  #tip .trow { margin:1px 0; }
+  #tip .tmethod { color:#777; margin-top:3px; font-style:italic; }
+  svg path.lit { fill:rgba(109,74,255,0.10); }
+  #spokes tbody tr.hl td { background:#f4f1e8; }
+  
   #spokes tbody tr { cursor:pointer; }
   #spokes tbody tr:hover { background:#f4f1e8; }
   #spokes tbody tr.sumrow { cursor:default; }
@@ -131,7 +142,7 @@
     <div id="detailWrap" class="panel"></div>
   </aside> 
 </div>
-
+<div id="tip"></div>
 <footer id="footer"></footer>
 
 <script>
