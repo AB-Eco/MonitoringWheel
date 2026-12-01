@@ -192,6 +192,15 @@ function spokeList() {
   return out;
 }
 
+function writeHash() {
+  const parts = [];
+  const path = [...ancestors(hub()), hub()].map(n => n.name).join("/");
+  parts.push("p=" + encodeURIComponent(path));
+  if (state.yi > 0) parts.push("y=" + DATA.years[state.yi]);
+  if (state.merged) parts.push("m=1");
+  history.replaceState(null, "", "#" + parts.join("&"));
+}
+
 /* ---- wheel ---- */
 function drawWheel() {
   svg.innerHTML = "";
@@ -413,6 +422,7 @@ function drawWheel() {
 function goto(id) {
   state.hub = id;
   state.merged = false;           //unmerge on level change
+  writeHash()
   render();
 }
   
@@ -608,6 +618,7 @@ function drawChrome() {
     sel.appendChild(opt);
   });
   sel.id = "yearSel";
+  writeHash()
   sel.addEventListener("change", () => { state.yi = +sel.value; render(); });
   yr.appendChild(sel);
 
@@ -623,6 +634,7 @@ function drawChrome() {
     b.textContent = state.merged ? "Unmerge view" : "Merge next level";
     b.title = "Show one level deeper, grouped by parent (colors = groups)";
     if (state.merged) b.className = "on";
+    writeHash()
     b.addEventListener("click", () => { state.merged = !state.merged; render(); });
     mw.appendChild(b);
   }
