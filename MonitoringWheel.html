@@ -192,6 +192,7 @@ function spokeList() {
   return out;
 }
 
+/* ---- Hash functions ---- */ 
 function writeHash() {
   const parts = [];
   const path = [...ancestors(hub()), hub()].map(n => n.name).join("/");
@@ -200,6 +201,36 @@ function writeHash() {
   if (state.merged) parts.push("m=1");
   history.replaceState(null, "", "#" + parts.join("&"));
 }
+
+  function readHash() {
+  if (!location.hash || location.hash.length < 2) return false;
+  const params = {};
+  location.hash.slice(1).split("&").forEach(kv => {
+    const eq = kv.indexOf("=");
+    if (eq > 0) params[kv.slice(0, eq)] = decodeURIComponent(kv.slice(eq + 1));
+  });
+
+  // walk the path from the root, one name at a time
+  if (params.p) {
+    let node = DATA.tree;
+    const names = params.p.split("/").map(s => s.trim().toLowerCase());
+    if (names[0] === DATA.tree.name.toLowerCase()) names.shift();
+    for (const nm of names) {
+      const next = (node.children || [])
+        .find(c => c.name.toLowerCase() === nm);
+      if (!next) return false;               // unknown path: fall back to root
+      node = next;
+    }
+    state.hub = node.id;
+  }
+  if (params.y) {
+    const i = DATA.years.indexOf(params.y);
+    if (i >= 0) state.yi = i;
+  }
+  if (params.m === "1") state.merged = true;
+  return true;
+}
+
 
 /* ---- wheel ---- */
 function drawWheel() {
@@ -422,7 +453,6 @@ function drawWheel() {
 function goto(id) {
   state.hub = id;
   state.merged = false;           //unmerge on level change
-  writeHash()
   render();
 }
   
@@ -618,7 +648,6 @@ function drawChrome() {
     sel.appendChild(opt);
   });
   sel.id = "yearSel";
-  writeHash()
   sel.addEventListener("change", () => { state.yi = +sel.value; render(); });
   yr.appendChild(sel);
 
@@ -634,7 +663,6 @@ function drawChrome() {
     b.textContent = state.merged ? "Unmerge view" : "Merge next level";
     b.title = "Show one level deeper, grouped by parent (colors = groups)";
     if (state.merged) b.className = "on";
-    writeHash()
     b.addEventListener("click", () => { state.merged = !state.merged; render(); });
     mw.appendChild(b);
   }
@@ -650,7 +678,9 @@ function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); drawDet
   document.getElementById("tableSection").style.display =
     spokeCount ? "" : "none";
   document.getElementById("tableSection").style.marginTop =
-    hubHasScores ? "12px" : "0";}
+    hubHasScores ? "12px" : "0";
+  writeHash();
+  }
 
 /* ---- boot ---- */
 (async function boot() {
@@ -667,6 +697,7 @@ function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); drawDet
   }
   walk(DATA.tree, null);
   state.hub = DATA.tree.id;
+  readHash();
   document.getElementById("title").textContent = DATA.config.title || "Wheel";
   document.getElementById("subtitle").textContent = DATA.config.subtitle || "";
   document.getElementById("footer").textContent =
