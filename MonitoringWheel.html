@@ -5,7 +5,8 @@
 <title>Monitoring Wheel</title>
 <style>
   :root { --ink:#343735; --cream-base:#FCFCFC; --cream:color-mix(in srgb, var(--cream-base) 10%, white); --line:#d8d4c8; --accent:#00517B; 
-         --graphite-base:#343735; --graphite:color-mix(in srgb, var(--graphite-base) 5%, white);}
+         --graphite-base:#343735; --graphite:color-mix(in srgb, var(--graphite-base) 5%, white);
+         --remainded-base:#343735; --remainder:color-mix(in srgb, var(--remainder-base) 15%, white);}
   * { box-sizing: border-box; }
   body { margin:0; font-family:Lato, Helvetica, Arial, sans-serif;
          background:var(--cream); color:var(--ink); }
@@ -205,7 +206,7 @@ function drawWheel() {
     const s = scoreOf(k, curYear());
     const b = scoreOf(k, baseYear());
 
-    el("path", {d:wedgePath(RH, RR, a0, a1), fill:"var(--graphite)",
+    el("path", {d:wedgePath(RH, RR, a0, a1), fill:"var(--remainder)",
                 stroke:"#fff", "stroke-width":1});
     if (graphable(k) && s !== null && k.max) {
       el("path", {d:wedgePath(RH, RH + (s/k.max)*(RR-RH), a0, a1),
