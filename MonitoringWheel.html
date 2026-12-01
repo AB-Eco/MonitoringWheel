@@ -199,7 +199,7 @@ function drawWheel() {
   const slot = spokes.length ? 360 / spokes.length : 360;
 
   // label sizing for wedge-interior labels (adapts to spoke density)
-  Lab = (RH + RR) / 2 + 12;
+  const rLab = (RH + RR) / 2 + 12;
   const fs = Math.max(8.5, Math.min(11, slot * 0.55));
 
   // discover whether this wheel has ONE common max across scored spokes
