@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Recovery Wheel V2</title>
+<title>Monitoring Wheel</title>
 <style>
-  :root { --ink:#343735; --cream-base:#343735; --cream:color-mix(in srgb, var(--cream-base) 20%, white); --line:#d8d4c8; --accent:#00517B; }
+  :root { --ink:#343735; --cream-base:#343735; --cream:color-mix(in srgb, var(--cream-base) 10%, white); --line:#d8d4c8; --accent:#00517B; }
   * { box-sizing: border-box; }
   body { margin:0; font-family:Lato, Helvetica, Arial, sans-serif;
          background:var(--cream); color:var(--ink); }
@@ -40,7 +40,7 @@
   svg#wheel { width:640px; max-width:100%; height:auto; }
 
   aside h3 { font-size:13px; margin:0 0 6px; text-transform:uppercase;
-             letter-spacing:.06em; color:#888; }
+             letter-spacing:.06em; color:#00517B; }
   aside h3:not(:first-child) { margin-top:14px; }
   table { border-collapse:collapse; font-size:12.5px; width:100%; }
   th, td { text-align:left; padding:5px 8px; border-bottom:1px solid #eee; }
@@ -334,10 +334,10 @@ function drawWheel() {
   const t3 = txt(CX, CY + (l2 ? 24 : 12), hs === null ? ""
       : `${hs}${h.max ? " / " + h.max : ""}`,
       {"text-anchor":"middle", "font-size":13, "font-weight":"bold",
-       fill:"#6d4aff"});
+       fill:"#00517B"});
   const t4 = PARENT[h.id]
     ? txt(CX, CY + RH - 6, "▲ up", {"text-anchor":"middle", "font-size":9,
-                                    fill:"#bbb"})
+                                    fill:"#00517B"})
     : null;
 
   [hc, t1, t2, t3, t4].forEach(t => {
