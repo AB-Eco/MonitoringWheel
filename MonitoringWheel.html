@@ -251,7 +251,7 @@ function drawWheel() {
     if (!wheelMax || !graphable(k)) return;
     const s = scoreOf(k, curYear());
     const b = scoreOf(k, baseYear());
-    if (b === null || (s !== null && b === s)) return;  // no ghost if same
+    if (b === null) return;  // no baseline no ghost
     const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
     const r = Math.min(RH + (b/wheelMax)*(RR-RH), RR - 2);  // inset: 100% ghosts clear the rim
     el("path", {d:arcPath(r, a0+1, a1-1), fill:"none",
