@@ -275,6 +275,34 @@ function readHash() {
   return true;
 }
 
+/* ---- cross lighting helper functions ---- */
+const tip = document.getElementById("tip");
+function showTip(n, ev) {
+  const s = scoreOf(n, curYear()), b = scoreOf(n, baseYear());
+  let html = `<div class="tname">${n.name}</div>`;
+  html += `<div class="trow">Score: ${s === null ? "—" : s}` +
+          (n.max != null ? " / " + n.max : "") + "</div>";
+  html += `<div class="trow">Baseline: ${b === null ? "—" : b}</div>`;
+  if (n.payload) html += `<div class="trow">Payload: ${n.payload.value} ${n.payload.type}</div>`;
+  if (methodOf(n, curYear()))
+    html += `<div class="tmethod">${methodOf(n, curYear())}</div>`;
+  tip.innerHTML = html;
+  tip.style.display = "block";
+  moveTip(ev);
+  lit(n.id, true);                       // row glows too — linkage from wheel side
+}
+function moveTip(ev) {
+  tip.style.left = Math.min(ev.clientX + 14,
+                            window.innerWidth - 290) + "px";
+  tip.style.top  = (ev.clientY + 16) + "px";
+}
+function hideTip() { tip.style.display = "none"; lit(hub().id, false); }
+function lit(id, on) {
+  const w = svg.querySelector('path[data-kid="' + id + '"]');
+  if (w) w.classList.toggle("lit", on);
+  const r = document.querySelector('#spokes tr[data-kid="' + id + '"]');
+  if (r) r.classList.toggle("hl", on);
+}
 
 /* ---- wheel ---- */
 function drawWheel() {
@@ -455,6 +483,7 @@ function drawWheel() {
     const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
     const hit = el("path", {d:wedgePath(RH, RR, a0, a1), fill:"transparent",
                             cursor:"pointer", tabindex:0, role:"button"});
+    hit.dataset.kid = k.id;                          // cross-ref for linked highlight
     const s = scoreOf(k, curYear());
     hit.setAttribute("aria-label",
       k.name + (s !== null ? ", score " + s +
@@ -473,9 +502,13 @@ function drawWheel() {
         focusSpoke((i - 1 + spokes.length) % spokes.length);
       }
     });
+    // tooltip + linked highlight (pointer only)
+    hit.addEventListener("mouseenter", ev => showTip(k, ev));
+    hit.addEventListener("mousemove",  ev => moveTip(ev));
+    hit.addEventListener("mouseleave", hideTip);
   });
 
-
+  // note on bottom layer
   if (!spokes.length) {
     txt(CX, CY + RR + 40, "No sub-categories below this level — click the hub to go back up.",
         {"text-anchor":"middle", "font-size":11.5, fill:"#999"});
@@ -587,6 +620,9 @@ function drawTable() {
     const tr = document.createElement("tr");
     tr.title = "Click to zoom into " + k.name;
     tr.addEventListener("click", () => goto(k.id));
+    tr.dataset.kid = k.id;                            //tint the wedge
+    tr.addEventListener("mouseenter", () => lit(k.id, true));
+    tr.addEventListener("mouseleave", () => lit(k.id, false));
     const cols = [
       {c:"", t: k.name + (sp.group ? " · " + sp.group.name : ""),
        swatch: sp.group ? colorOf(sp.group) : colorOf(k)},
