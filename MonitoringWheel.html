@@ -202,7 +202,10 @@ function writeHash() {
   history.replaceState(null, "", "#" + parts.join("&"));
 }
 
-  function readHash() {
+function readHash() {
+  state.hub = DATA.tree.id;  //defaults first
+  state.yi = 0;
+  state.merged = false;
   if (!location.hash || location.hash.length < 2) return false;
   const params = {};
   location.hash.slice(1).split("&").forEach(kv => {
@@ -703,6 +706,10 @@ function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); drawDet
   document.getElementById("footer").textContent =
     (DATA.config.footer || "") +
     (DATA.config.footer ? " · " : "") + "";
+  window.addEventListener("hashchange", () => {
+    readHash();
+    render();
+  });
   render();
 })();
 </script>
