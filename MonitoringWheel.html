@@ -271,8 +271,7 @@ function drawWheel() {
   // ---- pass 3: baseline ghosts (independent of current-year scores)
   spokes.forEach((sp, i) => {
     const k = sp.node;
-    if (!wheelMax || !graphable(k)) return;
-    const s = scoreOf(k, curYear());
+    if (!wheelMax || !graphable(k) || state.yi===0) return;
     const b = scoreOf(k, baseYear());
     if (b === null) return;  // no baseline no ghost
     const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
