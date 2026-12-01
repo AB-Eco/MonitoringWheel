@@ -29,6 +29,8 @@
            border-radius:4px; padding:3px 10px; }
   .crumb span:hover { text-decoration:underline; }
   .crumb .here { color:var(--ink); font-weight:bold; }
+  .crumb .sep { color:#bbb; padding:0 6px; user-select:none;
+               -webkit-user-select:none; }
   .years button { margin-right:4px; }
   button { font:inherit; font-size:12.5px; padding:3px 10px; border:1px solid var(--line);
            background:var(--graphite); border-radius:4px; cursor:pointer; }
@@ -645,23 +647,35 @@ function drawDetail() {
 
 /* ---- chrome: breadcrumb, years, header, footer ---- */
 function drawChrome() {
+  
+  //crumbs
   const cr = document.getElementById("crumb");
   cr.innerHTML = "";
   const chain = [...ancestors(hub()), hub()];
   const shown = chain.length > 3
-    ? ["...", ...chain.slice(chain.length - 2)]
+    ? ["…", ...chain.slice(chain.length - 2)]
     : chain;
+
   shown.forEach((n, i) => {
+    if (i > 0) {
+      const sep = document.createElement("span");
+      sep.className = "sep";
+      sep.textContent = "▸";                     // padding via CSS, not spaces
+      cr.appendChild(sep);
+    }
+    const isLast = i === shown.length - 1;
     const sp = document.createElement("span");
-    sp.textContent = n.name + (i < chain.length - 1 ? " ▸ " : "");
-    if (i === chain.length - 1) sp.className = "here";
-    else {
+    sp.textContent = n.name;
+    if (isLast) {
+      sp.className = "here";
+    } else {
       sp.style.cursor = "pointer";
       sp.addEventListener("click", () => goto(n.id));
     }
     cr.appendChild(sp);
   });
 
+  // years selector
   const yr = document.getElementById("years");
   yr.innerHTML = "";
   const sel = document.createElement("select");
