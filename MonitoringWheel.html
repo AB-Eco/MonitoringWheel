@@ -272,9 +272,7 @@ function drawWheel() {
                                stroke:"var(--ghost)", "stroke-width":3.5,
                                "stroke-linecap":"round"});
     const lt = txt(0, ly + 3.5, " baseline score",
-                   {"font-size":10.5, fill:"var(--ink)",
-                    stroke:"var(--cream)", "stroke-width":2.5,
-                    "paint-order":"stroke"});
+                   {"font-size":10.5, fill:"var(--ink)"});
     // measure the pair, then slide it as one unit to true center
     const gap = 7;
     const w = marker.getTotalLength() + gap + lt.getComputedTextLength();
