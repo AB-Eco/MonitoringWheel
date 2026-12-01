@@ -6,6 +6,7 @@
 <style>
   :root { --ink:#343735; --cream-base:#FCFCFC; --cream:color-mix(in srgb, var(--cream-base) 10%, white); --line:#d8d4c8; --accent:#00517B; 
          --graphite-base:#343735; --graphite:color-mix(in srgb, var(--graphite-base) 5%, white);
+         --ring-base:#343735; --ring:color-mix(in srgb, var(--ring-base) 30%, white);
          --remainder-base:#343735; --remainder:color-mix(in srgb, var(--remainder-base) 15%, white);}
   * { box-sizing: border-box; }
   body { margin:0; font-family:Lato, Helvetica, Arial, sans-serif;
@@ -18,7 +19,7 @@
                   background:linear-gradient(90deg, var(--accent) 140px,
                               color-mix(in srgb, var(--accent) 25%, var(--line)) 340px,
                              var(--line) 100%); }
-  h1 { font-size:20px; margin:0; color:var(--Accent)}
+  h1 { font-size:20px; margin:0; color:var(--accent)}
   .subtitle { font-size:13px; color:#777; margin:2px 0 10px; }
   .controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center;
               padding-bottom:10px; }
@@ -45,12 +46,15 @@
              letter-spacing:.06em; color:#00517B; }
   aside h3:not(:first-child) { margin-top:14px; }
   table { border-collapse:collapse; font-size:12.5px; width:100%; }
+  #tableSection { margin-top:12px; }
   th, td { text-align:left; padding:5px 8px; border-bottom:1px solid #eee; }
   th { color:#888; font-weight:600; font-size:11px; text-transform:uppercase; }
   #spokes tbody tr { cursor:pointer; }
   #spokes tbody tr:hover { background:#f4f1e8; }
   #spokes tbody tr.sumrow { cursor:default; }
   #spokes tbody tr.sumrow:hover { background:#efece1; }
+  #spokes th, #spokes td { padding-left:0; }
+  th.num { text-align:right; }
   tr.sumrow { font-weight:bold; background:#efece1;
               border-top:2px solid var(--line); }
   tr.sumrow td { border-bottom:none; }
@@ -230,7 +234,7 @@ function drawWheel() {
   // pointer-events:none so the thin strokes never intercept clicks.
   for (let f = 1; f <= 5; f++) {
     el("circle", {cx:CX, cy:CY, r:RH + f*(RR-RH)/5, fill:"none",
-                  stroke:"#ccc", "stroke-width":1,
+                  stroke:"var(--ring)", "stroke-width":1,
                   "stroke-dasharray":"3 4", "pointer-events":"none"});
   }
       el("circle", {cx:CX, cy:CY, r:RH + RR-RH, fill:"none",
