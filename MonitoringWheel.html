@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Recovery Wheel V2</title>
 <style>
-  :root { --ink:#343735; --cream-base:#343735; --cream:color-mix(in srgb, var(--cream-base) 80%, white); --line:#d8d4c8; --accent:#00517B; }
+  :root { --ink:#343735; --cream-base:#343735; --cream:color-mix(in srgb, var(--cream-base) 20%, white); --line:#d8d4c8; --accent:#00517B; }
   * { box-sizing: border-box; }
   body { margin:0; font-family:Lato, Helvetica, Arial, sans-serif;
          background:var(--cream); color:var(--ink); }
@@ -482,7 +482,9 @@ function drawDetail() {
   if (scoredLeaf || (!isLeaf(n) && ms.length)) {
     wrap.style.display = "";
     const d = h(wrap, "div", "detail");
-    h(d, "div", "dhead", "Raw measurements — " + n.name);
+    const ht = document.createElement("h3");
+    ht.textContent = "Raw measurements - " + n.name;
+    d.appendChild(ht);
     if (methodOf(n, curYear()))
       h(d, "div", "dmethod", "Score method: " + methodOf(n, curYear()));
     const yrs = DATA.years.filter(y =>
