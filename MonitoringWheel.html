@@ -233,7 +233,7 @@ function drawWheel() {
                   "stroke-dasharray":"3 4", "pointer-events":"none"});
   }
       el("circle", {cx:CX, cy:CY, r:RH + RR-RH, fill:"none",
-                  stroke:"#030301", "stroke-width":2,
+                  stroke:"var(--accent)", "stroke-width":2,
                   "stroke-dasharray":"3 4", "pointer-events":"none"});
 
   // ---- pass 2: labels on the wedges
@@ -320,7 +320,7 @@ function drawWheel() {
   }
 
  // hub
-  const hc = el("circle", {cx:CX, cy:CY, r:RH, fill:"var(--graphite)", stroke:"var(--accent)",
+  const hc = el("circle", {cx:CX, cy:CY, r:RH, fill:"var(--graphite)", stroke:"var(--accent)", "stroke-width":2,
                            cursor: PARENT[h.id] ? "pointer" : "default"});
   if (PARENT[h.id]) hc.addEventListener("click", upOne);
 
