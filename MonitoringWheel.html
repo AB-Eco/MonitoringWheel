@@ -233,7 +233,7 @@ function focusSpoke(i) {
 const DELTA_EPS = 0.05;                  // below this = "steady"
 
 function deltaInfo(s, b) {
-  if (s === null || b === null) return {t: "—", cls: "flat"};
+  if (s == null || b == null) return {t: "—", cls: "flat"};
   const d = s - b;
   if (Math.abs(d) <= DELTA_EPS) return {t: "± 0", cls: "flat"};
   const pct = b !== 0 ? (d / Math.abs(b)) * 100 : null;
@@ -474,8 +474,7 @@ async function snapshotPNG() {
   (h.summaries || []).forEach(sm => {
     const v = sm.by_year && sm.by_year[yr],
           bv = sm.by_year && sm.by_year[baseYear()];
-    const dl = deltaInfo(
-      v === undefined ? null : v, bv === undefined ? null : bv);
+    const dl = deltaInfo(v, bv);        
     rows.push({cells: ["Σ " + sm.name,
       v === undefined ? "—" : String(v),
       dl.t,
@@ -1003,7 +1002,7 @@ function drawTable() {
     {c:"num " + dl.cls, t:dl.t},
     {c:"num", t: by === undefined ? "—" : by},
     {c:"num", t: s.max == null ? "—" : s.max},
-    {c:"", t:"sum of " + s.contributors.length + "contributors"}
+    {c:"", t:"sum of " + s.contributors.length + " contributors"}
   ];
     cols.forEach(cd => {
       const td = document.createElement("td");
