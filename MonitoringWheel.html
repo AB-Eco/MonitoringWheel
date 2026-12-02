@@ -225,9 +225,11 @@ function focusSpoke(i) {
   if (hits[i]) hits[i].focus();
 }
 
-/* ---- palette governance: per-name stable colors ---- */
+/* ---- palette governance: per-name stable colors, scoped by level ---- */
 const NAME_IDX = {};
-function nameHash(s) {          // FNV-1a 32-bit over case-folded name
+const memoKey = n => n.level_id + "|" + n.name.trim().toLowerCase();
+
+function nameHash(s) {          // hash the NAME only
   let h = 0x811c9dc5;
   const s2 = s.trim().toLowerCase();
   for (let i = 0; i < s2.length; i++) {
@@ -236,30 +238,35 @@ function nameHash(s) {          // FNV-1a 32-bit over case-folded name
   }
   return h >>> 0;
 }
-function assignColors(names) {
-  const todo = [...new Set(names)].filter(nm => !(nm in NAME_IDX));
+function assignColors(nodes) {  // Takes NODES, not bare names
+  const todo = [...new Set(nodes.map(memoKey))]
+    .filter(k => !(k in NAME_IDX));
   if (!todo.length) return;
+  const byKey = {};
+  nodes.forEach(n => byKey[memoKey(n)] = n.name);
   const taken = new Array(PALETTE.length).fill(false);
   Object.values(NAME_IDX).forEach(i => taken[i] = true);
   todo.sort();
-  todo.forEach(nm => {
-    const start = nameHash(nm) % PALETTE.length;
+  todo.forEach(k => {
+    const start = nameHash(byKey[k]) % PALETTE.length;
     let idx = start;
     for (let t = 0; t < PALETTE.length && taken[idx]; t++)
       idx = (idx + 1) % PALETTE.length;
-    if (taken[idx]) {                       // palette full
-      console.warn("Palette exhausted — '" + nm +
+    if (taken[idx]) {
+      console.warn("Palette exhausted at this level — '" + byKey[k] +
         "' reuses slot " + start + "; widen PALETTE.");
-      idx = start;                          // deterministic: always hash slot
+      idx = start;
     }
     taken[idx] = true;
-    NAME_IDX[nm] = idx;
+    NAME_IDX[k] = idx;
   });
 }
 function colorOf(n) {
-  if (!(n.name in NAME_IDX)) assignColors([n.name]);   // safety net
-  return PALETTE[NAME_IDX[n.name]];
+  const k = memoKey(n);
+  if (!(k in NAME_IDX)) assignColors([n]);
+  return PALETTE[NAME_IDX[k]];
 }
+
 
 /* ---- model access ---- */
 function walk(node, parent) {
@@ -1133,8 +1140,8 @@ function drawChrome() {
 
 function render() { 
   const sps = spokeList();
-  assignColors([hub().name, ...sps.map(sp => sp.node.name),
-              ...sps.map(sp => sp.group && sp.group.name).filter(Boolean)]);
+  assignColors([hub(), ...sps.map(sp => sp.node),
+              ...sps.map(sp => sp.group).filter(Boolean)]);
   drawChrome(); drawWheel(); drawChart(); drawTable(); drawDetail(); hideTip();
   // hide empty panels: chart needs ≥1 hub score; table needs ≥1 spoke row
   // organizational hubs keep their table of label-only spokes
