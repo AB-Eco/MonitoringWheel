@@ -787,11 +787,7 @@ function drawChrome() {
   }
   
    // ---- breadcrumb choosers: every non-root crumb is a dropdown listing
-  //      ALL its siblings (current included, selected + bold). Every way
-  //      of leaving the dropdown navigates: change -> splice to sibling;
-  //      open-and-close without change -> re-commit current node
-  //      (resets merge view). Level labels above columns jump to that
-  //      node. Root label jumps to the top level.
+  //      ALL its siblings (current included, selected + bold). 
   const cr = document.getElementById("crumb");
   cr.innerHTML = "";
   cr.className = "crumbs";
@@ -830,7 +826,14 @@ function drawChrome() {
       const sel = document.createElement("select");
       sel.setAttribute("aria-label",
         "Jump to a " + (lv ? lv.level_name.toLowerCase() : "node"));
-      let armed = false;
+
+      // sentinel: while the dropdown is open, the selection is parked
+      // here, so ANY pick — including re-picking the current node —
+      // is a value change and fires immediately.
+      const sent = document.createElement("option");
+      sent.value = "";
+      sent.disabled = true;
+      sel.appendChild(sent);
 
       (PARENT[n.id] ? PARENT[n.id].children : []).forEach(sib => {
         const opt = document.createElement("option");
@@ -842,13 +845,19 @@ function drawChrome() {
         }
         sel.appendChild(opt);
       });
+      sel.value = String(n.id);          // at rest: shows the current node
 
-      // arm on focus (covers pointer AND keyboard opens); change disarms
-      // and splices; blur with no change re-commits the current node.
-      sel.addEventListener("focus", () => { armed = true; });
-      sel.addEventListener("change", () => { armed = false; goto(+sel.value); });
+      let open = false;
+      sel.addEventListener("focus", () => { open = true; sel.value = ""; });
+      sel.addEventListener("change", () => { open = false; goto(+sel.value); });
       sel.addEventListener("blur", () => {
-        if (armed) { armed = false; goto(+sel.value); }
+        if (open) { open = false; sel.value = String(n.id); }  // dismissed
+      });
+      sel.addEventListener("keyup", ev => {
+        if (ev.key === "Escape" && open) {
+          open = false;
+          sel.value = String(n.id);      // closed via Escape: focus remains
+        }
       });
       col.appendChild(sel);
     }
