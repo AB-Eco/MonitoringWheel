@@ -25,9 +25,9 @@
   .controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center;
               padding-bottom:10px; }
 
-  .crumbs { flex:1 1 auto; min-width:0; display:flex; align-items:stretch;
+  .crumbs { flex:0 1 auto; max-width:100%; display:flex; align-items:stretch;
             overflow-x:auto; overflow-y:hidden; scrollbar-width:thin;
-            background:#f7f5ee; border:1px solid var(--line);
+            background:var(--graphite); border:1px solid var(--line);
             border-radius:4px; padding:4px 10px; }
   .crumbcol { display:flex; flex-direction:column; align-items:flex-start;
               justify-content:space-between; gap:2px; flex:0 0 auto; }
@@ -311,7 +311,7 @@ function moveTip(ev) {
                             window.innerWidth - 290) + "px";
   tip.style.top  = (ev.clientY + 16) + "px";
 }
-function hideTip() { tip.style.display = "none";} //lit(hub().id, false); }
+function hideTip() { tip.style.display = "none";} 
   
 function hlWedge(id, on) {                      // row hover → wedge tint
   const w = svg.querySelector('path[data-kid="' + id + '"]');
@@ -787,7 +787,7 @@ function drawChrome() {
   }
 
   // ---- breadcrumb choosers: each crumb is a sibling dropdown;
-  //      root is an inert label. Changing any crumb splices the path:
+  //      Changing any crumb splices the path:
   //      hub becomes the chosen node (descendants are abandoned).
   const cr = document.getElementById("crumb");
   cr.innerHTML = "";
@@ -810,6 +810,11 @@ function drawChrome() {
     lab.className = "lvl";
     lab.textContent = lv ? lv.level_name : "";
     col.appendChild(lab);
+
+    //test 
+    lab.style.cursor = "pointer";
+    lab.addEventListener("click", () => goto(n.id));
+    lab.title = "Go to " + n.name;
 
     if (i === 0) {
       // root: no siblings to offer — plain label anchors the trail
