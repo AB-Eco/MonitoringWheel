@@ -68,7 +68,9 @@
   #tip .trow { margin:1px 0; }
   #tip .tmethod { color:#777; margin-top:3px; font-style:italic; }
   svg path.lit { fill:rgba(109,74,255,0.10); }
-  #spokes tbody tr.hl td { background:#f4f1e8; }
+  #spokes tbody tr.hl td { background:#e8dfc6; }
+  #spokes tbody tr.hl td:first-child {
+    box-shadow: inset 3px 0 0 var(--accent);}
   
   #spokes tbody tr { cursor:pointer; }
   #spokes tbody tr:hover { background:#f4f1e8; }
@@ -152,6 +154,7 @@ const CX = 280, CY = 280, RH = 62, RR = 245, GAP = 0.6;
 const PALETTE = ["#7bc5ff","#0E90C2","#00646e","#93a4b6","#414755",
                  "#4C4483","#142f56","#edea79","#97a641","#135728",
                  "#e39801","#ba822d"];
+const COARSE = matchMedia("(pointer:coarse)").matches;
 const svg  = document.getElementById("wheel");
 const chsv = document.getElementById("chart");
 
@@ -289,17 +292,19 @@ function showTip(n, ev) {
   tip.innerHTML = html;
   tip.style.display = "block";
   moveTip(ev);
-  lit(n.id, true);                       // row glows too — linkage from wheel side
 }
 function moveTip(ev) {
   tip.style.left = Math.min(ev.clientX + 14,
                             window.innerWidth - 290) + "px";
   tip.style.top  = (ev.clientY + 16) + "px";
 }
-function hideTip() { tip.style.display = "none"; lit(hub().id, false); }
-function lit(id, on) {
+function hideTip() { tip.style.display = "none";} //lit(hub().id, false); }
+  
+function hlWedge(id, on) {                      // row hover → wedge tint
   const w = svg.querySelector('path[data-kid="' + id + '"]');
   if (w) w.classList.toggle("lit", on);
+}
+function hlRow(id, on) {                        // wedge hover → row glow
   const r = document.querySelector('#spokes tr[data-kid="' + id + '"]');
   if (r) r.classList.toggle("hl", on);
 }
@@ -503,9 +508,11 @@ function drawWheel() {
       }
     });
     // tooltip + linked highlight (pointer only)
-    hit.addEventListener("mouseenter", ev => showTip(k, ev));
-    hit.addEventListener("mousemove",  ev => moveTip(ev));
-    hit.addEventListener("mouseleave", hideTip);
+    if (!COARSE){
+      hit.addEventListener("mouseenter", ev => { showTip(k, ev); hlRow(k.id, true); });
+      hit.addEventListener("mousemove",  ev => moveTip(ev));
+      hit.addEventListener("mouseleave", () => { hideTip(); hlRow(k.id, false); });
+    }
   });
 
   // note on bottom layer
@@ -621,8 +628,10 @@ function drawTable() {
     tr.title = "Click to zoom into " + k.name;
     tr.addEventListener("click", () => goto(k.id));
     tr.dataset.kid = k.id;                            //tint the wedge
-    tr.addEventListener("mouseenter", () => lit(k.id, true));
-    tr.addEventListener("mouseleave", () => lit(k.id, false));
+    if (!COARSE) {
+      tr.addEventListener("mouseenter", () => hlWedge(k.id, true));
+      tr.addEventListener("mouseleave", () => hlWedge(k.id, false));
+    }
     const cols = [
       {c:"", t: k.name + (sp.group ? " · " + sp.group.name : ""),
        swatch: sp.group ? colorOf(sp.group) : colorOf(k)},
