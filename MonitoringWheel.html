@@ -24,15 +24,28 @@
   .subtitle { font-size:13px; color:var(--ink); margin:2px 0 10px; }
   .controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center;
               padding-bottom:10px; }
-  .crumb { font-size:12.5px; color:#343735; cursor:pointer;
-           background:var(--graphite); border:1px solid var(--line);
-           border-radius:4px; padding:3px 10px; }
-  .crumb span:not(.sep):hover { text-decoration:underline; }
-  .crumb .sep { pointer-events:none; text-decoration:none !important; }
-  .crumb .here { color:var(--ink); font-weight:bold; }
-  .crumb .sep { color:#bbb; padding:0 6px; user-select:none;
-               -webkit-user-select:none; }
-  .crumb:hover .sep { color:var(--accent); }
+
+  .crumbs { flex:1 1 auto; min-width:0; display:flex; align-items:stretch;
+            overflow-x:auto; overflow-y:hidden; scrollbar-width:thin;
+            background:#f7f5ee; border:1px solid var(--line);
+            border-radius:4px; padding:4px 10px; }
+  .crumbcol { display:flex; flex-direction:column; align-items:flex-start;
+              justify-content:space-between; gap:2px; flex:0 0 auto; }
+  .crumbs .lvl { font-size:9px; text-transform:uppercase;
+                 letter-spacing:.05em; color:#a5a196; white-space:nowrap;
+                 user-select:none; pointer-events:none; }
+  .crumbs .rootname { font-size:12.5px; color:var(--ink); font-weight:bold;
+                      white-space:nowrap; padding:3px 0; }
+  .crumbs select { font:inherit; font-size:12.5px; padding:2px 4px;
+                   border:1px solid transparent; background:transparent;
+                   border-radius:4px; cursor:pointer; max-width:180px; }
+  .crumbs select:hover { border-color:var(--line); background:#fff; }
+  .crumbs select.cur { font-weight:bold; }
+  .crumbs .sepcol { display:flex; align-items:center; padding:0 4px;
+                    flex:0 0 auto; }
+  .crumbs .sep { color:#bbb; user-select:none; -webkit-user-select:none;
+                 pointer-events:none; }
+  
   .years button { margin-right:4px; }
   button { font:inherit; font-size:12.5px; padding:3px 10px; border:1px solid var(--line);
            background:var(--graphite); border-radius:4px; cursor:pointer; }
@@ -740,7 +753,7 @@ function drawDetail() {
   // Leave the panel empty at organizational/mid levels: nothing to disclose.
 }
 
-/* ---- chrome: breadcrumb, years, header, footer ---- */
+/* ---- chrome: years, breadcrumb, header, footer ---- */
 function drawChrome() {
   // years selector
   const yr = document.getElementById("years");
@@ -773,32 +786,55 @@ function drawChrome() {
     mw.appendChild(b);
   }
 
-  //crumbs
+  // ---- breadcrumb choosers: each crumb is a sibling dropdown;
+  //      root is an inert label. Changing any crumb splices the path:
+  //      hub becomes the chosen node (descendants are abandoned).
   const cr = document.getElementById("crumb");
   cr.innerHTML = "";
+  cr.className = "crumbs";
   const chain = [...ancestors(hub()), hub()];
-  const shown = chain.length > 3
-    ? ["…", ...chain.slice(chain.length - 3)]
-    : chain;
-  shown.forEach((n, i) => {
+
+  chain.forEach((n, i) => {
     if (i > 0) {
+      const sc = document.createElement("span");   // separator column
+      sc.className = "sepcol";
       const sep = document.createElement("span");
-      sep.className = "sep";
-      sep.textContent = "▸";                     // padding via CSS, not spaces
-      cr.appendChild(sep);
+      sep.className = "sep"; sep.textContent = "▸";
+      sc.appendChild(sep);
+      cr.appendChild(sc);
     }
-    const isLast = i === shown.length - 1;
-    const sp = document.createElement("span");
-    sp.textContent = n.name;
-    if (isLast) {
-      sp.className = "here";
+    const col = document.createElement("div");
+    col.className = "crumbcol";
+    const lv = levelOf(n);
+    const lab = document.createElement("span");
+    lab.className = "lvl";
+    lab.textContent = lv ? lv.level_name : "";
+    col.appendChild(lab);
+
+    if (i === 0) {
+      // root: no siblings to offer — plain label anchors the trail
+      const rn = document.createElement("span");
+      rn.className = "rootname";
+      rn.textContent = n.name;
+      col.appendChild(rn);
     } else {
-      sp.style.cursor = "pointer";
-      sp.addEventListener("click", () => goto(n.id));
+      const sel = document.createElement("select");
+      sel.setAttribute("aria-label",
+        "Jump to a different " + (lv ? lv.level_name.toLowerCase() : "node"));
+      (PARENT[n.id] ? PARENT[n.id].children : []).forEach(sib => {
+        const opt = document.createElement("option");
+        opt.value = sib.id;
+        opt.textContent = sib.name;
+        if (sib.id === n.id) { opt.selected = true; sel.classList.add("cur"); }
+        sel.appendChild(opt);
+      });
+      sel.addEventListener("change", () => goto(+sel.value));
+      col.appendChild(sel);
     }
-    cr.appendChild(sp);
+    cr.appendChild(col);
   });
-}
+  
+}  //end drawChrome
 
 function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); drawDetail(); 
   // hide empty panels: chart needs ≥1 hub score; table needs ≥1 spoke row
