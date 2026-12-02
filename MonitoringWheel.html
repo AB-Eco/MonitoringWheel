@@ -950,28 +950,29 @@ function drawChart() {
 function drawTable() {
   const tb = document.querySelector("#spokes tbody");
   tb.innerHTML = "";
+  const yr = curYear();                        
   const spokes = spokeList();
   spokes.forEach(sp => {
     const k = sp.node;
-    const s = scoreOf(k, curYear()), b = scoreOf(k, baseYear());
+    const s = scoreOf(k, yr), b = scoreOf(k, baseYear());
     const tr = document.createElement("tr");
     tr.title = "Click to zoom into " + k.name;
     tr.addEventListener("click", () => goto(k.id));
-    tr.dataset.kid = k.id;                            //tint the wedge
+    tr.dataset.kid = k.id;                      //tint the wedge
     if (!COARSE) {
       tr.addEventListener("mouseenter", () => hlWedge(k.id, true));
       tr.addEventListener("mouseleave", () => hlWedge(k.id, false));
     }
-  const dl = deltaInfo(s, b);
-  const cols = [
-    {c:"", t: k.name + (sp.group ? " · " + sp.group.name : ""),
-     swatch: colorOf(k)},
-    {c:"num", t:s === null ? "—" : s},
-    {c:"num " + dl.cls, t:dl.t},                       // ← Δ
-    {c:"num", t:b === null ? "—" : b},
-    {c:"num", t:k.max == null ? "—" : k.max},
-    {c:"", t:methodOf(k, yr) || "—"}
-  ];
+    const dl = deltaInfo(s, b);
+    const cols = [
+      {c:"", t: k.name + (sp.group ? " · " + sp.group.name : ""),
+       swatch: colorOf(k)},
+      {c:"num", t:s === null ? "—" : s},
+      {c:"num " + dl.cls, t:dl.t},             // Δ
+      {c:"num", t:b === null ? "—" : b},
+      {c:"num", t:k.max == null ? "—" : k.max},
+      {c:"", t:methodOf(k, yr) || "—"}
+    ];
     cols.forEach(cd => {
       const td = document.createElement("td");
       if (cd.c) td.className = cd.c;
