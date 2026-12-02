@@ -166,24 +166,28 @@
 /* ---- constants ---- */
 const CX = 280, CY = 280, RH = 62, RR = 245, GAP = 0.6;
 
-/* governed palette: Okabe-Ito core + Tol extensions, ordered so that
-   neighbors alternate light/dark (surviving channels under dichromacy) */
-const PALETTE = ["#0072B2",  // blue, dark
-                 "#F0E442",  // yellow, very light
-                 "#009E73",  // bluish green, mid
-                 "#E69F00",  // orange, mid-light
-                 "#332288",  // indigo, darkest
-                 "#56B4E9",  // sky blue, light
-                 "#955196",  // purple, mid-dark
-                 "#DDCC77",  // sand, light
-                 "#D55E00",  // vermillion, mid
-                 "#CC79A7",  // reddish purple, mid-light
-                 "#117733",  // forest green, dark
-                 "#88CCEE",  // pale cyan, light
-                 "#882255",  // wine, dark
-                 "#999933",  // olive, mid-dark
-                 "#CC6677",  // rose, mid-light
-                 "#666666"]; // gray, mid
+/* GOVERNED COMPANY PALETTE — see brand guide.
+   Excluded by policy: #00517B (accent), #ca563f (baseline ghost),
+   #406c1d (reserve expansion slot, 16th).
+   Order is deliberate: light/dark interleave, family-similar hues kept
+   non-adjacent. Reordering requires re-running the CVD simulator pass
+   (DevTools > Rendering > Emulate vision deficiencies) on merged view
+   and the spokes table. New colors APPEND ONLY. */
+const PALETTE = ["#edea79",  // yellow, light
+                 "#142f56",  // navy, darkest
+                 "#e39801",  // orange, mid-light
+                 "#00646e",  // teal, dark
+                 "#7bc5ff",  // light blue
+                 "#46352e",  // coffee brown, dark
+                 "#97a641",  // olive, mid-light
+                 "#7e315b",  // plum, dark
+                 "#b7e1f1",  // pale cyan, lightest
+                 "#135728",  // forest green, dark
+                 "#93a4b6",  // gray blue, light-mid
+                 "#4C4483",  // indigo, dark
+                 "#0E90C2",  // azure, mid-light
+                 "#414755",  // slate, dark
+                 "#ba822d"]; // ochre, mid
 
 const COARSE = matchMedia("(pointer:coarse)").matches;
 const svg  = document.getElementById("wheel");
