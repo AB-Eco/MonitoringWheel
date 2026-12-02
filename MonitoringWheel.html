@@ -322,6 +322,42 @@ function hlRow(id, on) {                        // wedge hover → row glow
   if (r) r.classList.toggle("hl", on);
 }
 
+  /* ---- snapshot export: current wheel SVG -> PNG download ---- */
+const SVG_VARS = ":root{--ink:#343735;--cream-base:#FCFCFC;--cream:#f2f2ee;" +
+  "--line:#d8d4c8;--accent:#00517B;--ghost:#ca563f;}";
+
+function snapshotPNG() {
+  const src = document.getElementById("wheel");
+  const clone = src.cloneNode(true);
+  clone.removeAttribute("style");                 // fluid widths die off-page
+  clone.setAttribute("width", 1240);              // 2x of the 620 viewBox
+  clone.setAttribute("height", 1320);             // crisp print size
+  const style = document.createElementNS(
+    "http://www.w3.org/2000/svg", "style");
+  style.textContent = SVG_VARS;                   // var()s need a host
+  clone.insertBefore(style, clone.firstChild);
+  const xml = new XMLSerializer().serializeToString(clone);
+  const url = URL.createObjectURL(
+    new Blob([xml], {type: "image/svg+xml;charset=utf-8"}));
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas");
+    c.width = 1240; c.height = 1320;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#ffffff";                    // SVG is transparent
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    const a = document.createElement("a");
+    a.download = "wheel_" + hub().name.replace(/\s+/g, "_") + "_" +
+      curYear() + ".png";
+    a.href = c.toDataURL("image/png");
+    a.click();
+  };
+  img.onerror = () => URL.revokeObjectURL(url);
+  img.src = url;
+}
+
 /* ---- wheel ---- */
 function drawWheel() {
   svg.innerHTML = "";
@@ -753,7 +789,7 @@ function drawDetail() {
   // Leave the panel empty at organizational/mid levels: nothing to disclose.
 }
 
-/* ---- chrome: years, breadcrumb, header, footer ---- */
+/* ---- chrome: years, merge, snapshot, breadcrumb, header, footer ---- */
 function drawChrome() {
   // years selector
   const yr = document.getElementById("years");
@@ -785,8 +821,16 @@ function drawChrome() {
     b.addEventListener("click", () => { state.merged = !state.merged; render(); });
     mw.appendChild(b);
   }
+
+  // ---- Snapshot
+  const sb = document.createElement("button");
+  sb.textContent = "Snapshot PNG";
+  sb.title = "Download the current wheel as an image";
+  sb.addEventListener("click", snapshotPNG);
+  mw.appendChild(sb);
+
   
-   // ---- breadcrumb choosers: every non-root crumb is a dropdown listing
+  // ---- breadcrumb choosers: every non-root crumb is a dropdown listing
   //      ALL its siblings (current included, selected + bold). 
   const cr = document.getElementById("crumb");
   cr.innerHTML = "";
