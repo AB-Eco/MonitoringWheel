@@ -54,7 +54,7 @@
           background:var(--graphite); border-radius:4px; cursor:pointer; }
 
   /* ---- panels: one box recipe for everything boxed ---- */
-  .panel { background: var(--graphite); border:1px solid var(--line);
+  .panel { width:max-content; max-width:100%; background: var(--graphite); border:1px solid var(--line);
            border-radius:8px; padding:12px 14px; }
   #chartSection { max-width:408px; }
 
@@ -69,7 +69,7 @@
   aside h3 { font-size:13px; margin:0 0 6px; text-transform:uppercase;
              letter-spacing:.06em; color:#00517B; }
   aside h3:not(:first-child) { margin-top:14px; }
-  table { border-collapse:collapse; font-size:12.5px; width:100%; }
+  table { border-collapse:collapse; font-size:12.5px; width:auto; }
   th, td { text-align:left; padding:5px 8px; border-bottom:1px solid #eee; }
   th { color:var(--ink); font-weight:600; font-size:11px; text-transform:uppercase; }
   
@@ -786,9 +786,12 @@ function drawChrome() {
     mw.appendChild(b);
   }
   
-  // ---- breadcrumb choosers: current node shown bold or as a select's
-  //      disabled placeholder; siblings offered as splices. Labels above
-  //      each column jump to that node. Root always renders as text.
+   // ---- breadcrumb choosers: every non-root crumb is a dropdown listing
+  //      ALL its siblings (current included, selected + bold). Every way
+  //      of leaving the dropdown navigates: change -> splice to sibling;
+  //      open-and-close without change -> re-commit current node
+  //      (resets merge view). Level labels above columns jump to that
+  //      node. Root label jumps to the top level.
   const cr = document.getElementById("crumb");
   cr.innerHTML = "";
   cr.className = "crumbs";
@@ -815,11 +818,8 @@ function drawChrome() {
     lab.addEventListener("click", () => goto(n.id));
     col.appendChild(lab);
 
-    const sibs = (PARENT[n.id] ? PARENT[n.id].children : [])
-                   .filter(s => s.id !== n.id);
-
-    if (i === 0 || sibs.length === 0) {
-      // root, or an only child: plain text — nothing to choose
+    if (i === 0) {
+      // root: no siblings, no dropdown — plain label that jumps to top
       const rn = document.createElement("span");
       rn.className = "rootname";
       rn.textContent = n.name;
@@ -829,23 +829,27 @@ function drawChrome() {
     } else {
       const sel = document.createElement("select");
       sel.setAttribute("aria-label",
-        "Jump to a different " + (lv ? lv.level_name.toLowerCase() : "node"));
+        "Jump to a " + (lv ? lv.level_name.toLowerCase() : "node"));
+      let armed = false;
 
-      // disabled placeholder: displays the current node, cannot be
-      // chosen into a no-op — every selectable option is a real splice
-      const cur = document.createElement("option");
-      cur.disabled = true;
-      cur.textContent = n.name + " (current)";
-      cur.selected = true;                 // display anchor only
-      sel.appendChild(cur);
-
-      sibs.forEach(sib => {
+      (PARENT[n.id] ? PARENT[n.id].children : []).forEach(sib => {
         const opt = document.createElement("option");
         opt.value = sib.id;
         opt.textContent = sib.name;
+        if (sib.id === n.id) {
+          opt.selected = true;
+          sel.classList.add("cur");
+        }
         sel.appendChild(opt);
       });
-      sel.addEventListener("change", () => goto(+sel.value));
+
+      // arm on focus (covers pointer AND keyboard opens); change disarms
+      // and splices; blur with no change re-commits the current node.
+      sel.addEventListener("focus", () => { armed = true; });
+      sel.addEventListener("change", () => { armed = false; goto(+sel.value); });
+      sel.addEventListener("blur", () => {
+        if (armed) { armed = false; goto(+sel.value); }
+      });
       col.appendChild(sel);
     }
     cr.appendChild(col);
@@ -853,7 +857,7 @@ function drawChrome() {
   
 }  //end drawChrome
 
-function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); drawDetail(); 
+function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); drawDetail(); hideTip();
   // hide empty panels: chart needs ≥1 hub score; table needs ≥1 spoke row
   // organizational hubs keep their table of label-only spokes
   const hubHasScores = DATA.years.some(y => scoreOf(hub(), y) !== null);
