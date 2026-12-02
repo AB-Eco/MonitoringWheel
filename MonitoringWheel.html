@@ -272,7 +272,6 @@ function levelOf(n)  { return DATA.levels.find(l => l.level_id === n.level_id); 
 function scoreOf(n, yr) { return n.scores && n.scores[yr] ? n.scores[yr].value : null; }
 function methodOf(n, yr) { return n.scores && n.scores[yr] ? n.scores[yr].method : ""; }
 function graphable(n)   { return levelOf(n) && levelOf(n).graph === "yes"; }
-function colorOf(n)     { return PALETTE[n.id % PALETTE.length]; }
 function ancestors(n) {
   const out = [];
   for (let p = PARENT[n.id]; p; p = PARENT[p.id]) out.unshift(p);
