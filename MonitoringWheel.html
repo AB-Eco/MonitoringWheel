@@ -990,20 +990,21 @@ function drawTable() {
 
   // stream summaries — precomputed by the exporter, carried on the node
   (hub().summaries || []).forEach(s => {
-    const tr = document.createElement("tr");
-    tr.className = "sumrow";
-    tr.title = "Sum of " + s.contributors.join(", ");
-    const y  = s.by_year && s.by_year[curYear()];
-    const by = s.by_year && s.by_year[baseYear()];
-    const dl = deltaInfo(y, by);
-    cols = [
-      {c:"", t:"Σ " + s.name},
-      {c:"num", t: y  === undefined ? "—" : y},
-      {c:"num " + dl.cls, t:dl.t},
-      {c:"num", t: by === undefined ? "—" : by},
-      {c:"num", t: s.max == null ? "—" : s.max},
-      {c:"", t:"sum of " + s.contributors.length + " contributors"}
-    ];
+  const tr = document.createElement("tr");
+  tr.className = "sumrow";
+  tr.title = "Sum of " + s.contributors.join(", ");
+  const y  = s.by_year && s.by_year[curYear()];
+  const by = s.by_year && s.by_year[baseYear()];
+  const dl = deltaInfo(y === undefined ? null : y,
+                       by === undefined ? null : by);
+  const cols = [
+    {c:"", t:"Σ " + s.name},
+    {c:"num", t: y  === undefined ? "—" : y},
+    {c:"num " + dl.cls, t:dl.t},
+    {c:"num", t: by === undefined ? "—" : by},
+    {c:"num", t: s.max == null ? "—" : s.max},
+    {c:"", t:"sum of " + s.contributors.length + "contributors"}
+  ];
     cols.forEach(cd => {
       const td = document.createElement("td");
       if (cd.c) td.className = cd.c;
