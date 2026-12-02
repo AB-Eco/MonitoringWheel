@@ -165,9 +165,22 @@
 "use strict";
 /* ---- constants ---- */
 const CX = 280, CY = 280, RH = 62, RR = 245, GAP = 0.6;
-const PALETTE = ["#7bc5ff","#0E90C2","#00646e","#93a4b6","#414755",
-                 "#4C4483","#142f56","#edea79","#97a641","#135728",
-                 "#e39801","#ba822d"];
+
+/* governed palette: Okabe-Ito core + Tol extensions, ordered so that
+   neighbors alternate light/dark (surviving channels under dichromacy) */
+const PALETTE = ["#0072B2",  // blue, dark
+                 "#F0E442",  // yellow, very light
+                 "#009E73",  // bluish green, mid
+                 "#E69F00",  // orange, mid-light
+                 "#332288",  // indigo, darkest
+                 "#56B4E9",  // sky blue, light
+                 "#955196",  // purple, mid-dark
+                 "#DDCC77",  // sand, light
+                 "#D55E00",  // vermillion, mid
+                 "#CC79A7",  // reddish purple, mid-light
+                 "#666666",  // gray, mid
+                 "#117733"]; // forest green, dark
+
 const COARSE = matchMedia("(pointer:coarse)").matches;
 const svg  = document.getElementById("wheel");
 const chsv = document.getElementById("chart");
@@ -201,6 +214,36 @@ function h(elm, tag, cls, textVal) {          // HTML helper for detail panel
 function focusSpoke(i) {
   const hits = svg.querySelectorAll('path[role="button"]');
   if (hits[i]) hits[i].focus();
+}
+
+/* ---- palette governance: per-name stable colors ---- */
+const NAME_IDX = {};
+function nameHash(s) {          // FNV-1a 32-bit over case-folded name
+  let h = 0x811c9dc5;
+  const s2 = s.trim().toLowerCase();
+  for (let i = 0; i < s2.length; i++) {
+    h ^= s2.charCodeAt(i);
+    h = (h * 0x01000193) >>> 0;
+  }
+  return h >>> 0;
+}
+function assignColors(names) {  // memoized; collision-proof per batch
+  const todo = [...new Set(names)].filter(nm => !(nm in NAME_IDX));
+  if (!todo.length) return;
+  const taken = new Array(PALETTE.length).fill(false);
+  Object.values(NAME_IDX).forEach(i => taken[i] = true);
+  const order = todo.map((_, i) => i)
+    .sort((a, b) => todo[a] < todo[b] ? -1 : todo[a] > todo[b] ? 1 : a - b);
+  order.forEach(i => {
+    let idx = nameHash(todo[i]) % PALETTE.length;
+    while (taken[idx]) idx = (idx + 1) % PALETTE.length;
+    taken[idx] = true;
+    NAME_IDX[todo[i]] = idx;
+  });
+}
+function colorOf(n) {
+  if (!(n.name in NAME_IDX)) assignColors([n.name]);   // safety net
+  return PALETTE[NAME_IDX[n.name]];
 }
 
 /* ---- model access ---- */
@@ -631,6 +674,40 @@ function drawWheel() {
     });
   }
 
+  /* ---- merged-view group mini-legend ---- */
+  if (spokes.some(sp => sp.group)) {
+    const seen = new Set(), items = [];
+    spokes.forEach(sp => {
+      if (sp.group && !seen.has(sp.group.id)) {
+        seen.add(sp.group.id);
+        const s = scoreOf(sp.group, curYear());
+        items.push({name: sp.group.name, col: colorOf(sp.group),
+                    sfx: s !== null ? " (" + s + ")" : ""});
+      }
+    });
+    const ly0 = CY + RR + 26, rowH = 18, maxW = 560;
+    const chipW = it => 12 + 6 + (it.name.length + it.sfx.length) * 5.9 + 14;
+    const rows = [[]];
+    let rowW = 0;
+    items.forEach(it => {
+      if (rowW + chipW(it) > maxW && rows[rows.length - 1].length) {
+        rows.push([]); rowW = 0;
+      }
+      rows[rows.length - 1].push(it); rowW += chipW(it);
+    });
+    rows.forEach((r, ri) => {
+      const rw = r.reduce((a, it) => a + chipW(it), 0);
+      let x = CX - rw / 2;
+      r.forEach(it => {
+        el("rect", {x: x, y: ly0 + ri * rowH - 9.5, width: 12, height: 12,
+                    rx: 2.5, fill: it.col});
+        txt(x + 17, ly0 + ri * rowH + 1, it.name + it.sfx,
+            {"font-size": 10.5, "font-weight": "bold", fill: "var(--ink)"});
+        x += chipW(it);
+      });
+    });
+  }
+  
   // ---- pass 2 reference rings: on top of wedges, under labels.
   if (showRings) {
     for (let f = 1; f <= 5; f++) {
@@ -1074,7 +1151,11 @@ function drawChrome() {
   
 }  //end drawChrome
 
-function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); drawDetail(); hideTip();
+function render() { 
+  const sps = spokeList();
+  assignColors([hub().name, ...sps.map(sp => sp.node.name),
+              ...sps.map(sp => sp.group && sp.group.name).filter(Boolean)]);
+  drawChrome(); drawWheel(); drawChart(); drawTable(); drawDetail(); hideTip();
   // hide empty panels: chart needs ≥1 hub score; table needs ≥1 spoke row
   // organizational hubs keep their table of label-only spokes
   const hubHasScores = DATA.years.some(y => scoreOf(hub(), y) !== null);
