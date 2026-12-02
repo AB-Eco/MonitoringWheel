@@ -71,6 +71,10 @@
   aside h3:not(:first-child) { margin-top:14px; }
   table { border-collapse:collapse; font-size:12.5px; width:auto; }
   th, td { text-align:left; padding:5px 8px; border-bottom:1px solid #eee; }
+  td.delta { font-variant-numeric:tabular-nums; font-size:12px; }
+  td.up   { color:#1a7f37; }
+  td.down { color:#b3261e; }
+  td.flat { color:#777; }
   th { color:var(--ink); font-weight:600; font-size:11px; text-transform:uppercase; }
   
   #tip { position:fixed; display:none; pointer-events:none; z-index:10;
@@ -124,7 +128,7 @@
     .crumb { font-size: 11.5px; }
   }
   @media (max-width: 1020px) {
-    td:nth-child(5) { max-width: 180px; overflow:hidden;
+    td:nth-child(6) { max-width: 180px; overflow:hidden;
                      text-overflow:ellipsis; white-space:nowrap;}
   }
 </style>
@@ -150,8 +154,8 @@
     <div id="tableSection" class = "panel">
       <h3>Details</h3>
       <table id="spokes">
-        <thead><tr><th>Name</th><th class="num">Score</th><th class="num">Baseline</th>
-                   <th class="num">Max</th><th>Method</th></tr></thead>
+        <thead><tr><th>Name</th><th class="num">Score</th><th class="num">Δ</th>
+          <th class="num">Baseline</th><th class="num">Max</th><th>Method</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -223,6 +227,21 @@ function h(elm, tag, cls, textVal) {          // HTML helper for detail panel
 function focusSpoke(i) {
   const hits = svg.querySelectorAll('path[role="button"]');
   if (hits[i]) hits[i].focus();
+}
+
+/* ---- Δ column: Score vs Baseline (renderer arithmetic, EPS-tolerant) ---- */
+const DELTA_EPS = 0.05;                  // below this = "steady"
+
+function deltaInfo(s, b) {
+  if (s === null || b === null) return {t: "—", cls: "flat"};
+  const d = s - b;
+  if (Math.abs(d) <= DELTA_EPS) return {t: "± 0", cls: "flat"};
+  const pct = b !== 0 ? (d / Math.abs(b)) * 100 : null;
+  const sign = d > 0 ? "+" : "−";                     // true minus sign
+  let t = sign + Math.abs(d).toFixed(2).replace(/\.?0+$/, "");
+  if (pct !== null && Math.abs(pct) <= 999)           // guard: baseline 0
+    t += " (" + (pct > 0 ? "+" : "−") + Math.abs(pct).toFixed(0) + "%)";
+  return {t: t, cls: d > 0 ? "up" : "down"};
 }
 
 /* ---- palette governance: per-name stable colors, scoped by level ---- */
@@ -439,13 +458,15 @@ async function snapshotPNG() {
   const chartImg = hubHasScores ? await svgToImage(chsv, 380, 240, S) : null;
 
   /* ---- table data, mirroring drawTable ---- */
-  const heads = ["Name", "Score", "Baseline", "Max", "Method"];
+  const heads = ["Name", "Score", "Δ", "Baseline", "Max", "Method"];
   const rows = [];
   spokeList().forEach(sp => {
     const k = sp.node, s = scoreOf(k, yr), b = scoreOf(k, baseYear());
+    const dl = deltaInfo(s, b);
     rows.push({cells: [
       k.name + (sp.group ? " · " + sp.group.name : ""),
       s === null ? "—" : String(s),
+      dl.t,
       b === null ? "—" : String(b),
       k.max == null ? "—" : String(k.max),
       methodOf(k, yr) || "—"], sum: false});
@@ -453,8 +474,11 @@ async function snapshotPNG() {
   (h.summaries || []).forEach(sm => {
     const v = sm.by_year && sm.by_year[yr],
           bv = sm.by_year && sm.by_year[baseYear()];
+    const dl = deltaInfo(
+      v === undefined ? null : v, bv === undefined ? null : bv);
     rows.push({cells: ["Σ " + sm.name,
       v === undefined ? "—" : String(v),
+      dl.t,
       bv === undefined ? "—" : String(bv),
       sm.max == null ? "—" : String(sm.max),
       "sum of " + sm.contributors.length + " contributors"], sum: true});
@@ -481,7 +505,7 @@ async function snapshotPNG() {
   ctx.font = font(fs, "");
   rows.forEach(r => r.cells.forEach((cell, ci) => {
     let t = cell;
-    const lim = ci === 0 ? 230 : 175;
+    const lim = ci === 0 ? 230 : ci === 2 ? 90 : 175;
     while (ctx.measureText(t).width > lim && t.length > 1)
       t = t.slice(0, -2) + "…";
     r.cells[ci] = t;
@@ -938,14 +962,16 @@ function drawTable() {
       tr.addEventListener("mouseenter", () => hlWedge(k.id, true));
       tr.addEventListener("mouseleave", () => hlWedge(k.id, false));
     }
-    const cols = [
-      {c:"", t: k.name + (sp.group ? " · " + sp.group.name : ""),
-       swatch: colorOf(k)},
-      {c:"num", t:s === null ? "—" : s},
-      {c:"num", t:b === null ? "—" : b},
-      {c:"num", t:k.max == null ? "—" : k.max},
-      {c:"", t:methodOf(k, curYear()) || "—"}
-    ];
+  const dl = deltaInfo(s, b);
+  const cols = [
+    {c:"", t: k.name + (sp.group ? " · " + sp.group.name : ""),
+     swatch: colorOf(k)},
+    {c:"num", t:s === null ? "—" : s},
+    {c:"num " + dl.cls, t:dl.t},                       // ← Δ
+    {c:"num", t:b === null ? "—" : b},
+    {c:"num", t:k.max == null ? "—" : k.max},
+    {c:"", t:methodOf(k, yr) || "—"}
+  ];
     cols.forEach(cd => {
       const td = document.createElement("td");
       if (cd.c) td.className = cd.c;
@@ -968,9 +994,11 @@ function drawTable() {
     tr.title = "Sum of " + s.contributors.join(", ");
     const y  = s.by_year && s.by_year[curYear()];
     const by = s.by_year && s.by_year[baseYear()];
-    const cols = [
+    const dl = deltaInfo(y, by);
+    cols = [
       {c:"", t:"Σ " + s.name},
       {c:"num", t: y  === undefined ? "—" : y},
+      {c:"num " + dl.cls, t:dl.t},
       {c:"num", t: by === undefined ? "—" : by},
       {c:"num", t: s.max == null ? "—" : s.max},
       {c:"", t:"sum of " + s.contributors.length + " contributors"}
