@@ -286,7 +286,7 @@ function showTip(n, ev) {
   html += `<div class="trow">Score: ${s === null ? "—" : s}` +
           (n.max != null ? " / " + n.max : "") + "</div>";
   html += `<div class="trow">Baseline: ${b === null ? "—" : b}</div>`;
-  if (n.payload) html += `<div class="trow">Payload: ${n.payload.value} ${n.payload.type}</div>`;
+  if (n.payload) html += `<div class="trow">Attribute: ${n.payload.value} ${n.payload.type}</div>`;
   if (methodOf(n, curYear()))
     html += `<div class="tmethod">${methodOf(n, curYear())}</div>`;
   tip.innerHTML = html;
@@ -742,34 +742,6 @@ function drawDetail() {
 
 /* ---- chrome: breadcrumb, years, header, footer ---- */
 function drawChrome() {
-  
-  //crumbs
-  const cr = document.getElementById("crumb");
-  cr.innerHTML = "";
-  const chain = [...ancestors(hub()), hub()];
-  const shown = chain.length > 3
-    ? ["…", ...chain.slice(chain.length - 3)]
-    : chain;
-
-  shown.forEach((n, i) => {
-    if (i > 0) {
-      const sep = document.createElement("span");
-      sep.className = "sep";
-      sep.textContent = "▸";                     // padding via CSS, not spaces
-      cr.appendChild(sep);
-    }
-    const isLast = i === shown.length - 1;
-    const sp = document.createElement("span");
-    sp.textContent = n.name;
-    if (isLast) {
-      sp.className = "here";
-    } else {
-      sp.style.cursor = "pointer";
-      sp.addEventListener("click", () => goto(n.id));
-    }
-    cr.appendChild(sp);
-  });
-
   // years selector
   const yr = document.getElementById("years");
   yr.innerHTML = "";
@@ -800,6 +772,32 @@ function drawChrome() {
     b.addEventListener("click", () => { state.merged = !state.merged; render(); });
     mw.appendChild(b);
   }
+
+  //crumbs
+  const cr = document.getElementById("crumb");
+  cr.innerHTML = "";
+  const chain = [...ancestors(hub()), hub()];
+  const shown = chain.length > 3
+    ? ["…", ...chain.slice(chain.length - 3)]
+    : chain;
+  shown.forEach((n, i) => {
+    if (i > 0) {
+      const sep = document.createElement("span");
+      sep.className = "sep";
+      sep.textContent = "▸";                     // padding via CSS, not spaces
+      cr.appendChild(sep);
+    }
+    const isLast = i === shown.length - 1;
+    const sp = document.createElement("span");
+    sp.textContent = n.name;
+    if (isLast) {
+      sp.className = "here";
+    } else {
+      sp.style.cursor = "pointer";
+      sp.addEventListener("click", () => goto(n.id));
+    }
+    cr.appendChild(sp);
+  });
 }
 
 function render() { drawChrome(); drawWheel(); drawChart(); drawTable(); drawDetail(); 
