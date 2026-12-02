@@ -673,40 +673,6 @@ function drawWheel() {
       gl.addEventListener("click", () => goto(r.group.id));
     });
   }
-
-  /* ---- merged-view group mini-legend ---- */
-  if (spokes.some(sp => sp.group)) {
-    const seen = new Set(), items = [];
-    spokes.forEach(sp => {
-      if (sp.group && !seen.has(sp.group.id)) {
-        seen.add(sp.group.id);
-        const s = scoreOf(sp.group, curYear());
-        items.push({name: sp.group.name, col: colorOf(sp.group),
-                    sfx: s !== null ? " (" + s + ")" : ""});
-      }
-    });
-    const ly0 = CY + RR + 26, rowH = 18, maxW = 560;
-    const chipW = it => 12 + 6 + (it.name.length + it.sfx.length) * 5.9 + 14;
-    const rows = [[]];
-    let rowW = 0;
-    items.forEach(it => {
-      if (rowW + chipW(it) > maxW && rows[rows.length - 1].length) {
-        rows.push([]); rowW = 0;
-      }
-      rows[rows.length - 1].push(it); rowW += chipW(it);
-    });
-    rows.forEach((r, ri) => {
-      const rw = r.reduce((a, it) => a + chipW(it), 0);
-      let x = CX - rw / 2;
-      r.forEach(it => {
-        el("rect", {x: x, y: ly0 + ri * rowH - 9.5, width: 12, height: 12,
-                    rx: 2.5, fill: it.col});
-        txt(x + 17, ly0 + ri * rowH + 1, it.name + it.sfx,
-            {"font-size": 10.5, "font-weight": "bold", fill: "var(--ink)"});
-        x += chipW(it);
-      });
-    });
-  }
   
   // ---- pass 2 reference rings: on top of wedges, under labels.
   if (showRings) {
