@@ -178,8 +178,12 @@ const PALETTE = ["#0072B2",  // blue, dark
                  "#DDCC77",  // sand, light
                  "#D55E00",  // vermillion, mid
                  "#CC79A7",  // reddish purple, mid-light
-                 "#666666",  // gray, mid
-                 "#117733"]; // forest green, dark
+                 "#117733",  // forest green, dark
+                 "#88CCEE",  // pale cyan, light
+                 "#882255",  // wine, dark
+                 "#999933",  // olive, mid-dark
+                 "#CC6677",  // rose, mid-light
+                 "#666666"]; // gray, mid
 
 const COARSE = matchMedia("(pointer:coarse)").matches;
 const svg  = document.getElementById("wheel");
@@ -227,18 +231,24 @@ function nameHash(s) {          // FNV-1a 32-bit over case-folded name
   }
   return h >>> 0;
 }
-function assignColors(names) {  // memoized; collision-proof per batch
+function assignColors(names) {
   const todo = [...new Set(names)].filter(nm => !(nm in NAME_IDX));
   if (!todo.length) return;
   const taken = new Array(PALETTE.length).fill(false);
   Object.values(NAME_IDX).forEach(i => taken[i] = true);
-  const order = todo.map((_, i) => i)
-    .sort((a, b) => todo[a] < todo[b] ? -1 : todo[a] > todo[b] ? 1 : a - b);
-  order.forEach(i => {
-    let idx = nameHash(todo[i]) % PALETTE.length;
-    while (taken[idx]) idx = (idx + 1) % PALETTE.length;
+  todo.sort();
+  todo.forEach(nm => {
+    const start = nameHash(nm) % PALETTE.length;
+    let idx = start;
+    for (let t = 0; t < PALETTE.length && taken[idx]; t++)
+      idx = (idx + 1) % PALETTE.length;
+    if (taken[idx]) {                       // palette full
+      console.warn("Palette exhausted — '" + nm +
+        "' reuses slot " + start + "; widen PALETTE.");
+      idx = start;                          // deterministic: always hash slot
+    }
     taken[idx] = true;
-    NAME_IDX[todo[i]] = idx;
+    NAME_IDX[nm] = idx;
   });
 }
 function colorOf(n) {
@@ -611,7 +621,7 @@ function drawWheel() {
   spokes.forEach((sp, i) => {
     const k = sp.node;
     const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
-    const col = sp.group ? colorOf(sp.group) : colorOf(k);
+    const col = colorOf(k);
     const s = scoreOf(k, curYear());
     const b = scoreOf(k, baseYear());
 
@@ -901,7 +911,7 @@ function drawTable() {
     }
     const cols = [
       {c:"", t: k.name + (sp.group ? " · " + sp.group.name : ""),
-       swatch: sp.group ? colorOf(sp.group) : colorOf(k)},
+       swatch: colorOf(k)},
       {c:"num", t:s === null ? "—" : s},
       {c:"num", t:b === null ? "—" : b},
       {c:"num", t:k.max == null ? "—" : k.max},
