@@ -90,6 +90,7 @@
   #spokes tbody tr.sumrow { cursor:default; }
   #spokes tbody tr.sumrow:hover { background:#efece1; }
   #spokes th, #spokes td { padding-left:0; }
+  #spokes th:nth-child(5), #spokes td:nth-child(5) { padding-left: 18px; }
   th.num { text-align:right; }
   tr.sumrow { font-weight:bold; background:#efece1;
               border-top:2px solid var(--line); }
@@ -325,7 +326,7 @@ function hlRow(id, on) {                        // wedge hover → row glow
 /* ---- snapshot export: full report PNG (wheel + chart + tables) ---- */
 const SVG_VARS = ":root{--ink:#343735;--cream:#fefefe;--line:#d8d4c8;" +
   "--accent:#00517B;--ghost:#ca563f;--graphite-base:#343735;" +
-  "--graphite:#f5f5f5;}";
+  "--graphite:#f5f5f5;--remainder-base:#343735;--remainder:#e1e1e1;}";
 
 function svgToImage(srcSvg, w, h, S) {
   return new Promise((resolve, reject) => {
@@ -347,7 +348,7 @@ function svgToImage(srcSvg, w, h, S) {
 }
 
 async function snapshotPNG() {
-  const S = 2, M = 26, W = 1320;
+  const S = 2, M = 26, GAP = 24, EXTRA = 16;
   const INK = "#343735", ACC = "#00517B", LINE = "#d8d4c8", MUT = "#777777";
   const h = hub(), yr = curYear();
 
@@ -392,10 +393,10 @@ async function snapshotPNG() {
   const c = document.createElement("canvas");
   const ctx = c.getContext("2d");
   const fs = 12.5, pad = 9, rh = 26;
-  const font = w => (w ? w + " " : "") + fs + "px Helvetica, Arial, sans-serif";
-  ctx.font = font("600");
+  const font = (sz, w) => (w ? w + " " : "") + sz + "px Helvetica, Arial, sans-serif";
+  ctx.font = font(fs, "600");
   const cw = heads.map(hd => ctx.measureText(hd).width + pad * 2);
-  ctx.font = font("");
+  ctx.font = font(fs, "");
   rows.forEach(r => r.cells.forEach((cell, ci) => {
     let t = cell;
     const lim = ci === 0 ? 230 : 175;
@@ -404,23 +405,49 @@ async function snapshotPNG() {
     r.cells[ci] = t;
     cw[ci] = Math.max(cw[ci], ctx.measureText(t).width + pad * 2);
   }));
+  cw[heads.length - 1] += EXTRA;          // the max↔method breathing room
   const tW = cw.reduce((a, b) => a + b, 0);
   const tableH = showTable ? rh * (rows.length + 1) : 0;
 
-  /* ---- measurements block height (must match draw pass) ---- */
-  let detailH = 0;
+  /* ---- measurements block: width + height (draw pass mirrors these) ---- */
+  const DET_PAD = 24;
+  let detailW = 0, detailH = 0;
   if (showDetail) {
-    detailH = 24 + (methodOf(h, yr) ? 20 : 0) + 8;
-    msBlocks.forEach(b => { detailH += 22 + b.lines.length * 17 + 6; });
+    ctx.font = font(13.5, "600");
+    detailW = Math.max(detailW,
+      ctx.measureText("Raw measurements — " + h.name).width);
+    if (methodOf(h, yr)) {
+      ctx.font = font(11.5, "");
+      detailW = Math.max(detailW,
+        ctx.measureText("Score method: " + methodOf(h, yr)).width);
+      detailH += 20;
+    }
+    detailH += 24 + 8;
+    msBlocks.forEach(b => {
+      ctx.font = font(12.5, "600");
+      detailW = Math.max(detailW, ctx.measureText(b.head).width + DET_PAD);
+      detailH += 22 + b.lines.length * 17 + 6;
+      ctx.font = font(12, "");
+      b.lines.forEach(ln => {
+        detailW = Math.max(detailW, ctx.measureText(ln).width + DET_PAD);
+      });
+      detailH += 0;
+    });
+    detailW = Math.min(Math.ceil(detailW) + 6, 440);
   }
 
-  /* ---- total layout height, then draw ---- */
-  let H = M + 76;                          // header zone
-  H += 660;                                // wheel
-  if (chartImg) H += 18 + 240;
-  if (showTable) H += 18 + 26 + tableH;
-  if (showDetail) H += 18 + detailH;
-  H += 26 + 16 + M;                        // gap + footer + margin
+  /* ---- aside column width + height ---- */
+  let asideW = 0, asideH = 0;
+  if (chartImg) { asideW = Math.max(asideW, 380); asideH += 18 + 240; }
+  if (showTable) { asideW = Math.max(asideW, tW); asideH += 18 + 26 + tableH; }
+  if (showDetail) { asideW = Math.max(asideW, detailW); asideH += 18 + detailH; }
+
+  /* ---- total layout, then draw ---- */
+  const topY = M + 76;
+  const bodyH = Math.max(660, asideH);
+  const showFooter = !!DATA.config.footer;
+  const W = asideW ? M + 620 + GAP + asideW + M : 620 + M * 2;
+  const H = topY + bodyH + (showFooter ? 26 + 16 : 26) + M;
 
   c.width = W * S;
   c.height = Math.ceil(H * S);
@@ -429,7 +456,7 @@ async function snapshotPNG() {
   ctx.fillRect(0, 0, W, H);
 
   const put = (s, x, yy, size, wgt, col) => {
-    ctx.font = (wgt ? wgt + " " : "") + size + "px Helvetica, Arial, sans-serif";
+    ctx.font = font(size, wgt);
     ctx.fillStyle = col || INK;
     ctx.fillText(s, x, yy);
   };
@@ -441,67 +468,64 @@ async function snapshotPNG() {
     (state.merged ? "   ·   merged view" : "");
   put(chain + "   ·   " + yr, M, M + 60, 13, "600", INK);
 
-  let y = M + 76;
+  /* ---- left column: wheel ---- */
+  ctx.drawImage(wheelImg, M, topY, 620, 660);
 
-  /* ---- wheel ---- */
-  ctx.drawImage(wheelImg, Math.round((W - 620) / 2), y, 620, 660);
-  y += 660;
+  /* ---- right column: aside panels, in render() order ---- */
+  const ax = M + 620 + GAP;
+  let ay = topY;
 
-  /* ---- hub trend chart ---- */
   if (chartImg) {
-    y += 18;
-    ctx.drawImage(chartImg, M, y, 380, 240);
-    y += 240;
+    ay += 18;
+    ctx.drawImage(chartImg, ax, ay, 380, 240);
+    ay += 240;
   }
 
-  /* ---- details table ---- */
   if (showTable) {
-    y += 18;
-    put("Details", M, y + 14, 13.5, "600", ACC);
-    y += 26;
-    const x0 = M, ty = y;
+    ay += 18;
+    put("Details", ax, ay + 14, 13.5, "600", ACC);
+    ay += 26;
+    const ty = ay;
     ctx.strokeStyle = LINE; ctx.lineWidth = 1;
-    ctx.strokeRect(x0 + 0.5, ty + 0.5, tW - 1, tableH - 1);
+    ctx.strokeRect(ax + 0.5, ty + 0.5, tW - 1, tableH - 1);
     ctx.fillStyle = "#f5f5f5";                       // --graphite
-    ctx.fillRect(x0, ty, tW, rh);
-    let cx = x0;
+    ctx.fillRect(ax, ty, tW, rh);
+    let cx = ax;
     heads.forEach((hd, i) => { put(hd, cx + pad, ty + 17, fs, "600", INK);
                                cx += cw[i]; });
     rows.forEach((r, ri) => {
       const ry = ty + (ri + 1) * rh;
       if (ri < rows.length - 1) {
-        ctx.beginPath(); ctx.moveTo(x0, ry); ctx.lineTo(x0 + tW, ry);
+        ctx.beginPath(); ctx.moveTo(ax, ry); ctx.lineTo(ax + tW, ry);
         ctx.stroke();
       }
-      let cx2 = x0;
+      let cx2 = ax;
       r.cells.forEach((cell, ci) => {
         put(cell, cx2 + pad, ry + 17, fs, r.sum ? "600" : "", INK);
         cx2 += cw[ci];
       });
     });
-    y += tableH;
+    ay += tableH;
   }
 
-  /* ---- raw measurements ---- */
   if (showDetail) {
-    y += 18;
-    put("Raw measurements — " + h.name, M, y + 16, 13.5, "600", ACC);
-    y += 24;
+    ay += 18;
+    put("Raw measurements — " + h.name, ax, ay + 16, 13.5, "600", ACC);
+    ay += 24;
     if (methodOf(h, yr)) {
-      put("Score method: " + methodOf(h, yr), M, y + 12, 11.5, "", MUT);
-      y += 20;
+      put("Score method: " + methodOf(h, yr), ax, ay + 12, 11.5, "", MUT);
+      ay += 20;
     }
-    y += 8;
+    ay += 8;
     msBlocks.forEach(b => {
-      put(b.head, M, y + 14, 12.5, "600", INK); y += 22;
-      b.lines.forEach(ln => { put("    " + ln, M, y + 13, 12, "", INK);
-                              y += 17; });
-      y += 6;
+      put(b.head, ax, ay + 14, 12.5, "600", INK); ay += 22;
+      b.lines.forEach(ln => { put("    " + ln, ax, ay + 13, 12, "", INK);
+                              ay += 17; });
+      ay += 6;
     });
   }
 
-  /* ---- footer ---- */
-  if (DATA.config.footer) put(DATA.config.footer, M, H - M - 6, 11.5, "", "#999999");
+  if (showFooter) put(DATA.config.footer, M, H - M - 6, 11.5, "", "#999999");
 
   const a = document.createElement("a");
   a.download = "wheel_report_" + h.name.replace(/\s+/g, "_") + "_" + yr + ".png";
@@ -975,6 +999,7 @@ function drawChrome() {
 
   // ---- Snapshot
   const sb = document.createElement("button");
+  sb.style.marginLeft = "10px";
   sb.textContent = "Snapshot PNG";
   sb.title = "Download the current wheel as an image";
   sb.addEventListener("click", snapshotPNG);
