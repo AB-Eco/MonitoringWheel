@@ -785,10 +785,10 @@ function drawChrome() {
     b.addEventListener("click", () => { state.merged = !state.merged; render(); });
     mw.appendChild(b);
   }
-
-  // ---- breadcrumb choosers: each crumb is a sibling dropdown;
-  //      Changing any crumb splices the path:
-  //      hub becomes the chosen node (descendants are abandoned).
+  
+  // ---- breadcrumb choosers: current node shown bold or as a select's
+  //      disabled placeholder; siblings offered as splices. Labels above
+  //      each column jump to that node. Root always renders as text.
   const cr = document.getElementById("crumb");
   cr.innerHTML = "";
   cr.className = "crumbs";
@@ -806,31 +806,43 @@ function drawChrome() {
     const col = document.createElement("div");
     col.className = "crumbcol";
     const lv = levelOf(n);
+
     const lab = document.createElement("span");
     lab.className = "lvl";
     lab.textContent = lv ? lv.level_name : "";
+    lab.style.cursor = "pointer";
+    lab.title = "Go to " + n.name;
+    lab.addEventListener("click", () => goto(n.id));
     col.appendChild(lab);
 
-    //test 
-    lab.style.cursor = "pointer";
-    lab.addEventListener("click", () => goto(n.id));
-    lab.title = "Go to " + n.name;
+    const sibs = (PARENT[n.id] ? PARENT[n.id].children : [])
+                   .filter(s => s.id !== n.id);
 
-    if (i === 0) {
-      // root: no siblings to offer — plain label anchors the trail
+    if (i === 0 || sibs.length === 0) {
+      // root, or an only child: plain text — nothing to choose
       const rn = document.createElement("span");
       rn.className = "rootname";
       rn.textContent = n.name;
+      rn.style.cursor = "pointer";
+      rn.addEventListener("click", () => goto(n.id));
       col.appendChild(rn);
     } else {
       const sel = document.createElement("select");
       sel.setAttribute("aria-label",
         "Jump to a different " + (lv ? lv.level_name.toLowerCase() : "node"));
-      (PARENT[n.id] ? PARENT[n.id].children : []).forEach(sib => {
+
+      // disabled placeholder: displays the current node, cannot be
+      // chosen into a no-op — every selectable option is a real splice
+      const cur = document.createElement("option");
+      cur.disabled = true;
+      cur.textContent = n.name + " (current)";
+      cur.selected = true;                 // display anchor only
+      sel.appendChild(cur);
+
+      sibs.forEach(sib => {
         const opt = document.createElement("option");
         opt.value = sib.id;
         opt.textContent = sib.name;
-        if (sib.id === n.id) { opt.selected = true; sel.classList.add("cur"); }
         sel.appendChild(opt);
       });
       sel.addEventListener("change", () => goto(+sel.value));
