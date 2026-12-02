@@ -322,43 +322,193 @@ function hlRow(id, on) {                        // wedge hover → row glow
   if (r) r.classList.toggle("hl", on);
 }
 
-  /* ---- snapshot export: current wheel SVG -> PNG download ---- */
-const SVG_VARS = ":root{--ink:#343735;--cream-base:#FCFCFC;--cream:#f2f2ee;" +
-  "--line:#d8d4c8;--accent:#00517B;--ghost:#ca563f;" +
-  "--graphite-base:#343735;--graphite:#f5f5f5;}";
+/* ---- snapshot export: full report PNG (wheel + chart + tables) ---- */
+const SVG_VARS = ":root{--ink:#343735;--cream:#fefefe;--line:#d8d4c8;" +
+  "--accent:#00517B;--ghost:#ca563f;--graphite-base:#343735;" +
+  "--graphite:#f5f5f5;}";
 
-function snapshotPNG() {
-  const src = document.getElementById("wheel");
-  const clone = src.cloneNode(true);
-  clone.removeAttribute("style");                 // fluid widths die off-page
-  clone.setAttribute("width", 1240);              // 2x of the 620 viewBox
-  clone.setAttribute("height", 1320);             // crisp print size
-  const style = document.createElementNS(
-    "http://www.w3.org/2000/svg", "style");
-  style.textContent = SVG_VARS;                   // var()s need a host
-  clone.insertBefore(style, clone.firstChild);
-  const xml = new XMLSerializer().serializeToString(clone);
-  const url = URL.createObjectURL(
-    new Blob([xml], {type: "image/svg+xml;charset=utf-8"}));
-  const img = new Image();
-  img.onload = () => {
-    const c = document.createElement("canvas");
-    c.width = 1240; c.height = 1320;
-    const ctx = c.getContext("2d");
-    ctx.fillStyle = "#ffffff";                    // SVG is transparent
-    ctx.fillRect(0, 0, c.width, c.height);
-    ctx.drawImage(img, 0, 0, c.width, c.height);
-    URL.revokeObjectURL(url);
-    const a = document.createElement("a");
-    a.download = "wheel_" + hub().name.replace(/\s+/g, "_") + "_" +
-      curYear() + ".png";
-    a.href = c.toDataURL("image/png");
-    a.click();
-  };
-  img.onerror = () => URL.revokeObjectURL(url);
-  img.src = url;
+function svgToImage(srcSvg, w, h, S) {
+  return new Promise((resolve, reject) => {
+    const clone = srcSvg.cloneNode(true);
+    clone.removeAttribute("style");
+    clone.setAttribute("width", w * S);
+    clone.setAttribute("height", h * S);
+    const st = document.createElementNS("http://www.w3.org/2000/svg", "style");
+    st.textContent = SVG_VARS;
+    clone.insertBefore(st, clone.firstChild);
+    const xml = new XMLSerializer().serializeToString(clone);
+    const url = URL.createObjectURL(
+      new Blob([xml], {type: "image/svg+xml;charset=utf-8"}));
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("raster")); };
+    img.src = url;
+  });
 }
 
+async function snapshotPNG() {
+  const S = 2, M = 26, W = 1320;
+  const INK = "#343735", ACC = "#00517B", LINE = "#d8d4c8", MUT = "#777777";
+  const h = hub(), yr = curYear();
+
+  const wheelImg = await svgToImage(svg, 620, 660, S);
+  const hubHasScores = DATA.years.some(y => scoreOf(h, y) !== null);
+  const chartImg = hubHasScores ? await svgToImage(chsv, 380, 240, S) : null;
+
+  /* ---- table data, mirroring drawTable ---- */
+  const heads = ["Name", "Score", "Baseline", "Max", "Method"];
+  const rows = [];
+  spokeList().forEach(sp => {
+    const k = sp.node, s = scoreOf(k, yr), b = scoreOf(k, baseYear());
+    rows.push({cells: [
+      k.name + (sp.group ? " · " + sp.group.name : ""),
+      s === null ? "—" : String(s),
+      b === null ? "—" : String(b),
+      k.max == null ? "—" : String(k.max),
+      methodOf(k, yr) || "—"], sum: false});
+  });
+  (h.summaries || []).forEach(sm => {
+    const v = sm.by_year && sm.by_year[yr],
+          bv = sm.by_year && sm.by_year[baseYear()];
+    rows.push({cells: ["Σ " + sm.name,
+      v === undefined ? "—" : String(v),
+      bv === undefined ? "—" : String(bv),
+      sm.max == null ? "—" : String(sm.max),
+      "sum of " + sm.contributors.length + " contributors"], sum: true});
+  });
+  const showTable = rows.length > 0;
+
+  /* ---- measurements, mirroring drawDetail ---- */
+  const ms = h.measurements || [];
+  const showDetail = (isLeaf(h) && scoreOf(h, yr) !== null) ||
+                     (!isLeaf(h) && ms.length);
+  const msBlocks = DATA.years
+    .filter(y => ms.some(m => m.year === y))
+    .map(y => ({head: y + (y === DATA.years[0] ? "  (baseline)" : ""),
+      lines: ms.filter(m => m.year === y).map(m =>
+        (m.plot || "—") + "    " + m.value + (m.unit ? " " + m.unit : ""))}));
+
+  /* ---- scratch context: measure the table ---- */
+  const c = document.createElement("canvas");
+  const ctx = c.getContext("2d");
+  const fs = 12.5, pad = 9, rh = 26;
+  const font = w => (w ? w + " " : "") + fs + "px Helvetica, Arial, sans-serif";
+  ctx.font = font("600");
+  const cw = heads.map(hd => ctx.measureText(hd).width + pad * 2);
+  ctx.font = font("");
+  rows.forEach(r => r.cells.forEach((cell, ci) => {
+    let t = cell;
+    const lim = ci === 0 ? 230 : 175;
+    while (ctx.measureText(t).width > lim && t.length > 1)
+      t = t.slice(0, -2) + "…";
+    r.cells[ci] = t;
+    cw[ci] = Math.max(cw[ci], ctx.measureText(t).width + pad * 2);
+  }));
+  const tW = cw.reduce((a, b) => a + b, 0);
+  const tableH = showTable ? rh * (rows.length + 1) : 0;
+
+  /* ---- measurements block height (must match draw pass) ---- */
+  let detailH = 0;
+  if (showDetail) {
+    detailH = 24 + (methodOf(h, yr) ? 20 : 0) + 8;
+    msBlocks.forEach(b => { detailH += 22 + b.lines.length * 17 + 6; });
+  }
+
+  /* ---- total layout height, then draw ---- */
+  let H = M + 76;                          // header zone
+  H += 660;                                // wheel
+  if (chartImg) H += 18 + 240;
+  if (showTable) H += 18 + 26 + tableH;
+  if (showDetail) H += 18 + detailH;
+  H += 26 + 16 + M;                        // gap + footer + margin
+
+  c.width = W * S;
+  c.height = Math.ceil(H * S);
+  ctx.scale(S, S);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, W, H);
+
+  const put = (s, x, yy, size, wgt, col) => {
+    ctx.font = (wgt ? wgt + " " : "") + size + "px Helvetica, Arial, sans-serif";
+    ctx.fillStyle = col || INK;
+    ctx.fillText(s, x, yy);
+  };
+
+  /* ---- header: title, subtitle, crumb path, year ---- */
+  put(DATA.config.title || "Wheel", M, M + 18, 20, "bold", ACC);
+  if (DATA.config.subtitle) put(DATA.config.subtitle, M, M + 38, 13, "", MUT);
+  const chain = [...ancestors(h), h].map(n => n.name).join("  ▸  ") +
+    (state.merged ? "   ·   merged view" : "");
+  put(chain + "   ·   " + yr, M, M + 60, 13, "600", INK);
+
+  let y = M + 76;
+
+  /* ---- wheel ---- */
+  ctx.drawImage(wheelImg, Math.round((W - 620) / 2), y, 620, 660);
+  y += 660;
+
+  /* ---- hub trend chart ---- */
+  if (chartImg) {
+    y += 18;
+    ctx.drawImage(chartImg, M, y, 380, 240);
+    y += 240;
+  }
+
+  /* ---- details table ---- */
+  if (showTable) {
+    y += 18;
+    put("Details", M, y + 14, 13.5, "600", ACC);
+    y += 26;
+    const x0 = M, ty = y;
+    ctx.strokeStyle = LINE; ctx.lineWidth = 1;
+    ctx.strokeRect(x0 + 0.5, ty + 0.5, tW - 1, tableH - 1);
+    ctx.fillStyle = "#f5f5f5";                       // --graphite
+    ctx.fillRect(x0, ty, tW, rh);
+    let cx = x0;
+    heads.forEach((hd, i) => { put(hd, cx + pad, ty + 17, fs, "600", INK);
+                               cx += cw[i]; });
+    rows.forEach((r, ri) => {
+      const ry = ty + (ri + 1) * rh;
+      if (ri < rows.length - 1) {
+        ctx.beginPath(); ctx.moveTo(x0, ry); ctx.lineTo(x0 + tW, ry);
+        ctx.stroke();
+      }
+      let cx2 = x0;
+      r.cells.forEach((cell, ci) => {
+        put(cell, cx2 + pad, ry + 17, fs, r.sum ? "600" : "", INK);
+        cx2 += cw[ci];
+      });
+    });
+    y += tableH;
+  }
+
+  /* ---- raw measurements ---- */
+  if (showDetail) {
+    y += 18;
+    put("Raw measurements — " + h.name, M, y + 16, 13.5, "600", ACC);
+    y += 24;
+    if (methodOf(h, yr)) {
+      put("Score method: " + methodOf(h, yr), M, y + 12, 11.5, "", MUT);
+      y += 20;
+    }
+    y += 8;
+    msBlocks.forEach(b => {
+      put(b.head, M, y + 14, 12.5, "600", INK); y += 22;
+      b.lines.forEach(ln => { put("    " + ln, M, y + 13, 12, "", INK);
+                              y += 17; });
+      y += 6;
+    });
+  }
+
+  /* ---- footer ---- */
+  if (DATA.config.footer) put(DATA.config.footer, M, H - M - 6, 11.5, "", "#999999");
+
+  const a = document.createElement("a");
+  a.download = "wheel_report_" + h.name.replace(/\s+/g, "_") + "_" + yr + ".png";
+  a.href = c.toDataURL("image/png");
+  a.click();
+} //End Snapshot
+  
 /* ---- wheel ---- */
 function drawWheel() {
   svg.innerHTML = "";
