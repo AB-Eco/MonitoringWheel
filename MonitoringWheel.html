@@ -826,40 +826,28 @@ function drawChrome() {
       const sel = document.createElement("select");
       sel.setAttribute("aria-label",
         "Jump to a " + (lv ? lv.level_name.toLowerCase() : "node"));
+      sel.classList.add("cur");
 
-      // sentinel: while the dropdown is open, the selection is parked
-      // here, so ANY pick — including re-picking the current node —
-      // is a value change and fires immediately.
+      // labeled sentinel: selected at rest, so the closed select displays
+      // the current node's name; disabled, so it can never be committed.
+      // Every real pick — current node included — is a change off the
+      // sentinel and fires immediately.
       const sent = document.createElement("option");
       sent.value = "";
       sent.disabled = true;
+      sent.selected = true;
+      sent.textContent = n.name;
       sel.appendChild(sent);
 
       (PARENT[n.id] ? PARENT[n.id].children : []).forEach(sib => {
         const opt = document.createElement("option");
         opt.value = sib.id;
         opt.textContent = sib.name;
-        if (sib.id === n.id) {
-          opt.selected = true;
-          sel.classList.add("cur");
-        }
         sel.appendChild(opt);
       });
-      sel.value = String(n.id);          // at rest: shows the current node
 
-      let open = false;
-      sel.addEventListener("focus", () => { open = true; sel.value = ""; });
-      sel.addEventListener("change", () => { open = false; goto(+sel.value); });
-      sel.addEventListener("blur", () => {
-        if (open) { open = false; sel.value = String(n.id); }  // dismissed
-      });
-      sel.addEventListener("keyup", ev => {
-        if (ev.key === "Escape" && open) {
-          open = false;
-          sel.value = String(n.id);      // closed via Escape: focus remains
-        }
-      });
-      col.appendChild(sel);
+      sel.addEventListener("change", () => goto(+sel.value));
+      col.appendChild(sel);      
     }
     cr.appendChild(col);
   });
