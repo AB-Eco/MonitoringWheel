@@ -477,13 +477,18 @@ async function snapshotPNG() {
   (h.summaries || []).forEach(sm => {
     const v = sm.by_year && sm.by_year[yr],
           bv = sm.by_year && sm.by_year[baseYear()];
-    const dl = deltaInfo(v, bv);        
-    rows.push({cells: ["Σ " + sm.name,
+    const dl = deltaInfo(v, bv);
+    const kind = sm.kind || "sum";
+    const label = kind === "weighted mean" ? sm.name + " (area-wt)"
+                : kind === "mean"        ? sm.name + " (mean)"
+                :                                 "Σ " + sm.name;
+    rows.push({cells: [label,
       v === undefined ? "—" : String(v),
       dl.t,
       bv === undefined ? "—" : String(bv),
       sm.max == null ? "—" : String(sm.max),
-      "sum of " + sm.contributors.length + " contributors"], sum: true});
+      kind + " of " + sm.contributors.length + " contributors"],
+      sum: true});
   });
   const showTable = rows.length > 0;
 
@@ -1008,18 +1013,23 @@ function drawTable() {
   (hub().summaries || []).forEach(s => {
   const tr = document.createElement("tr");
   tr.className = "sumrow";
-  tr.title = "Sum of " + s.contributors.join(", ");
+  const kind = s.kind || "sum";                  
+  const label = kind === "weighted mean" ? s.name + " (area-wt)"
+              : kind === "mean"        ? s.name + " (mean)"
+              :                                 "Σ " + s.name;
+  tr.title = kind.charAt(0).toUpperCase() + kind.slice(1) + " of " +
+             s.contributors.join(", ");
   const y  = s.by_year && s.by_year[curYear()];
   const by = s.by_year && s.by_year[baseYear()];
-  const dl = deltaInfo(y === undefined ? null : y,
-                       by === undefined ? null : by);
+  const dl = deltaInfo(y, by);
+  const meth = kind + " of " + s.contributors.length + " contributors";
   const cols = [
-    {c:"", t:"Σ " + s.name},
+    {c:"", t:label},
     {c:"num", t: y  === undefined ? "—" : y},
     {c:"num " + dl.cls, t:dl.t},
     {c:"num", t: by === undefined ? "—" : by},
     {c:"num", t: s.max == null ? "—" : s.max},
-    {c:"", t:"sum of " + s.contributors.length + " contributors"}
+    {c:"", t:meth}
   ];
     cols.forEach(cd => {
       const td = document.createElement("td");
