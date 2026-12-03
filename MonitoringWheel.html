@@ -1176,25 +1176,20 @@ function drawChrome() {
         "Jump to a " + (lv ? lv.level_name.toLowerCase() : "node"));
       sel.classList.add("cur");
 
-      // labeled sentinel: selected at rest, so the closed select displays
-      // the current node's name; disabled, so it can never be committed.
-      // Every real pick — current node included — is a change off the
-      // sentinel and fires immediately.
       const sent = document.createElement("option");
       sent.value = "";
-      sent.disabled = true;
-      sent.selected = true;
+      sent.disabled = true;             // can never be committed
+      sent.selected = true;             // drives the closed display
+      sent.hidden = true;               // but vanishes from the open list
       sent.textContent = n.name;
       sel.appendChild(sent);
 
-      (PARENT[n.id] ? PARENT[n.id].children : [])
-        .filter(sib => sib.id !== n.id)     // sentinel already represents current
-        .forEach(sib => {
-          const opt = document.createElement("option");
-          opt.value = sib.id;
-          opt.textContent = sib.name;
-          sel.appendChild(opt);
-        });
+      (PARENT[n.id] ? PARENT[n.id].children : []).forEach(sib => {
+        const opt = document.createElement("option");
+        opt.value = sib.id;
+        opt.textContent = sib.name;    // current node included: self-jump target
+        sel.appendChild(opt);
+      });
 
       sel.addEventListener("change", () => goto(+sel.value));
       col.appendChild(sel);      
