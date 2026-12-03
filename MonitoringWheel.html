@@ -1187,12 +1187,14 @@ function drawChrome() {
       sent.textContent = n.name;
       sel.appendChild(sent);
 
-      (PARENT[n.id] ? PARENT[n.id].children : []).forEach(sib => {
-        const opt = document.createElement("option");
-        opt.value = sib.id;
-        opt.textContent = sib.name;
-        sel.appendChild(opt);
-      });
+      (PARENT[n.id] ? PARENT[n.id].children : [])
+        .filter(sib => sib.id !== n.id)     // sentinel already represents current
+        .forEach(sib => {
+          const opt = document.createElement("option");
+          opt.value = sib.id;
+          opt.textContent = sib.name;
+          sel.appendChild(opt);
+        });
 
       sel.addEventListener("change", () => goto(+sel.value));
       col.appendChild(sel);      
