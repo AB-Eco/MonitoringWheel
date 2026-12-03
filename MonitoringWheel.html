@@ -423,6 +423,9 @@ function hlRow(id, on) {                        // wedge hover → row glow
   const r = document.querySelector('#spokes tr[data-kid="' + id + '"]');
   if (r) r.classList.toggle("hl", on);
 }
+function hlGroup(group, on) {               // group hover → its children's rows
+  (group.children || []).forEach(kid => hlRow(kid.id, on));
+}
 
 /* ---- snapshot export: full report PNG (wheel + chart + tables) ---- */
 const SVG_VARS = ":root{--ink:#343735;--cream:#fefefe;--line:#d8d4c8;" +
@@ -711,9 +714,11 @@ function drawWheel() {
                                 opacity:0.85, cursor:"pointer"});
       band.addEventListener("click", () => goto(r.group.id));
       if (!COARSE) {
-        band.addEventListener("mouseenter", ev => showTip(r.group, ev));
+        band.addEventListener("mouseenter", ev => {showTip(r.group, ev);
+                                                   hlGroup(r.group, true); });
         band.addEventListener("mousemove",  ev => moveTip(ev));
-        band.addEventListener("mouseleave", hideTip);
+        band.addEventListener("mouseleave", () => { hideTip();
+                                             hlGroup(r.group, false); });
       }     
       // group label with its own score, rotated to the circle's tangent
       const gs = scoreOf(r.group, curYear());
@@ -739,9 +744,11 @@ function drawWheel() {
       gl.style.cursor = "pointer";
       gl.addEventListener("click", () => goto(r.group.id));
       if (!COARSE) {
-        gl.addEventListener("mouseenter", ev => showTip(r.group, ev));
+        gl.addEventListener("mouseenter", ev => {showTip(r.group, ev);
+                                                   hlGroup(r.group, true); });
         gl.addEventListener("mousemove",  ev => moveTip(ev));
-        gl.addEventListener("mouseleave", hideTip);
+        gl.addEventListener("mouseleave", () => { hideTip();
+                                             hlGroup(r.group, false); });
       }
     });
   }
