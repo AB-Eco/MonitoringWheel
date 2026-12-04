@@ -1,49 +1,71 @@
 {
   "config": {
-    "title": "Progress Wheel Demo",
-    "subtitle": "Simplified structure to show progress toward a goal",
-    "footer": "Not actual data from a project",
+    "title": "Wheel Demo Project",
+    "subtitle": "Functional assessment example",
+    "footer": "Simplified functional assessment similar to HGMi.",
     "baseline_year": "2026"
   },
   "levels": [
     {
       "level_id": 1,
       "level_name": "Project",
-      "units": "index",
-      "maximum": 100,
-      "graph": "yes",
-      "roll_type": "weighted mean",
+      "units": "",
+      "maximum": null,
+      "graph": "no",
+      "roll_type": "organizational",
       "allow_merge": "yes",
       "allow_summary": "",
       "summary_type": ""
     },
     {
       "level_id": 2,
-      "level_name": "Habitat",
-      "units": "index",
-      "maximum": 100,
-      "graph": "yes",
-      "roll_type": "mean",
+      "level_name": "Site",
+      "units": "",
+      "maximum": null,
+      "graph": "no",
+      "roll_type": "organizational",
       "allow_merge": "yes",
       "allow_summary": "",
       "summary_type": ""
     },
     {
       "level_id": 3,
-      "level_name": "Category",
-      "units": "index",
-      "maximum": 100,
-      "graph": "yes",
-      "roll_type": "mean",
+      "level_name": "Class",
+      "units": "",
+      "maximum": null,
+      "graph": "no",
+      "roll_type": "organizational",
       "allow_merge": "yes",
-      "allow_summary": "yes",
-      "summary_type": "weighted mean"
+      "allow_summary": "",
+      "summary_type": ""
     },
     {
       "level_id": 4,
-      "level_name": "Factor",
-      "units": "index",
-      "maximum": 100,
+      "level_name": "WAA",
+      "units": "FCU",
+      "maximum": "payload: Acres",
+      "graph": "no",
+      "roll_type": "none",
+      "allow_merge": "yes",
+      "allow_summary": "",
+      "summary_type": ""
+    },
+    {
+      "level_id": 5,
+      "level_name": "Function",
+      "units": "FCU",
+      "maximum": "parent payload (WAA acres)",
+      "graph": "yes",
+      "roll_type": "none",
+      "allow_merge": "yes",
+      "allow_summary": "yes",
+      "summary_type": "sum"
+    },
+    {
+      "level_id": 6,
+      "level_name": "Variable",
+      "units": "subindex",
+      "maximum": 1,
       "graph": "yes",
       "roll_type": "none",
       "allow_merge": "no",
@@ -57,522 +79,814 @@
   ],
   "tree": {
     "id": 1,
-    "name": "Progress Demo",
+    "name": "Wheel Demo Project",
     "level_id": 1,
     "payload": null,
-    "max": 100.0,
-    "scores": {
-      "2026": {
-        "value": 40.17,
-        "method": "Area-weighted mean of habitat subindices"
-      },
-      "2027": {
-        "value": 71.38,
-        "method": "Area-weighted mean of habitat subindices"
-      }
-    },
-    "summaries": [
-      {
-        "name": "Plants",
-        "kind": "weighted mean",
-        "by_year": {
-          "2026": 45.534169,
-          "2027": 72.244698
-        },
-        "max": 100.0,
-        "contributors": [
-          "Bayhead Swamp",
-          "Hardwood Forest",
-          "Cypress Tupelo Swamp",
-          "Rivercane Grassland",
-          "Longleaf Pine Savanna"
-        ]
-      },
-      {
-        "name": "Animals",
-        "kind": "weighted mean",
-        "by_year": {
-          "2026": 45.101895,
-          "2027": 80.412227
-        },
-        "max": 100.0,
-        "contributors": [
-          "Bayhead Swamp",
-          "Hardwood Forest",
-          "Cypress Tupelo Swamp",
-          "Rivercane Grassland",
-          "Longleaf Pine Savanna"
-        ]
-      },
-      {
-        "name": "Structure",
-        "kind": "weighted mean",
-        "by_year": {
-          "2026": 29.862215,
-          "2027": 61.476731
-        },
-        "max": 100.0,
-        "contributors": [
-          "Bayhead Swamp",
-          "Hardwood Forest",
-          "Cypress Tupelo Swamp",
-          "Rivercane Grassland",
-          "Longleaf Pine Savanna"
-        ]
-      }
-    ],
+    "max": null,
+    "scores": {},
+    "summaries": [],
     "children": [
       {
         "id": 2,
-        "name": "Bayhead Swamp",
+        "name": "Leopold Marsh",
         "level_id": 2,
-        "payload": {
-          "value": 20.3,
-          "type": "acres"
-        },
-        "max": 100.0,
-        "scores": {
-          "2026": {
-            "value": 54.4,
-            "method": "Mean of category subindices"
-          },
-          "2027": {
-            "value": 66.76,
-            "method": "Mean of category subindices"
-          }
-        },
+        "payload": null,
+        "max": null,
+        "scores": {},
         "summaries": [],
         "children": [
           {
-            "id": 7,
-            "name": "Plants",
+            "id": 4,
+            "name": "Non-forested",
             "level_id": 3,
             "payload": null,
-            "max": 100.0,
-            "scores": {
-              "2026": {
-                "value": 64.44,
-                "method": "Mean of factor subindices"
-              },
-              "2027": {
-                "value": 72.78,
-                "method": "Mean of factor subindices"
-              }
-            },
-            "summaries": [],
-            "children": [
+            "max": null,
+            "scores": {},
+            "summaries": [
               {
-                "id": 22,
-                "name": "Cover of desirable woody species",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 100.0,
-                    "method": "Percent of goal (80), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 100.0,
-                    "method": "Percent of goal (80), capped at 100; mean of plots"
-                  }
+                "name": "Physical",
+                "kind": "sum",
+                "by_year": {
+                  "2026": 14.7,
+                  "2027": 22.755
                 },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 75.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "2",
-                    "value": 100.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 80.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "2",
-                    "value": 100.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  }
+                "max": 45.0,
+                "contributors": [
+                  "LM-WAA1",
+                  "LM-WAA2"
                 ]
               },
               {
-                "id": 23,
-                "name": "Lack of invasive species",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 70.0,
-                    "method": "Criteria lookup (ascending bands) on mean of plots"
-                  },
-                  "2027": {
-                    "value": 100.0,
-                    "method": "Criteria lookup (ascending bands) on mean of plots"
-                  }
+                "name": "Biological",
+                "kind": "sum",
+                "by_year": {
+                  "2026": 16.8,
+                  "2027": 19.5
                 },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 5.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "2",
-                    "value": 7.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 1.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "2",
-                    "value": 0.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  }
+                "max": 45.0,
+                "contributors": [
+                  "LM-WAA1",
+                  "LM-WAA2"
                 ]
               },
               {
-                "id": 24,
-                "name": "Herbaceous cover",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 23.33,
-                    "method": "Percent of goal (30), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 18.33,
-                    "method": "Percent of goal (30), capped at 100; mean of plots"
-                  }
+                "name": "Chemical",
+                "kind": "sum",
+                "by_year": {
+                  "2026": 31.5,
+                  "2027": 38.25
                 },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 5.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "2",
-                    "value": 9.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 7.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "2",
-                    "value": 4.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  }
+                "max": 45.0,
+                "contributors": [
+                  "LM-WAA1",
+                  "LM-WAA2"
                 ]
               }
             ],
-            "measurements": []
-          },
-          {
-            "id": 8,
-            "name": "Animals",
-            "level_id": 3,
-            "payload": null,
-            "max": 100.0,
-            "scores": {
-              "2026": {
-                "value": 67.5,
-                "method": "Mean of factor subindices"
-              },
-              "2027": {
-                "value": 95.0,
-                "method": "Mean of factor subindices"
-              }
-            },
-            "summaries": [],
             "children": [
               {
-                "id": 25,
-                "name": "Bat species richness",
+                "id": 5,
+                "name": "LM-WAA1",
                 "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 100.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 100.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  }
+                "payload": {
+                  "value": 30.0,
+                  "type": "Acres"
                 },
+                "max": null,
+                "scores": {},
                 "summaries": [],
-                "children": [],
-                "measurements": [
+                "children": [
                   {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 5.0,
-                    "unit": "Species count",
-                    "url": ""
+                    "id": 11,
+                    "name": "Physical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 30.0,
+                    "scores": {
+                      "2026": {
+                        "value": 12.0,
+                        "method": "Non-forested Physical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 18.21,
+                        "method": "Non-forested Physical FCU = FCI x acres"
+                      }
+                    },
+                    "summaries": [],
+                    "children": [
+                      {
+                        "id": 23,
+                        "name": "Vdur-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.5,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.56,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 52.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 48.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 58.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 54.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          }
+                        ]
+                      },
+                      {
+                        "id": 24,
+                        "name": "Vfreq-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.5,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 5.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 1.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 11.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 7.0,
+                            "unit": "Floods",
+                            "url": ""
+                          }
+                        ]
+                      },
+                      {
+                        "id": 25,
+                        "name": "Vtopo-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.2,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.26,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 22.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 18.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 28.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 24.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          }
+                        ]
+                      }
+                    ],
+                    "measurements": []
                   },
                   {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 6.0,
-                    "unit": "Species count",
-                    "url": ""
+                    "id": 12,
+                    "name": "Biological",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 30.0,
+                    "scores": {
+                      "2026": {
+                        "value": 12.0,
+                        "method": "Non-forested Biological FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 13.8,
+                        "method": "Non-forested Biological FCU = FCI x acres"
+                      }
+                    },
+                    "summaries": [],
+                    "children": [
+                      {
+                        "id": 26,
+                        "name": "Vherb-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.6,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.66,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 62.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 58.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 68.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 64.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          }
+                        ]
+                      }
+                    ],
+                    "measurements": []
+                  },
+                  {
+                    "id": 13,
+                    "name": "Chemical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 30.0,
+                    "scores": {
+                      "2026": {
+                        "value": 30.0,
+                        "method": "Non-forested Chemical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 30.0,
+                        "method": "Non-forested Chemical FCU = FCI x acres"
+                      }
+                    },
+                    "summaries": [],
+                    "children": [
+                      {
+                        "id": 27,
+                        "name": "Vredox-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 27.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 23.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 33.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 29.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          }
+                        ]
+                      },
+                      {
+                        "id": 28,
+                        "name": "Vsorpt-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 1.0,
+                            "method": "direct rating"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "direct rating"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          }
+                        ]
+                      }
+                    ],
+                    "measurements": []
                   }
-                ]
+                ],
+                "measurements": []
               },
               {
-                "id": 26,
-                "name": "Bird species richness",
+                "id": 6,
+                "name": "LM-WAA2",
                 "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 50.0,
-                    "method": "Percent of goal (20), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 80.0,
-                    "method": "Percent of goal (20), capped at 100; mean of plots"
-                  }
+                "payload": {
+                  "value": 15.0,
+                  "type": "Acres"
                 },
+                "max": null,
+                "scores": {},
                 "summaries": [],
-                "children": [],
-                "measurements": [
+                "children": [
                   {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 10.0,
-                    "unit": "Species count",
-                    "url": ""
+                    "id": 14,
+                    "name": "Physical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 15.0,
+                    "scores": {
+                      "2026": {
+                        "value": 2.7,
+                        "method": "Non-forested Physical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 4.545,
+                        "method": "Non-forested Physical FCU = FCI x acres"
+                      }
+                    },
+                    "summaries": [],
+                    "children": [
+                      {
+                        "id": 29,
+                        "name": "Vdur-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.42,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.48,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 44.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 40.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 50.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 46.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          }
+                        ]
+                      },
+                      {
+                        "id": 30,
+                        "name": "Vfreq-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.0,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 0.25,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 0.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 0.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 3.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 0.0,
+                            "unit": "Floods",
+                            "url": ""
+                          }
+                        ]
+                      },
+                      {
+                        "id": 31,
+                        "name": "Vtopo-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.12,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.18,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 14.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 10.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 20.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 16.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          }
+                        ]
+                      }
+                    ],
+                    "measurements": []
                   },
                   {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 16.0,
-                    "unit": "Species count",
-                    "url": ""
+                    "id": 15,
+                    "name": "Biological",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 15.0,
+                    "scores": {
+                      "2026": {
+                        "value": 4.8,
+                        "method": "Non-forested Biological FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 5.7,
+                        "method": "Non-forested Biological FCU = FCI x acres"
+                      }
+                    },
+                    "summaries": [],
+                    "children": [
+                      {
+                        "id": 32,
+                        "name": "Vherb-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.52,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.58,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 54.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 50.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 60.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 56.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          }
+                        ]
+                      }
+                    ],
+                    "measurements": []
+                  },
+                  {
+                    "id": 16,
+                    "name": "Chemical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 15.0,
+                    "scores": {
+                      "2026": {
+                        "value": 1.5,
+                        "method": "Non-forested Chemical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 8.25,
+                        "method": "Non-forested Chemical FCU = FCI x acres"
+                      }
+                    },
+                    "summaries": [],
+                    "children": [
+                      {
+                        "id": 33,
+                        "name": "Vredox-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.1,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 19.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 15.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 25.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 21.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          }
+                        ]
+                      },
+                      {
+                        "id": 34,
+                        "name": "Vsorpt-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.1,
+                            "method": "direct rating"
+                          },
+                          "2027": {
+                            "value": 0.1,
+                            "method": "direct rating"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          }
+                        ]
+                      }
+                    ],
+                    "measurements": []
                   }
-                ]
-              },
-              {
-                "id": 27,
-                "name": "Reptile/amphibian species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 80.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 100.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 4.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 5.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 28,
-                "name": "Small mammal species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 40.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 100.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 2.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 7.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              }
-            ],
-            "measurements": []
-          },
-          {
-            "id": 9,
-            "name": "Structure",
-            "level_id": 3,
-            "payload": null,
-            "max": 100.0,
-            "scores": {
-              "2026": {
-                "value": 31.25,
-                "method": "Mean of factor subindices"
-              },
-              "2027": {
-                "value": 32.5,
-                "method": "Mean of factor subindices"
-              }
-            },
-            "summaries": [],
-            "children": [
-              {
-                "id": 29,
-                "name": "Soil taxa",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 42.5,
-                    "method": "Direct rating on 0-100 scale"
-                  },
-                  "2027": {
-                    "value": 55.0,
-                    "method": "Direct rating on 0-100 scale"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 50.0,
-                    "unit": "Rating",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "2",
-                    "value": 35.0,
-                    "unit": "Rating",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 70.0,
-                    "unit": "Rating",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "2",
-                    "value": 40.0,
-                    "unit": "Rating",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 30,
-                "name": "Lack of storm/flood damage",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 20.0,
-                    "method": "Direct rating on 0-100 scale"
-                  },
-                  "2027": {
-                    "value": 10.0,
-                    "method": "Direct rating on 0-100 scale"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 20.0,
-                    "unit": "Rating",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 10.0,
-                    "unit": "Rating",
-                    "url": ""
-                  }
-                ]
+                ],
+                "measurements": []
               }
             ],
             "measurements": []
@@ -582,1780 +896,777 @@
       },
       {
         "id": 3,
-        "name": "Hardwood Forest",
+        "name": "Aldo Landscape",
         "level_id": 2,
-        "payload": {
-          "value": 127.4,
-          "type": "acres"
-        },
-        "max": 100.0,
-        "scores": {
-          "2026": {
-            "value": 42.5,
-            "method": "Mean of category subindices"
-          },
-          "2027": {
-            "value": 61.53,
-            "method": "Mean of category subindices"
-          }
-        },
+        "payload": null,
+        "max": null,
+        "scores": {},
         "summaries": [],
         "children": [
           {
-            "id": 10,
-            "name": "Plants",
+            "id": 7,
+            "name": "Forested",
             "level_id": 3,
             "payload": null,
-            "max": 100.0,
-            "scores": {
-              "2026": {
-                "value": 60.0,
-                "method": "Mean of factor subindices"
-              },
-              "2027": {
-                "value": 83.33,
-                "method": "Mean of factor subindices"
-              }
-            },
+            "max": null,
+            "scores": {},
             "summaries": [],
             "children": [
               {
-                "id": 31,
-                "name": "Cover of desirable woody species",
+                "id": 8,
+                "name": "AL-WAA1",
                 "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 100.0,
-                    "method": "Percent of goal (80), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 100.0,
-                    "method": "Percent of goal (80), capped at 100; mean of plots"
-                  }
+                "payload": {
+                  "value": 40.0,
+                  "type": "Acres"
                 },
+                "max": null,
+                "scores": {},
                 "summaries": [],
-                "children": [],
-                "measurements": [
+                "children": [
                   {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 80.0,
-                    "unit": "% Cover",
-                    "url": ""
+                    "id": 17,
+                    "name": "Physical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 40.0,
+                    "scores": {
+                      "2026": {
+                        "value": 20.0,
+                        "method": "Forested Physical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 31.2,
+                        "method": "Forested Physical FCU = FCI x acres"
+                      }
+                    },
+                    "summaries": [],
+                    "children": [
+                      {
+                        "id": 35,
+                        "name": "Vdur-F",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.5,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.56,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 52.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 48.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 58.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 54.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          }
+                        ]
+                      },
+                      {
+                        "id": 36,
+                        "name": "Vfreq-F",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.5,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 5.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 1.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 11.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 7.0,
+                            "unit": "Floods",
+                            "url": ""
+                          }
+                        ]
+                      }
+                    ],
+                    "measurements": []
                   },
                   {
-                    "year": "2026",
-                    "plot": "2",
-                    "value": 100.0,
-                    "unit": "% Cover",
-                    "url": ""
+                    "id": 18,
+                    "name": "Biological",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 40.0,
+                    "scores": {
+                      "2026": {
+                        "value": 19.0,
+                        "method": "Forested Biological FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 30.2,
+                        "method": "Forested Biological FCU = FCI x acres"
+                      }
+                    },
+                    "summaries": [],
+                    "children": [
+                      {
+                        "id": 37,
+                        "name": "Vtree-F",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.45,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.51,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 47.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 43.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 53.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 49.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          }
+                        ]
+                      },
+                      {
+                        "id": 38,
+                        "name": "Vrich-F",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.5,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 6.0,
+                            "unit": "Species count",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 2.0,
+                            "unit": "Species count",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 12.0,
+                            "unit": "Species count",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 8.0,
+                            "unit": "Species count",
+                            "url": ""
+                          }
+                        ]
+                      }
+                    ],
+                    "measurements": []
                   },
                   {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 85.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "2",
-                    "value": 90.0,
-                    "unit": "% Cover",
-                    "url": ""
+                    "id": 19,
+                    "name": "Chemical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 40.0,
+                    "scores": {
+                      "2026": {
+                        "value": 40.0,
+                        "method": "Forested Chemical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 40.0,
+                        "method": "Forested Chemical FCU = FCI x acres"
+                      }
+                    },
+                    "summaries": [],
+                    "children": [
+                      {
+                        "id": 39,
+                        "name": "Vredox-F",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 27.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 23.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 33.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 29.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          }
+                        ]
+                      },
+                      {
+                        "id": 40,
+                        "name": "Vsorpt-F",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 1.0,
+                            "method": "direct rating"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "direct rating"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 1.0,
+                            "unit": "Soil Type",
+                            "url": ""
+                          }
+                        ]
+                      }
+                    ],
+                    "measurements": []
                   }
-                ]
-              },
-              {
-                "id": 32,
-                "name": "Lack of invasive species",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 30.0,
-                    "method": "Criteria lookup (ascending bands) on mean of plots"
-                  },
-                  "2027": {
-                    "value": 100.0,
-                    "method": "Criteria lookup (ascending bands) on mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 10.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "2",
-                    "value": 10.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 5.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "2",
-                    "value": 4.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 33,
-                "name": "Herbaceous cover",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 50.0,
-                    "method": "Percent of goal (20), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 50.0,
-                    "method": "Percent of goal (20), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 10.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "2",
-                    "value": 10.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 9.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "2",
-                    "value": 11.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  }
-                ]
+                ],
+                "measurements": []
               }
             ],
             "measurements": []
           },
           {
-            "id": 11,
-            "name": "Animals",
+            "id": 9,
+            "name": "Non-forested",
             "level_id": 3,
             "payload": null,
-            "max": 100.0,
-            "scores": {
-              "2026": {
-                "value": 27.5,
-                "method": "Mean of factor subindices"
-              },
-              "2027": {
-                "value": 51.25,
-                "method": "Mean of factor subindices"
-              }
-            },
+            "max": null,
+            "scores": {},
             "summaries": [],
             "children": [
               {
-                "id": 34,
-                "name": "Bat species richness",
+                "id": 10,
+                "name": "AL-WAA2",
                 "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 20.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 60.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  }
+                "payload": {
+                  "value": 20.0,
+                  "type": "Acres"
                 },
+                "max": null,
+                "scores": {},
                 "summaries": [],
-                "children": [],
-                "measurements": [
+                "children": [
                   {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 1.0,
-                    "unit": "Species count",
-                    "url": ""
+                    "id": 20,
+                    "name": "Physical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 20.0,
+                    "scores": {
+                      "2026": {
+                        "value": 3.6,
+                        "method": "Non-forested Physical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 6.06,
+                        "method": "Non-forested Physical FCU = FCI x acres"
+                      }
+                    },
+                    "summaries": [],
+                    "children": [
+                      {
+                        "id": 41,
+                        "name": "Vdur-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.42,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.48,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 44.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 40.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 50.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 46.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          }
+                        ]
+                      },
+                      {
+                        "id": 42,
+                        "name": "Vfreq-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.0,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 0.25,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 0.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 0.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 3.0,
+                            "unit": "Floods",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 0.0,
+                            "unit": "Floods",
+                            "url": ""
+                          }
+                        ]
+                      },
+                      {
+                        "id": 43,
+                        "name": "Vtopo-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.12,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.18,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 14.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 10.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 20.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 16.0,
+                            "unit": "% of WAA",
+                            "url": ""
+                          }
+                        ]
+                      }
+                    ],
+                    "measurements": []
                   },
                   {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 3.0,
-                    "unit": "Species count",
-                    "url": ""
+                    "id": 21,
+                    "name": "Biological",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 20.0,
+                    "scores": {
+                      "2026": {
+                        "value": 6.4,
+                        "method": "Non-forested Biological FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 7.6,
+                        "method": "Non-forested Biological FCU = FCI x acres"
+                      }
+                    },
+                    "summaries": [],
+                    "children": [
+                      {
+                        "id": 44,
+                        "name": "Vherb-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.52,
+                            "method": "percent of reference"
+                          },
+                          "2027": {
+                            "value": 0.58,
+                            "method": "percent of reference"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 54.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 50.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 60.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 56.0,
+                            "unit": "% Cover",
+                            "url": ""
+                          }
+                        ]
+                      }
+                    ],
+                    "measurements": []
+                  },
+                  {
+                    "id": 22,
+                    "name": "Chemical",
+                    "level_id": 5,
+                    "payload": null,
+                    "max": 20.0,
+                    "scores": {
+                      "2026": {
+                        "value": 2.0,
+                        "method": "Non-forested Chemical FCU = FCI x acres"
+                      },
+                      "2027": {
+                        "value": 11.0,
+                        "method": "Non-forested Chemical FCU = FCI x acres"
+                      }
+                    },
+                    "summaries": [],
+                    "children": [
+                      {
+                        "id": 45,
+                        "name": "Vredox-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.1,
+                            "method": "criteria lookup"
+                          },
+                          "2027": {
+                            "value": 1.0,
+                            "method": "criteria lookup"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 19.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 15.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 25.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 21.0,
+                            "unit": "% of soil",
+                            "url": ""
+                          }
+                        ]
+                      },
+                      {
+                        "id": 46,
+                        "name": "Vsorpt-NF",
+                        "level_id": 6,
+                        "payload": null,
+                        "max": 1.0,
+                        "scores": {
+                          "2026": {
+                            "value": 0.1,
+                            "method": "direct rating"
+                          },
+                          "2027": {
+                            "value": 0.1,
+                            "method": "direct rating"
+                          }
+                        },
+                        "summaries": [],
+                        "children": [],
+                        "measurements": [
+                          {
+                            "year": "2026",
+                            "plot": "P1",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2026",
+                            "plot": "P2",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P1",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          },
+                          {
+                            "year": "2027",
+                            "plot": "P2",
+                            "value": 0.1,
+                            "unit": "Soil Type",
+                            "url": ""
+                          }
+                        ]
+                      }
+                    ],
+                    "measurements": []
                   }
-                ]
-              },
-              {
-                "id": 35,
-                "name": "Bird species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 50.0,
-                    "method": "Percent of goal (20), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 65.0,
-                    "method": "Percent of goal (20), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 10.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 13.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 36,
-                "name": "Reptile/amphibian species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 20.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 40.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 1.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 2.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 37,
-                "name": "Small mammal species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 20.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 40.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 1.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 2.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              }
-            ],
-            "measurements": []
-          },
-          {
-            "id": 12,
-            "name": "Structure",
-            "level_id": 3,
-            "payload": null,
-            "max": 100.0,
-            "scores": {
-              "2026": {
-                "value": 40.0,
-                "method": "Mean of factor subindices"
-              },
-              "2027": {
-                "value": 50.0,
-                "method": "Mean of factor subindices"
-              }
-            },
-            "summaries": [],
-            "children": [
-              {
-                "id": 38,
-                "name": "Soil taxa",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 60.0,
-                    "method": "Direct rating on 0-100 scale"
-                  },
-                  "2027": {
-                    "value": 75.0,
-                    "method": "Direct rating on 0-100 scale"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 60.0,
-                    "unit": "Rating",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 75.0,
-                    "unit": "Rating",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 39,
-                "name": "Lack of storm/flood damage",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 20.0,
-                    "method": "Direct rating on 0-100 scale"
-                  },
-                  "2027": {
-                    "value": 25.0,
-                    "method": "Direct rating on 0-100 scale"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 20.0,
-                    "unit": "Rating",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 25.0,
-                    "unit": "Rating",
-                    "url": ""
-                  }
-                ]
-              }
-            ],
-            "measurements": []
-          }
-        ],
-        "measurements": []
-      },
-      {
-        "id": 4,
-        "name": "Cypress Tupelo Swamp",
-        "level_id": 2,
-        "payload": {
-          "value": 186.6,
-          "type": "acres"
-        },
-        "max": 100.0,
-        "scores": {
-          "2026": {
-            "value": 53.75,
-            "method": "Mean of category subindices"
-          },
-          "2027": {
-            "value": 75.28,
-            "method": "Mean of category subindices"
-          }
-        },
-        "summaries": [],
-        "children": [
-          {
-            "id": 13,
-            "name": "Plants",
-            "level_id": 3,
-            "payload": null,
-            "max": 100.0,
-            "scores": {
-              "2026": {
-                "value": 68.34,
-                "method": "Mean of factor subindices"
-              },
-              "2027": {
-                "value": 83.34,
-                "method": "Mean of factor subindices"
-              }
-            },
-            "summaries": [],
-            "children": [
-              {
-                "id": 40,
-                "name": "Cypress/tupelo stems/acre",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 66.67,
-                    "method": "Percent of goal (80), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 66.67,
-                    "method": "Percent of goal (80), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 50.0,
-                    "unit": "Stems/acre",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "2",
-                    "value": 55.0,
-                    "unit": "Stems/acre",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "3",
-                    "value": 55.0,
-                    "unit": "Stems/acre",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 52.0,
-                    "unit": "Stems/acre",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "2",
-                    "value": 53.0,
-                    "unit": "Stems/acre",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "3",
-                    "value": 55.0,
-                    "unit": "Stems/acre",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 41,
-                "name": "Lack of invasive species",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 70.0,
-                    "method": "Criteria lookup (ascending bands) on mean of plots"
-                  },
-                  "2027": {
-                    "value": 100.0,
-                    "method": "Criteria lookup (ascending bands) on mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 5.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "2",
-                    "value": 10.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "3",
-                    "value": 2.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 2.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "2",
-                    "value": 4.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "3",
-                    "value": 1.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  }
-                ]
-              }
-            ],
-            "measurements": []
-          },
-          {
-            "id": 14,
-            "name": "Animals",
-            "level_id": 3,
-            "payload": null,
-            "max": 100.0,
-            "scores": {
-              "2026": {
-                "value": 30.0,
-                "method": "Mean of factor subindices"
-              },
-              "2027": {
-                "value": 75.0,
-                "method": "Mean of factor subindices"
-              }
-            },
-            "summaries": [],
-            "children": [
-              {
-                "id": 42,
-                "name": "Bat species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 20.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 60.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 1.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 3.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 43,
-                "name": "Bird species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 100.0,
-                    "method": "Percent of goal (20), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 100.0,
-                    "method": "Percent of goal (20), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 20.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 22.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 44,
-                "name": "Reptile/amphibian species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 0.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 60.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 0.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 3.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 45,
-                "name": "Small mammal species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 0.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 80.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 0.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 4.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              }
-            ],
-            "measurements": []
-          },
-          {
-            "id": 15,
-            "name": "Structure",
-            "level_id": 3,
-            "payload": null,
-            "max": 100.0,
-            "scores": {
-              "2026": {
-                "value": 62.92,
-                "method": "Mean of factor subindices"
-              },
-              "2027": {
-                "value": 67.5,
-                "method": "Mean of factor subindices"
-              }
-            },
-            "summaries": [],
-            "children": [
-              {
-                "id": 46,
-                "name": "Cypress/tupelo canopy cover",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 70.83,
-                    "method": "Percent of goal (60), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 75.0,
-                    "method": "Percent of goal (60), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 40.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "2",
-                    "value": 45.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 45.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 47,
-                "name": "Soil taxa",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 55.0,
-                    "method": "Direct rating on 0-100 scale"
-                  },
-                  "2027": {
-                    "value": 60.0,
-                    "method": "Direct rating on 0-100 scale"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 55.0,
-                    "unit": "Rating",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 60.0,
-                    "unit": "Rating",
-                    "url": ""
-                  }
-                ]
-              }
-            ],
-            "measurements": []
-          }
-        ],
-        "measurements": []
-      },
-      {
-        "id": 5,
-        "name": "Rivercane Grassland",
-        "level_id": 2,
-        "payload": {
-          "value": 3.0,
-          "type": "acres"
-        },
-        "max": 100.0,
-        "scores": {
-          "2026": {
-            "value": 37.5,
-            "method": "Mean of category subindices"
-          },
-          "2027": {
-            "value": 59.17,
-            "method": "Mean of category subindices"
-          }
-        },
-        "summaries": [],
-        "children": [
-          {
-            "id": 16,
-            "name": "Plants",
-            "level_id": 3,
-            "payload": null,
-            "max": 100.0,
-            "scores": {
-              "2026": {
-                "value": 12.5,
-                "method": "Mean of factor subindices"
-              },
-              "2027": {
-                "value": 42.5,
-                "method": "Mean of factor subindices"
-              }
-            },
-            "summaries": [],
-            "children": [
-              {
-                "id": 48,
-                "name": "Cover of rivercane",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 25.0,
-                    "method": "Percent of goal (100), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 55.0,
-                    "method": "Percent of goal (100), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 0.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "2",
-                    "value": 50.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 30.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "2",
-                    "value": 80.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 49,
-                "name": "Lack of invasive species",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 0.0,
-                    "method": "Criteria lookup (ascending bands) on mean of plots"
-                  },
-                  "2027": {
-                    "value": 30.0,
-                    "method": "Criteria lookup (ascending bands) on mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 40.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "2",
-                    "value": 30.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 12.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "2",
-                    "value": 9.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  }
-                ]
-              }
-            ],
-            "measurements": []
-          },
-          {
-            "id": 17,
-            "name": "Animals",
-            "level_id": 3,
-            "payload": null,
-            "max": 100.0,
-            "scores": {
-              "2026": {
-                "value": 30.0,
-                "method": "Mean of factor subindices"
-              },
-              "2027": {
-                "value": 55.0,
-                "method": "Mean of factor subindices"
-              }
-            },
-            "summaries": [],
-            "children": [
-              {
-                "id": 50,
-                "name": "Bat species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 0.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 40.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 0.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 2.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 51,
-                "name": "Bird species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 100.0,
-                    "method": "Percent of goal (20), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 100.0,
-                    "method": "Percent of goal (20), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 30.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 25.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 52,
-                "name": "Reptile/amphibian species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 20.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 40.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 1.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 2.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 53,
-                "name": "Small mammal species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 0.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 40.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 0.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 2.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              }
-            ],
-            "measurements": []
-          },
-          {
-            "id": 18,
-            "name": "Structure",
-            "level_id": 3,
-            "payload": null,
-            "max": 100.0,
-            "scores": {
-              "2026": {
-                "value": 70.0,
-                "method": "Mean of factor subindices"
-              },
-              "2027": {
-                "value": 80.0,
-                "method": "Mean of factor subindices"
-              }
-            },
-            "summaries": [],
-            "children": [
-              {
-                "id": 54,
-                "name": "Soil taxa",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 70.0,
-                    "method": "Direct rating on 0-100 scale"
-                  },
-                  "2027": {
-                    "value": 80.0,
-                    "method": "Direct rating on 0-100 scale"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 70.0,
-                    "unit": "Rating",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 80.0,
-                    "unit": "Rating",
-                    "url": ""
-                  }
-                ]
-              }
-            ],
-            "measurements": []
-          }
-        ],
-        "measurements": []
-      },
-      {
-        "id": 6,
-        "name": "Longleaf Pine Savanna",
-        "level_id": 2,
-        "payload": {
-          "value": 469.9,
-          "type": "acres"
-        },
-        "max": 100.0,
-        "scores": {
-          "2026": {
-            "value": 33.54,
-            "method": "Mean of category subindices"
-          },
-          "2027": {
-            "value": 72.78,
-            "method": "Mean of category subindices"
-          }
-        },
-        "summaries": [],
-        "children": [
-          {
-            "id": 19,
-            "name": "Plants",
-            "level_id": 3,
-            "payload": null,
-            "max": 100.0,
-            "scores": {
-              "2026": {
-                "value": 31.95,
-                "method": "Mean of factor subindices"
-              },
-              "2027": {
-                "value": 65.0,
-                "method": "Mean of factor subindices"
-              }
-            },
-            "summaries": [],
-            "children": [
-              {
-                "id": 55,
-                "name": "Longleaf pine stems/acre",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 56.67,
-                    "method": "Percent of goal (50), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 100.0,
-                    "method": "Percent of goal (50), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 20.0,
-                    "unit": "Stems/acre",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "2",
-                    "value": 25.0,
-                    "unit": "Stems/acre",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "3",
-                    "value": 40.0,
-                    "unit": "Stems/acre",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 50.0,
-                    "unit": "Stems/acre",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "2",
-                    "value": 50.0,
-                    "unit": "Stems/acre",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "3",
-                    "value": 50.0,
-                    "unit": "Stems/acre",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "4",
-                    "value": 60.0,
-                    "unit": "Stems/acre",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 56,
-                "name": "Species richness of desirable herbaceous species",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 13.33,
-                    "method": "Percent of goal (150), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 23.33,
-                    "method": "Percent of goal (150), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 20.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 35.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 57,
-                "name": "Cover of desirable herbaceous species",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 27.78,
-                    "method": "Percent of goal (90), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 66.67,
-                    "method": "Percent of goal (90), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "3",
-                    "value": 25.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 60.0,
-                    "unit": "% Cover",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 58,
-                "name": "Lack of invasive species",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 30.0,
-                    "method": "Criteria lookup (ascending bands) on mean of plots"
-                  },
-                  "2027": {
-                    "value": 70.0,
-                    "method": "Criteria lookup (ascending bands) on mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 30.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "2",
-                    "value": 30.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "3",
-                    "value": 20.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 3.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "2",
-                    "value": 5.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "3",
-                    "value": 9.0,
-                    "unit": "% Invasive cover",
-                    "url": ""
-                  }
-                ]
-              }
-            ],
-            "measurements": []
-          },
-          {
-            "id": 20,
-            "name": "Animals",
-            "level_id": 3,
-            "payload": null,
-            "max": 100.0,
-            "scores": {
-              "2026": {
-                "value": 55.0,
-                "method": "Mean of factor subindices"
-              },
-              "2027": {
-                "value": 90.0,
-                "method": "Mean of factor subindices"
-              }
-            },
-            "summaries": [],
-            "children": [
-              {
-                "id": 59,
-                "name": "Bat species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 60.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 100.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 3.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 5.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 60,
-                "name": "Bird species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 100.0,
-                    "method": "Percent of goal (20), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 100.0,
-                    "method": "Percent of goal (20), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 25.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 20.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 61,
-                "name": "Reptile/amphibian species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 20.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 60.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 1.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 3.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 62,
-                "name": "Small mammal species richness",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 40.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  },
-                  "2027": {
-                    "value": 100.0,
-                    "method": "Percent of goal (5), capped at 100; mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "Habitat Total",
-                    "value": 2.0,
-                    "unit": "Species count",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "Habitat Total",
-                    "value": 5.0,
-                    "unit": "Species count",
-                    "url": ""
-                  }
-                ]
-              }
-            ],
-            "measurements": []
-          },
-          {
-            "id": 21,
-            "name": "Structure",
-            "level_id": 3,
-            "payload": null,
-            "max": 100.0,
-            "scores": {
-              "2026": {
-                "value": 13.67,
-                "method": "Mean of factor subindices"
-              },
-              "2027": {
-                "value": 63.33,
-                "method": "Mean of factor subindices"
-              }
-            },
-            "summaries": [],
-            "children": [
-              {
-                "id": 63,
-                "name": "Prescribed fire frequency",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 0.0,
-                    "method": "Criteria lookup (ascending bands) on mean of plots"
-                  },
-                  "2027": {
-                    "value": 100.0,
-                    "method": "Criteria lookup (ascending bands) on mean of plots"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 15.0,
-                    "unit": "Years since fire",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 0.0,
-                    "unit": "Years since fire",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 64,
-                "name": "Soil taxa",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 30.0,
-                    "method": "Direct rating on 0-100 scale"
-                  },
-                  "2027": {
-                    "value": 50.0,
-                    "method": "Direct rating on 0-100 scale"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 30.0,
-                    "unit": "Rating",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 50.0,
-                    "unit": "Rating",
-                    "url": ""
-                  }
-                ]
-              },
-              {
-                "id": 65,
-                "name": "Lack of storm/flood damage",
-                "level_id": 4,
-                "payload": null,
-                "max": 100.0,
-                "scores": {
-                  "2026": {
-                    "value": 11.0,
-                    "method": "Direct rating on 0-100 scale"
-                  },
-                  "2027": {
-                    "value": 40.0,
-                    "method": "Direct rating on 0-100 scale"
-                  }
-                },
-                "summaries": [],
-                "children": [],
-                "measurements": [
-                  {
-                    "year": "2026",
-                    "plot": "1",
-                    "value": 10.0,
-                    "unit": "Rating",
-                    "url": ""
-                  },
-                  {
-                    "year": "2026",
-                    "plot": "2",
-                    "value": 12.0,
-                    "unit": "Rating",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "1",
-                    "value": 40.0,
-                    "unit": "Rating",
-                    "url": ""
-                  },
-                  {
-                    "year": "2027",
-                    "plot": "2",
-                    "value": 40.0,
-                    "unit": "Rating",
-                    "url": ""
-                  }
-                ]
+                ],
+                "measurements": []
               }
             ],
             "measurements": []
