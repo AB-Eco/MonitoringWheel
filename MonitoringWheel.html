@@ -192,7 +192,15 @@ const PALETTE = [//"#edea79",  // yellow, light     //too light on white backgro
                  "#0E90C2",  // azure, mid-light
                  "#968c83",  // taupe, mid (replaces #414755 slate -
                              // falied tritanopia/achromatopsia check 2026-12-02)
-                 "#ba822d"]; // ochre, mid
+                 "#ba822d",  // ochre, mid
+                  // ---- expansion v2 (2026-12-xx): level-scoped demand hit 16;
+                 //      reserve slot + Tol/Okabe-Ito picks, distanced from kin:
+                 "#0072B2",  // deep blue, mid-dark — kin #0E90C2, lighter tier
+                 "#F0E442",  // bright yellow, light — kin #edea79, brighter tier
+                 "#D55E00",  // vermillion, mid-dark — kin #e39801, redder/darker
+                 "#CC79A7",  // rose, mid-light — kin #7e315b, lighter tier
+                 "#009E73",  // spring green, mid — kin #00646e, brighter tier
+                 "#406c1d"]; // company green, dark — promoted from reserve
 
 const COARSE = matchMedia("(pointer:coarse)").matches;
 const svg  = document.getElementById("wheel");
