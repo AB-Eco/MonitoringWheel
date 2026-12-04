@@ -1070,7 +1070,7 @@ function drawChart() {
         "font-weight": cur ? "bold" : "normal",
         fill: cur ? INK : "#555"}, chsv);
     if (cur)                                 // faint "you are here" column
-      el("rect", {x: x - 18, y: MT, width:36, height: ih,
+      el("rect", {x: x - 18, y: lTop, width:36, height: bot - lTop,
                   fill:colorOf(h), opacity:0.07, "pointer-events":"none"}, chsv);
   });
 
@@ -1139,21 +1139,27 @@ function drawChart() {
   // ---- hit zones: one per year slot, click = jump; keyboard arrows
   DATA.years.forEach((y, i) => {
     const x = xOf(i);
+    const isCur = i === state.yi;
     const hit = el("rect", {x: x - iw/(2*DATA.years.length), y: MT,
                              width: iw/DATA.years.length, height: ih,
-                             fill:"transparent", cursor:"pointer",
-                             tabindex:0, role:"button"},
+                             fill:"transparent",
+                             cursor: isCur ? "default" : "pointer",
+                             tabindex: isCur ? -1 : 0, role:"button"},
                    chsv);
     hit.setAttribute("aria-label", "View year " + y);
-    hit.addEventListener("mouseenter", () => hlYear(i, true));
-    hit.addEventListener("mouseleave", () => hlYear(i, false));
+    if (!isCur) {
+      hit.addEventListener("mouseenter", () => hlYear(i, true));
+      hit.addEventListener("mouseleave", () => hlYear(i, false));
+    }
     hit.addEventListener("click", () => {
       state.yi = i;                            // same pattern as year select
       render();
     });
     hit.addEventListener("keydown", ev => {
-      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); 
-        state.yi = i; render(); }
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        if (!isCur) { state.yi = i; render(); }
+      }
       else if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
         ev.preventDefault();
         focusChartYear(Math.min(i + 1, DATA.years.length - 1));
