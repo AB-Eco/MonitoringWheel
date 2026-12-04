@@ -1240,7 +1240,7 @@ function render() {
 (async function boot() {
   const errBox = document.getElementById("err");
   try {
-    DATA = await (await fetch("data.json")).json();
+    DATA = await (await fetch("data.json?t=" + date.now())).json();
   } catch (e) {
     errBox.style.display = "block";
     errBox.textContent = "Could not load data.json. If you opened this file " +
