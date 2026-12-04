@@ -850,8 +850,7 @@ function drawWheel() {
   }
 
   // ---- pass 4: labels on the wedges
-  // Labels run RADIALLY 
-  const PAD = 12, FS_MIN = 7.5;
+  const PAD = 6, FS_MIN = 7.5;
   const bandPx = (RR - RH) - 2 * PAD;
   spokes.forEach((sp, i) => {
     const k = sp.node;
