@@ -811,31 +811,35 @@ function drawWheel() {
   }
 
   // ---- pass 4: labels on the wedges
+  // Labels run RADIALLY 
+  const PAD = 12, FS_MIN = 7.5;
+  const bandPx = (RR - RH) - 2 * PAD;
   spokes.forEach((sp, i) => {
     const k = sp.node;
     const mid = -90 + (i + 0.5) * slot;
     const s = scoreOf(k, curYear());
-    const sfx = s !== null
-      ? ` (${s})`                          // max lives on the reference rings
-      : (graphable(k) ? " (no data)" : "");
+    const sfx = s !== null ? ` (${s})`                      // max lives on rings
+             : (graphable(k) ? " (no data)" : "");
+    const fullLen = k.name.length + sfx.length;
+    const labelFits = f => fullLen * f * 0.55 <= bandPx;
 
-    // glyph budget: arc width at label radius, chars fit in ~0.55em of type
-    const arcPx = rLab * rad(slot) * 0.95;
-    const labelFits = f => k.name.length + sfx.length <= arcPx / (f * 0.55);
-
-    // shrink first, truncate last: step fs down to fsMin, then clip
-    const fsMin = 7.5;
+    // shrink first, truncate last
     let fLab = fs;
-    while (fLab > fsMin && !labelFits(fLab)) fLab -= 0.5;
-    const fullFit = labelFits(fLab);
-
+    while (fLab > FS_MIN && !labelFits(fLab)) fLab -= 0.5;
     let nm = k.name;
-    if (!fullFit) {
-      const availChars = Math.max(4,
-        Math.floor(arcPx / (fLab * 0.55)) - sfx.length);
-      nm = k.name.slice(0, Math.max(1, availChars - 1)) + "…";
+    if (!labelFits(fLab)) {
+      const avail = Math.max(4,
+        Math.floor(bandPx / (fLab * 0.55)) - sfx.length);
+      nm = k.name.slice(0, Math.max(1, avail - 1)) + "…";
     }
-    const [tx, ty] = pt(rLab, mid);
+
+    // clamp the anchor radius so centered text stays inside the band
+    const wEst = (nm.length + sfx.length) * fLab * 0.55;
+    let rTxt = rLab;
+    const lo = RH + PAD + wEst / 2, hi = RR - PAD - wEst / 2;
+    if (lo <= hi) rTxt = Math.min(Math.max(rLab, lo), hi);
+
+    const [tx, ty] = pt(rTxt, mid);
     let rot = mid;
     if (Math.cos(rad(mid)) < -0.001) rot += 180;
     txt(tx, ty, nm + sfx,
