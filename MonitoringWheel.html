@@ -1002,7 +1002,7 @@ function drawChart() {
   const pmax = hasPar && p.max != null
              ? p.max
              : (hasPar ? Math.max(...parPts.map(q => q.v)) : null);
-  const collapse = hasPar && hu === pu && hmax === pmax;
+  const collapse = !hasPar || (hu === pu && hmax === pmax);
 
   const GRAY = "#777777", INK = "#343735";
   const ML = 44, MT = 18, MB = 30, W = 380, H = 240;
@@ -1041,6 +1041,12 @@ function drawChart() {
                 "stroke-width":1, "pointer-events":"none"}, chsv);
     txt(ML - 6, ym + 3, h.max, {"text-anchor":"end", "font-size":10,
         fill:colorOf(h)}, chsv);
+  }
+  if (!collapse && hasPar && p.max != null && p.max > 0) {
+    const yp = yOfPar(p.max);
+    el("line", {x1:ML, y1:yp, x2:ML+iw, y2:yp, stroke:"#e5e5e5",
+                "stroke-width":1, "pointer-events":"none"}, chsv);
+    txt(ML + iw + 6, yp + 3, pmax, {"font-size":10, fill:GRAY}, chsv);
   }
 
   // ---- x ticks: years with data get real labels; all years get hit zones
