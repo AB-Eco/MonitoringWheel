@@ -1013,26 +1013,42 @@ function drawChart() {
   const yOfPar = v => MT + ih - (v / (pmax * 1.06)) * ih;
   const xOf = i => ML + iw * (i + 0.5) / DATA.years.length;
 
-  // ---- axes (dual or collapsed)
-  el("line", {x1:ML, y1:MT, x2:ML, y2:MT+ih, stroke:"#bbb"}, chsv);
-  el("line", {x1:ML, y1:MT+ih, x2:ML+iw, y2:MT+ih, stroke:"#bbb"}, chsv);
+  // ---- axes: tinted per series, ending AT their max gridlines
+  const lTop = h.max != null && h.max > 0 ? yOfHub(h.max) : MT;
+  const rTop = (!collapse && hasPar && p.max != null && p.max > 0)
+             ? yOfPar(p.max) : MT;
+  const bot = MT + ih;
+
+  el("line", {x1:ML, y1:lTop, x2:ML, y2:bot, stroke:colorOf(h),
+              "stroke-width":1.5}, chsv);
+  el("line", {x1:ML, y1:bot, x2:ML+iw, y2:bot, stroke:"#bbb"}, chsv);
+  txt(ML - 9, (lTop + bot) / 2, hu ? hu : "value",
+      {"font-size":10, fill:colorOf(h), "text-anchor":"middle",
+       transform:`rotate(-90 ${ML - 9} ${(lTop + bot) / 2})`}, chsv);
+
   if (!collapse) {
-    const yp = yOfPar(pmax);
-    el("line", {x1:ML, y1:yp, x2:ML+iw, y2:yp, stroke:"#e5e5e5",
-                "stroke-width":1, "pointer-events":"none"}, chsv);
-    txt(ML + iw + 6, yp + 3, pmax, {"font-size":10, fill:GRAY}, chsv);
+    el("line", {x1:ML+iw, y1:rTop, x2:ML+iw, y2:bot, stroke:GRAY,
+                "stroke-width":1.5}, chsv);
+    txt(ML + iw + 9, (rTop + bot) / 2, pu ? pu : "value",
+        {"font-size":10, fill:GRAY, "text-anchor":"middle",
+         transform:`rotate(90 ${ML + iw + 9} ${(rTop + bot) / 2})`}, chsv);
   }
-  txt(8, MT + ih/2, hu ? hu : "value",
-      {"font-size":10, fill:"var(--ink)",
-       transform:`rotate(-90 12 ${MT + ih/2})`}, chsv);
-  // ---- hub max gridline + label at its true scale height
-  if (h.max != null) {
+
+  // ---- max gridlines + tick labels, tinted to their series
+  if (h.max != null && h.max > 0) {
     const ym = yOfHub(h.max);
     el("line", {x1:ML, y1:ym, x2:ML+iw, y2:ym, stroke:"#dddddd",
                 "stroke-width":1, "pointer-events":"none"}, chsv);
     txt(ML - 6, ym + 3, h.max, {"text-anchor":"end", "font-size":10,
-        fill:"var(--ink)"}, chsv);
+        fill:colorOf(h)}, chsv);
   }
+  if (!collapse && p.max != null && p.max > 0) {
+    const yp = yOfPar(p.max);
+    el("line", {x1:ML, y1:yp, x2:ML+iw, y2:yp, stroke:"#e5e5e5",
+                "stroke-width":1, "pointer-events":"none"}, chsv);
+    txt(ML + iw + 6, yp + 3, pmax, {"font-size":10, fill:GRAY}, chsv);
+  }
+
 
   // ---- x ticks: years with data get real labels; all years get hit zones
   DATA.years.forEach((y, i) => {
