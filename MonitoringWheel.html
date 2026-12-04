@@ -708,7 +708,7 @@ function drawWheel() {
     HL_INDEX[sp.node.id] = i;
     const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
     const hp = el("path", {d:wedgePath(RH, RR, a0, a1),
-                           fill:"none", stroke:"var(--accent)",
+                           fill:"none", stroke:"#406c1d",
                            "stroke-width":4, "pointer-events":"none"});
     hp.dataset.hl = i;
     hp.style.opacity = 0;
