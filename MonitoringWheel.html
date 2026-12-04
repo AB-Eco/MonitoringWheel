@@ -203,7 +203,6 @@ let DATA = null;
 const NODE = {}, PARENT = {};
 const state = { hub: null, yi: 0, merged: false };
 const HL_INDEX = {};                       // node id → slot, rebuilt per draw for spoke highlights
-spokes.forEach((sp, i) => HL_INDEX[sp.node.id] = i);
 
 /* ---- tiny DOM/SVG helpers ---- */
 function el(tag, attrs, parent) {
@@ -417,8 +416,10 @@ function moveTip(ev) {
 }
 function hideTip() { tip.style.display = "none";} 
   
-function hlWedge(id, on) {                     // row hover → wedge tint
-  const w = svg.querySelector('path[data-hl="' + HL_INDEX[id] + '"]');
+function hlWedge(id, on) {             // row hover → wedge rim glow
+  const i = HL_INDEX[id];
+  const w = i === undefined ? null
+          : svg.querySelector('path[data-hl="' + i + '"]');
   if (w) w.style.opacity = on ? 1 : 0;
 }
 function hlRow(id, on) {                        // wedge hover → row glow
@@ -702,15 +703,15 @@ function drawWheel() {
     }
   });
 
-  /* ---- wedge highlight overlay ---- */
-  const hlPath = i => svg.querySelector(`path[data-hl="${i}"]`);
+  // ---- pass 1b: highlight rims (node-keyed, opacity-toggled)
   spokes.forEach((sp, i) => {
+    HL_INDEX[sp.node.id] = i;
     const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
     const hp = el("path", {d:wedgePath(RH, RR, a0, a1),
-                            fill:"none", stroke:"var(--accent)",
-                            "stroke-width":4, "pointer-events":"none"});
+                           fill:"none", stroke:"var(--accent)",
+                           "stroke-width":4, "pointer-events":"none"});
     hp.dataset.hl = i;
-    hp.style.opacity = 0;                 // starts invisible
+    hp.style.opacity = 0;
     hp.style.transition = "opacity .12s ease-in-out";
   });
 
