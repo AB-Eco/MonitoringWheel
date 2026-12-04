@@ -814,22 +814,34 @@ function drawWheel() {
   spokes.forEach((sp, i) => {
     const k = sp.node;
     const mid = -90 + (i + 0.5) * slot;
-    const col = sp.group ? colorOf(sp.group) : colorOf(k);
     const s = scoreOf(k, curYear());
     const sfx = s !== null
-      ? ` (${s}${k.max != null ? " / " + k.max : ""})`
+      ? ` (${s})`                          // max lives on the reference rings
       : (graphable(k) ? " (no data)" : "");
-    const chordChars = Math.floor((rLab * rad(slot) * 0.95) / (fs * 0.55));
-    const availChars = Math.max(4, chordChars - sfx.length);
-    const nm = k.name.length > availChars
-             ? k.name.slice(0, availChars - 1) + "…" : k.name;
+
+    // glyph budget: arc width at label radius, chars fit in ~0.55em of type
+    const arcPx = rLab * rad(slot) * 0.95;
+    const labelFits = f => k.name.length + sfx.length <= arcPx / (f * 0.55);
+
+    // shrink first, truncate last: step fs down to fsMin, then clip
+    const fsMin = 7.5;
+    let fLab = fs;
+    while (fLab > fsMin && !labelFits(fLab)) fLab -= 0.5;
+    const fullFit = labelFits(fLab);
+
+    let nm = k.name;
+    if (!fullFit) {
+      const availChars = Math.max(4,
+        Math.floor(arcPx / (fLab * 0.55)) - sfx.length);
+      nm = k.name.slice(0, Math.max(1, availChars - 1)) + "…";
+    }
     const [tx, ty] = pt(rLab, mid);
     let rot = mid;
     if (Math.cos(rad(mid)) < -0.001) rot += 180;
     txt(tx, ty, nm + sfx,
         {"transform":`rotate(${rot} ${tx} ${ty})`,
          "text-anchor":"middle", "dominant-baseline":"central",
-         "font-size":fs, "font-weight":"bold", fill:"#2b2b33",
+         "font-size":fLab, "font-weight":"bold", fill:"#2b2b33",
          stroke:"#fffdf8", "stroke-width":2.5, "paint-order":"stroke"});
   });
 
