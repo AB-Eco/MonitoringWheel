@@ -415,9 +415,9 @@ function moveTip(ev) {
 }
 function hideTip() { tip.style.display = "none";} 
   
-function hlWedge(id, on) {                      // row hover → wedge tint
-  const w = svg.querySelector('path[data-kid="' + id + '"]');
-  if (w) w.classList.toggle("lit", on);
+function hlWedge(id, on) {                     // row hover → wedge tint
+  const w = svg.querySelector('path[data-hl="' + HL_INDEX[id] + '"]');
+  if (w) w.style.opacity = on ? 1 : 0;
 }
 function hlRow(id, on) {                        // wedge hover → row glow
   const r = document.querySelector('#spokes tr[data-kid="' + id + '"]');
@@ -651,6 +651,8 @@ function drawWheel() {
   svg.innerHTML = "";
   const h = hub();
   const spokes = spokeList();
+  const HL_INDEX = {};                       // node id → slot, rebuilt per draw for spoke highlights
+  spokes.forEach((sp, i) => HL_INDEX[sp.node.id] = i);
 
   const slot = spokes.length ? 360 / spokes.length : 360;
 
