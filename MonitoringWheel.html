@@ -229,6 +229,11 @@ function focusSpoke(i) {
   const hits = svg.querySelectorAll('path[role="button"]');
   if (hits[i]) hits[i].focus();
 }
+/* focus walker for the chart's keyboard years */
+function focusChartYear(i) {
+  const hits = chsv.querySelectorAll('rect[role="button"]');
+  if (hits[i]) hits[i].focus();
+}
 
 /* ---- Δ column: Score vs Baseline (renderer arithmetic, EPS-tolerant) ---- */
 const DELTA_EPS = 0.05;                  // below this = "steady"
@@ -966,46 +971,168 @@ function upOne() {
   if (p) goto(p.id);
 }
 
-/* ---- hub trend chart ---- */
+/* ---- hub trend chart: two-series line, clickable years ---- */
 function drawChart() {
   chsv.innerHTML = "";
   const h = hub(), lv = levelOf(h);
+  const p = PARENT[h.id];
+  const plv = p ? levelOf(p) : null;
   document.getElementById("chartTitle").textContent =
-    h.name + (lv ? " " + lv.level_name: "");
-  const pts = DATA.years.map(y => ({y:y, v:scoreOf(h, y)})).filter(p => p.v !== null);
-  if (!pts.length) {
+    h.name + (lv ? " " + lv.level_name : "");
+
+  const pts = DATA.years.map(y => ({y, v: scoreOf(h, y)}));
+  const hubPts = pts.filter(q => q.v !== null);
+  if (!hubPts.length) {
     txt(190, 120, "No score at this level",
         {"text-anchor":"middle", "font-size":12.5, fill:"#aaa"}, chsv);
     txt(190, 138, "(organizational or unscored node)",
         {"text-anchor":"middle", "font-size":11, fill:"#bbb"}, chsv);
     return;
   }
-  const ML = 44, MR = 14, MT = 18, MB = 30, W = 380, H = 240;
+
+  const parPts = p
+    ? DATA.years.map(y => ({y, v: scoreOf(p, y)})).filter(q => q.v !== null)
+    : [];
+  const hasPar = parPts.length > 0;
+
+  // ---- scale decision: collapse when units and maxima agree
+  const hu = lv ? lv.units : "", pu = plv ? plv.units : "";
+  const hmax = h.max != null ? h.max : Math.max(...hubPts.map(q => q.v));
+  const pmax = hasPar && p.max != null
+             ? p.max
+             : (hasPar ? Math.max(...parPts.map(q => q.v)) : null);
+  const collapse = hasPar && hu === pu && hmax === pmax;
+
+  const GRAY = "#777777", INK = "#343735";
+  const ML = 44, MT = 18, MB = 30, W = 380, H = 240;
+  const MR = collapse ? 14 : 40;               // right margin only if dual axis
   const iw = W - ML - MR, ih = H - MT - MB;
-  const ymax = Math.max(h.max || 0, ...pts.map(p => p.v)) * 1.12 || 1;
-  // axes
+
+  const yOfHub = v => MT + ih - (v / (hmax * 1.06)) * ih;
+  const yOfPar = v => MT + ih - (v / (pmax * 1.06)) * ih;
+  const xOf = i => ML + iw * (i + 0.5) / DATA.years.length;
+
+  // ---- axes (dual or collapsed)
   el("line", {x1:ML, y1:MT, x2:ML, y2:MT+ih, stroke:"#bbb"}, chsv);
   el("line", {x1:ML, y1:MT+ih, x2:ML+iw, y2:MT+ih, stroke:"#bbb"}, chsv);
-
-  txt(8, MT + ih/2,
-      lv && lv.units ? lv.units : "value",
+  if (!collapse) {
+    el("line", {x1:ML+iw, y1:MT, x2:ML+iw, y2:MT+ih, stroke:"#bbb"}, chsv);
+    txt(W - 8, MT + ih/2,
+        pu ? pu : "value",
+        {"font-size":10, fill:GRAY, "text-anchor":"middle",
+         transform:`rotate(90 ${W - 4} ${MT + ih/2})`}, chsv);
+  }
+  txt(8, MT + ih/2, hu ? hu : "value",
       {"font-size":10, fill:"var(--ink)",
-       transform:`rotate(-90 12 ${MT + ih/2})`}, chsv); 
-  const bw = Math.min(64, iw / pts.length * 0.6);
-  pts.forEach((p, i) => {
-    const x = ML + iw * (i + 0.5) / pts.length;
-    const bh = p.v / ymax * ih;
-    el("rect", {x:x - bw/2, y:MT + ih - bh, width:bw, height:bh,
-                fill:colorOf(h), opacity: i === state.yi ? 1 : 0.45}, chsv);
-    txt(x, MT + ih - bh - 5, p.v, {"text-anchor":"middle", "font-size":11,
-        "font-weight":"bold", fill:"#2b2b33"}, chsv);
-    txt(x, MT + ih + 16, p.y, {"text-anchor":"middle", "font-size":11,
-        fill:"#555"}, chsv);
+       transform:`rotate(-90 12 ${MT + ih/2})`}, chsv);
+  if (h.max != null)
+    txt(ML + iw, MT - 5, "max " + h.max,
+        {"text-anchor":"end", "font-size":10, fill:"var(--ink)"}, chsv);
+
+  // ---- x ticks: years with data get real labels; all years get hit zones
+  DATA.years.forEach((y, i) => {
+    const x = xOf(i);
+    const scored = scoreOf(h, y) !== null;
+    const cur = i === state.yi;
+    txt(x, MT + ih + 16, y, {"text-anchor":"middle", "font-size":11,
+        "font-weight": cur ? "bold" : "normal",
+        fill: cur ? INK : "#555"}, chsv);
+    if (cur)                                 // faint "you are here" column
+      el("rect", {x: x - 18, y: MT, width:36, height: ih,
+                  fill:colorOf(h), opacity:0.07, "pointer-events":"none"}, chsv);
   });
-  if (h.max)
-    txt(ML + iw, MT - 5, "max " + h.max, {"text-anchor":"end",
-        "font-size":10, fill:"var(--ink)"}, chsv);
+
+  // ---- parent series: solid gray, thinner, gaps broken
+  if (hasPar) {
+    let run = [];
+    parPts.forEach(q => {
+      const i = DATA.years.indexOf(q.y);
+      if (run.length && DATA.years.indexOf(run[run.length-1].y) !== i - 1) {
+        strokeRun(run, yOfPar, GRAY, 1.75, chsv, xOf);
+        run = [];
+      }
+      run.push(q);
+    });
+    if (run.length) strokeRun(run, yOfPar, GRAY, 1.75, chsv, xOf);
+    parPts.forEach(q => {
+      const x = xOf(DATA.years.indexOf(q.y));
+      el("circle", {cx:x, cy:yOfPar(q.v), r:3,
+                    fill:GRAY, "pointer-events":"none"}, chsv);
+    });
+  }
+
+  // ---- hub series: bold color, broken at gaps
+  let run = [];
+  hubPts.forEach(q => {
+    const i = DATA.years.indexOf(q.y);
+    if (run.length && DATA.years.indexOf(run[run.length-1].y) !== i - 1) {
+      strokeRun(run, yOfHub, colorOf(h), 2.5, chsv, xOf);
+      run = [];
+      }
+    run.push(q);
+  });
+  if (run.length) strokeRun(run, yOfHub, colorOf(h), 2.5, chsv, xOf);
+
+  hubPts.forEach(q => {
+    const i = DATA.years.indexOf(q.y);
+    const x = xOf(i), cur = i === state.yi;
+    el("circle", {cx:x, cy:yOfHub(q.v), r: cur ? 5.5 : 4,
+                  fill: colorOf(h),
+                  stroke: cur ? "#ffffff" : "none",
+                  "stroke-width": cur ? 2 : 0,
+                  "pointer-events":"none"}, chsv);
+    txt(x, yOfHub(q.v) - (cur ? 11 : 9), q.v,
+        {"text-anchor":"middle", "font-size":11,
+         "font-weight": cur ? "bold" : "normal", fill:"#2b2b33"}, chsv);
+  });
+
+  // ---- legend (only when a parent series rendered)
+  if (hasPar) {
+    const ly = H - 6;
+    const dot = (x, col, label) => {
+      el("circle", {cx:x, cy:ly - 3, r:4, fill:col,
+                    "pointer-events":"none"}, chsv);
+      txt(x + 8, ly, label, {"font-size":10, fill:INK,
+                             "pointer-events":"none"}, chsv);
+    };
+    dot(ML, colorOf(h), h.name);
+    dot(ML + 110, GRAY, p.name);
+  }
+
+  // ---- hit zones: one per year slot, click = jump; keyboard arrows
+  DATA.years.forEach((y, i) => {
+    const x = xOf(i);
+    const hit = el("rect", {x: x - iw/(2*DATA.years.length), y: MT,
+                             width: iw/DATA.years.length, height: ih,
+                             fill:"transparent", tabindex:0, role:"button"},
+                   chsv);
+    hit.setAttribute("aria-label", "View year " + y);
+    hit.addEventListener("click", () => {
+      state.yi = i;                            // same pattern as year select
+      render();
+    });
+    hit.addEventListener("keydown", ev => {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); 
+        state.yi = i; render(); }
+      else if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+        ev.preventDefault();
+        focusChartYear(Math.min(i + 1, DATA.years.length - 1));
+      } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+        ev.preventDefault();
+        focusChartYear(Math.max(i - 1, 0));
+      }
+    });
+  });
 }
+/* polyline helper: draws one unbroken run of a series */
+function strokeRun(run, yFn, col, wd, parent, xOf) {
+  const d = run.map((q, j) => (j ? "L" : "M") +
+    xOf(DATA.years.indexOf(q.y)) + "," + yFn(q.v)).join(" ");
+  el("path", {d:d, fill:"none", stroke:col, "stroke-width":wd,
+              "stroke-linecap":"round", "stroke-linejoin":"round",
+              "pointer-events":"none"}, parent);
+}
+
 
 /* ---- spokes table ---- */
 function drawTable() {
