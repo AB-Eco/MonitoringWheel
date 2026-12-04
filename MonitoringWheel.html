@@ -703,6 +703,18 @@ function drawWheel() {
     }
   });
 
+  /* ---- wedge highlight overlay ---- */
+  const hlPath = i => svg.querySelector(`path[data-hl="${i}"]`);
+  spokes.forEach((sp, i) => {
+    const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
+    const hp = el("path", {d:wedgePath(RH, RR, a0, a1),
+                            fill:"none", stroke:"var(--accent)",
+                            "stroke-width":4, "pointer-events":"none"});
+    hp.dataset.hl = i;
+    hp.style.opacity = 0;                 // starts invisible
+    hp.style.transition = "opacity .12s ease-in-out";
+  });
+
   // group-band arcs + outer group labels (merged view only)
   if (spokes.some(sp => sp.group)) {
     const runs = [];
