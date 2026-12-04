@@ -250,6 +250,8 @@ function deltaInfo(s, b) {
   return {t: t, cls: d > 0 ? "up" : "down"};
 }
 
+const fmt2 = v => (typeof v === "number") ? +v.toFixed(2) : v;
+  
 /* ---- palette governance: per-name stable colors, scoped by level ---- */
 const NAME_IDX = {};
 const memoKey = n => n.level_id + "|" + n.name.trim().toLowerCase();
@@ -501,9 +503,9 @@ async function snapshotPNG() {
                 : kind === "mean"        ? sm.name + " (mean)"
                 :                                 "Σ " + sm.name;
     rows.push({cells: [label,
-      v === undefined ? "—" : String(v),
+      v === undefined ? "—" : String(fmt2(v)),
       dl.t,
-      bv === undefined ? "—" : String(bv),
+      bv === undefined ? "—" : String(fmt2(bv)),
       sm.max == null ? "—" : String(sm.max),
       kind + " of " + sm.contributors.length + " contributors"],
       sum: true});
@@ -1238,9 +1240,9 @@ function drawTable() {
   const meth = kind + " of " + s.contributors.length + " contributors";
   const cols = [
     {c:"", t:label},
-    {c:"num", t: y  === undefined ? "—" : y},
+    {c:"num", t: y  === undefined ? "—" : fmt2(y)},
     {c:"num " + dl.cls, t:dl.t},
-    {c:"num", t: by === undefined ? "—" : by},
+    {c:"num", t: by === undefined ? "—" : fmt2(by)},
     {c:"num", t: s.max == null ? "—" : s.max},
     {c:"", t:meth}
   ];
