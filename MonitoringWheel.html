@@ -1005,7 +1005,8 @@ function drawChart() {
   const collapse = !hasPar || (hu === pu && hmax === pmax);
 
   const GRAY = "#777777", INK = "#343735";
-  const ML = 44, MT = 18, MB = 30, W = 380, H = 240;
+  const ML = 44, MB = 30, W = 380, H = 240;
+  const MT = hasPar ? 34 : 18;                 // room for legend above if needed
   const MR = collapse ? 14 : 40;               // right margin only if dual axis
   const iw = W - ML - MR, ih = H - MT - MB;
 
@@ -1013,17 +1014,20 @@ function drawChart() {
   const yOfPar = v => MT + ih - (v / (pmax * 1.06)) * ih;
   const xOf = i => ML + iw * (i + 0.5) / DATA.years.length;
 
-  // ---- axes: tinted per series, ending AT their max gridlines
+  // ---- axes: tinted per series when dual; neutral like the x-axis when collapsed
+  const axCol = collapse ? "#bbb" : colorOf(h);
+  const axTxt = collapse ? "#555" : colorOf(h);
+ 
   const lTop = h.max != null && h.max > 0 ? yOfHub(h.max) : MT;
   const rTop = (!collapse && hasPar && p.max != null && p.max > 0)
              ? yOfPar(p.max) : MT;
   const bot = MT + ih;
 
-  el("line", {x1:ML, y1:lTop, x2:ML, y2:bot, stroke:colorOf(h),
+  el("line", {x1:ML, y1:lTop, x2:ML, y2:bot, stroke:axCol,
               "stroke-width":1.5}, chsv);
   el("line", {x1:ML, y1:bot, x2:ML+iw, y2:bot, stroke:"#bbb"}, chsv);
   txt(ML - 9, (lTop + bot) / 2, hu ? hu : "value",
-      {"font-size":10, fill:colorOf(h), "text-anchor":"middle",
+      {"font-size":10, fill:axTxt, "text-anchor":"middle",
        transform:`rotate(-90 ${ML - 9} ${(lTop + bot) / 2})`}, chsv);
 
   if (!collapse) {
@@ -1040,7 +1044,7 @@ function drawChart() {
     el("line", {x1:ML, y1:ym, x2:ML+iw, y2:ym, stroke:"#dddddd",
                 "stroke-width":1, "pointer-events":"none"}, chsv);
     txt(ML - 6, ym + 3, h.max, {"text-anchor":"end", "font-size":10,
-        fill:colorOf(h)}, chsv);
+        fill:axTxt}, chsv);
   }
   if (!collapse && hasPar && p.max != null && p.max > 0) {
     const yp = yOfPar(p.max);
