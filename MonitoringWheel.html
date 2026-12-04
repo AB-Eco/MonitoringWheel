@@ -1141,7 +1141,7 @@ function drawChart() {
     const x = xOf(i);
     const isCur = i === state.yi;
     const hit = el("rect", {x: x - iw/(2*DATA.years.length), y: MT,
-                             width: iw/DATA.years.length, height: ih,
+                             width: iw/DATA.years.length, height: bot - lTop,
                              fill:"transparent",
                              cursor: isCur ? "default" : "pointer",
                              tabindex: isCur ? -1 : 0, role:"button"},
