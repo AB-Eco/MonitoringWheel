@@ -436,6 +436,14 @@ function hlRow(id, on) {                        // wedge hover → row glow
 function hlGroup(group, on) {               // group hover → its children's rows
   (group.children || []).forEach(kid => hlRow(kid.id, on));
 }
+function hlYear(i, on) {               // year-column hover → marker ring
+  const m = chsv.querySelector('circle[data-mk="' + i + '"]');
+  if (!m) return;
+  const cur = i === state.yi;
+  m.setAttribute("stroke", on ? "#F0E442" : (cur ? "#ffffff" : "none"));
+  m.setAttribute("stroke-width", on ? 3 : (cur ? 2 : 0));
+}
+
 
 /* ---- snapshot export: full report PNG (wheel + chart + tables) ---- */
 const SVG_VARS = ":root{--ink:#343735;--cream:#fefefe;--line:#d8d4c8;" +
@@ -1100,7 +1108,7 @@ function drawChart() {
   hubPts.forEach(q => {
     const i = DATA.years.indexOf(q.y);
     const x = xOf(i), cur = i === state.yi;
-    el("circle", {cx:x, cy:yOfHub(q.v), r: cur ? 5.5 : 4,
+    el("circle", {"data-mk":i, cx:x, cy:yOfHub(q.v), r: cur ? 5.5 : 4,
                   fill: colorOf(h),
                   stroke: cur ? "#ffffff" : "none",
                   "stroke-width": cur ? 2 : 0,
@@ -1137,6 +1145,8 @@ function drawChart() {
                              tabindex:0, role:"button"},
                    chsv);
     hit.setAttribute("aria-label", "View year " + y);
+    hit.addEventListener("mouseenter", () => hlYear(i, true));
+    hit.addEventListener("mouseleave", () => hlYear(i, false));
     hit.addEventListener("click", () => {
       state.yi = i;                            // same pattern as year select
       render();
