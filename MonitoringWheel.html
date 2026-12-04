@@ -202,6 +202,8 @@ const chsv = document.getElementById("chart");
 let DATA = null;
 const NODE = {}, PARENT = {};
 const state = { hub: null, yi: 0, merged: false };
+const HL_INDEX = {};                       // node id → slot, rebuilt per draw for spoke highlights
+spokes.forEach((sp, i) => HL_INDEX[sp.node.id] = i);
 
 /* ---- tiny DOM/SVG helpers ---- */
 function el(tag, attrs, parent) {
@@ -651,9 +653,6 @@ function drawWheel() {
   svg.innerHTML = "";
   const h = hub();
   const spokes = spokeList();
-  const HL_INDEX = {};                       // node id → slot, rebuilt per draw for spoke highlights
-  spokes.forEach((sp, i) => HL_INDEX[sp.node.id] = i);
-
   const slot = spokes.length ? 360 / spokes.length : 360;
 
   // label sizing for wedge-interior labels (adapts to spoke density)
