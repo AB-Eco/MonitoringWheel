@@ -416,11 +416,13 @@ function moveTip(ev) {
 }
 function hideTip() { tip.style.display = "none";} 
   
-function hlWedge(id, on) {             // row hover → wedge rim glow
+function hlWedge(id, on) {             // row hover → rim + bright wash
   const i = HL_INDEX[id];
-  const w = i === undefined ? null
-          : svg.querySelector('path[data-hl="' + i + '"]');
-  if (w) w.style.opacity = on ? 1 : 0;
+  if (i === undefined) return;
+  const rim = svg.querySelector('path[data-hl="' + i + '"]');
+  const wash = svg.querySelector('path[data-hlw="' + i + '"]');
+  if (rim) rim.style.opacity = on ? 1 : 0;
+  if (wash) wash.style.opacity = on ? 0.35 : 0;
 }
 function hlRow(id, on) {                        // wedge hover → row glow
   const r = document.querySelector('#spokes tr[data-kid="' + id + '"]');
@@ -703,16 +705,21 @@ function drawWheel() {
     }
   });
 
-  // ---- pass 1b: highlight rims (node-keyed, opacity-toggled)
+  // ---- pass 1b: highlight layers (rim + bright wash)
   spokes.forEach((sp, i) => {
     HL_INDEX[sp.node.id] = i;
     const a0 = -90 + i*slot + GAP, a1 = -90 + (i+1)*slot - GAP;
     const hp = el("path", {d:wedgePath(RH, RR, a0, a1),
-                           fill:"none", stroke:"#99AC88",
+                           fill:"none", stroke:"#00517B",
                            "stroke-width":4, "pointer-events":"none"});
     hp.dataset.hl = i;
     hp.style.opacity = 0;
     hp.style.transition = "opacity .12s ease-in-out";
+    const wp = el("path", {d:wedgePath(RH + 2, RR - 2, a0, a1),
+                           fill:"#FFFFFF", "pointer-events":"none"});
+    wp.dataset.hlw = i;
+    hp.style.opacity = 0;
+    wp.style.transition = "opacity .12s ease-in-out";
   });
 
   // group-band arcs + outer group labels (merged view only)
