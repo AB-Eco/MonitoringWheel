@@ -1112,15 +1112,21 @@ function drawChart() {
 
   // ---- legend: top strip, truncated, self-spacing (only with parent series)
   if (hasPar) {
+    // ---- legend: budget against available width, top strip clear of the plot
+    const availPx = (W - MR) - ML - 8;             // dot+gap overhead
+    const charsTotal = Math.floor(availPx / 5.5) - 6;
     const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
-    const n1 = clip(h.name, 14), n2 = clip(p.name, 14);
-    const ly = 11;                              // top strip, above plot area
+    const hubChars = Math.max(6, Math.ceil(charsTotal * 0.55));   // hub gets the majority
+    const parChars = Math.max(6, charsTotal - hubChars);
+    const n1 = clip(h.name, hubChars), n2 = clip(p.name, parChars);
+    const ly = 11;
     el("circle", {cx:ML, cy:ly - 3, r:4, fill:colorOf(h)}, chsv);
     txt(ML + 8, ly, n1, {"font-size":10, fill:INK}, chsv);
-    const x2 = ML + 8 + n1.length * 5.5 + 14;   // measured-ish spacing
+    const x2 = ML + 8 + n1.length * 5.5 + 14;
     el("circle", {cx:x2, cy:ly - 3, r:4, fill:GRAY}, chsv);
     txt(x2 + 8, ly, n2, {"font-size":10, fill:GRAY}, chsv);
   }
+
 
   // ---- hit zones: one per year slot, click = jump; keyboard arrows
   DATA.years.forEach((y, i) => {
