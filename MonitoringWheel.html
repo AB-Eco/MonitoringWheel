@@ -958,6 +958,7 @@ function drawWheel() {
     t.style.cursor = PARENT[h.id] ? "pointer" : "default";
     if (PARENT[h.id]) t.addEventListener("click", upOne);
   });
+  
 }    //end drawWheel
 
 function goto(id) {
@@ -1016,18 +1017,22 @@ function drawChart() {
   el("line", {x1:ML, y1:MT, x2:ML, y2:MT+ih, stroke:"#bbb"}, chsv);
   el("line", {x1:ML, y1:MT+ih, x2:ML+iw, y2:MT+ih, stroke:"#bbb"}, chsv);
   if (!collapse) {
-    el("line", {x1:ML+iw, y1:MT, x2:ML+iw, y2:MT+ih, stroke:"#bbb"}, chsv);
-    txt(W - 8, MT + ih/2,
-        pu ? pu : "value",
-        {"font-size":10, fill:GRAY, "text-anchor":"middle",
-         transform:`rotate(90 ${W - 4} ${MT + ih/2})`}, chsv);
+    const yp = yOfPar(pmax);
+    el("line", {x1:ML, y1:yp, x2:ML+iw, y2:yp, stroke:"#e5e5e5",
+                "stroke-width":1, "pointer-events":"none"}, chsv);
+    txt(ML + iw + 6, yp + 3, pmax, {"font-size":10, fill:GRAY}, chsv);
   }
   txt(8, MT + ih/2, hu ? hu : "value",
       {"font-size":10, fill:"var(--ink)",
        transform:`rotate(-90 12 ${MT + ih/2})`}, chsv);
-  if (h.max != null)
-    txt(ML + iw, MT - 5, "max " + h.max,
-        {"text-anchor":"end", "font-size":10, fill:"var(--ink)"}, chsv);
+  // ---- hub max gridline + label at its true scale height
+  if (h.max != null) {
+    const ym = yOfHub(h.max);
+    el("line", {x1:ML, y1:ym, x2:ML+iw, y2:ym, stroke:"#dddddd",
+                "stroke-width":1, "pointer-events":"none"}, chsv);
+    txt(ML - 6, ym + 3, h.max, {"text-anchor":"end", "font-size":10,
+        fill:"var(--ink)"}, chsv);
+  }
 
   // ---- x ticks: years with data get real labels; all years get hit zones
   DATA.years.forEach((y, i) => {
@@ -1086,17 +1091,16 @@ function drawChart() {
          "font-weight": cur ? "bold" : "normal", fill:"#2b2b33"}, chsv);
   });
 
-  // ---- legend (only when a parent series rendered)
+  // ---- legend: top strip, truncated, self-spacing (only with parent series)
   if (hasPar) {
-    const ly = H - 6;
-    const dot = (x, col, label) => {
-      el("circle", {cx:x, cy:ly - 3, r:4, fill:col,
-                    "pointer-events":"none"}, chsv);
-      txt(x + 8, ly, label, {"font-size":10, fill:INK,
-                             "pointer-events":"none"}, chsv);
-    };
-    dot(ML, colorOf(h), h.name);
-    dot(ML + 110, GRAY, p.name);
+    const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+    const n1 = clip(h.name, 14), n2 = clip(p.name, 14);
+    const ly = 11;                              // top strip, above plot area
+    el("circle", {cx:ML, cy:ly - 3, r:4, fill:colorOf(h)}, chsv);
+    txt(ML + 8, ly, n1, {"font-size":10, fill:INK}, chsv);
+    const x2 = ML + 8 + n1.length * 5.5 + 14;   // measured-ish spacing
+    el("circle", {cx:x2, cy:ly - 3, r:4, fill:GRAY}, chsv);
+    txt(x2 + 8, ly, n2, {"font-size":10, fill:GRAY}, chsv);
   }
 
   // ---- hit zones: one per year slot, click = jump; keyboard arrows
@@ -1104,7 +1108,8 @@ function drawChart() {
     const x = xOf(i);
     const hit = el("rect", {x: x - iw/(2*DATA.years.length), y: MT,
                              width: iw/DATA.years.length, height: ih,
-                             fill:"transparent", tabindex:0, role:"button"},
+                             fill:"transparent", cursor:"pointer",
+                             tabindex:0, role:"button"},
                    chsv);
     hit.setAttribute("aria-label", "View year " + y);
     hit.addEventListener("click", () => {
