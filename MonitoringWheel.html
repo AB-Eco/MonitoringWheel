@@ -728,13 +728,16 @@ function drawWheel() {
       // group label with its own score, rotated to the circle's tangent
       const gs = scoreOf(r.group, curYear());
       const gsfx = gs !== null
-        ? ` (${gs}${r.group.max != null ? " / " + r.group.max : ""})`
+        ? ` (${gs})`
         : "";
-      const gnm = r.group.name.length > (24 - gsfx.length)
-                ? r.group.name.slice(0, 23 - gsfx.length) + "…" : r.group.name;
 
+      let gnm = r.group.name;
+      const arcBudget = Math.min(
+        Math.floor(2 * Math.PI * (RR + 26) * 0.95 / (11 * 0.55)), 60);
+      if (gnm.length > arcBudget) gnm = gnm.slice(0, arcBudget - 1) + "…";
+      
       const gm = -90 + (r.start + r.n/2) * slot;
-      const [gx, gy] = pt(RR + 26, gm);
+      const [gx, gy] = pt(RR + 16, gm);              //gap out from wheel
       // tangential orientation, flipped whenever the raw rotation would
       // render the text upside-down (rotation normalized to [-90, 90])
       let grot = ((gm + 90) % 360 + 360) % 360; //0..360
