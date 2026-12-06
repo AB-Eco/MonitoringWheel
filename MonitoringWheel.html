@@ -213,7 +213,7 @@ const state = { hub: null, yi: 0, merged: false };
 const HL_INDEX = {};                       // node id → slot, rebuilt per draw for spoke highlights
 
 /* ---- tiny DOM/SVG helpers ---- */
-function el(tag, attrs, parent) {
+function el(tag, attrs, parent) {            //constructs SVG DOM
   const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const k in attrs) n.setAttribute(k, attrs[k]);
   (parent || svg).appendChild(n);
@@ -226,7 +226,8 @@ function txt(x, y, s, attrs, parent) {
   return t;
 }
 const rad = d => d * Math.PI / 180;
-function h(elm, tag, cls, textVal) {          // HTML helper for detail panel
+
+function h(elm, tag, cls, textVal) {          // constructs non-SVG DOM
   const n = document.createElement(tag);
   if (cls) n.className = cls;
   if (textVal !== undefined) n.textContent = textVal;
@@ -258,7 +259,7 @@ function deltaInfo(s, b) {
   return {t: t, cls: d > 0 ? "up" : "down"};
 }
 
-const fmt2 = v => (typeof v === "number") ? +v.toFixed(2) : v;
+const fmt2 = v => (typeof v === "number") ? +v.toFixed(2) : v;   // rounds to 2 digits
   
 /* ---- palette governance: per-name stable colors, scoped by level ---- */
 const NAME_IDX = {};
@@ -1070,7 +1071,7 @@ function drawChart() {
     txt(ML + iw + 6, yp + 3, pmax, {"font-size":10, fill:GRAY}, chsv);
   }
 
-  // ---- x ticks: years with data get real labels; all years get hit zones
+  // ---- x ticks: years with data get real labels; all years other than current get hit zones
   DATA.years.forEach((y, i) => {
     const x = xOf(i);
     const scored = scoreOf(h, y) !== null;
@@ -1143,7 +1144,6 @@ function drawChart() {
     el("circle", {cx:x2, cy:ly - 3, r:4, fill:GRAY}, chsv);
     txt(x2 + 8, ly, n2, {"font-size":10, fill:GRAY}, chsv);
   }
-
 
   // ---- hit zones: one per year slot, click = jump; keyboard arrows
   DATA.years.forEach((y, i) => {
